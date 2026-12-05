@@ -5,6 +5,7 @@ go 1.27.0
 require (
 	github.com/cilium/cilium v1.20.5
 	github.com/cilium/tetragon/api v1.8.0
+	github.com/google/uuid v1.6.0
 	github.com/valyala/fasthttp v1.81.0
 	google.golang.org/grpc v1.85.0
 	k8s.io/api v0.37.3
@@ -55,7 +56,6 @@ require (
 	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
 	github.com/google/gnostic-models v0.7.1 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
-	github.com/google/uuid v1.6.0 // indirect
 	github.com/hashicorp/golang-lru/v2 v2.0.7 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
 	github.com/json-iterator/go v1.1.12 // indirect

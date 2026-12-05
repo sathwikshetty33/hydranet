@@ -3,12 +3,16 @@ package isolator
 import (
 	"context"
 	"fmt"
+	"log"
+	"os"
+	"sort"
+	"sync"
+
 	ciliumv2 "github.com/cilium/cilium/pkg/k8s/apis/cilium.io/v2"
 	slimmetav1 "github.com/cilium/cilium/pkg/k8s/slim/k8s/apis/meta/v1"
 	policyapi "github.com/cilium/cilium/pkg/policy/api"
+	"github.com/google/uuid"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"sort"
-	"sync"
 
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
@@ -251,10 +255,14 @@ func (c *CiliumIsolator) Start(ctx context.Context) error {
 		return err
 	}
 
+	if err := c.LabelExistingPods(ctx); err != nil {
+		c.startMu.Unlock()
+		return err
+	}
+
 	c.stateMu.Lock()
 	c.started = true
 	c.stateMu.Unlock()
-
 	c.startMu.Unlock()
 
 	// Keeping life cycle management in a go routine.
@@ -587,4 +595,106 @@ func (c *CiliumIsolator) setIdentityValues(
 	expression.Values = append([]string(nil), values...)
 
 	return nil
+}
+
+func (c *CiliumIsolator) LabelExistingPods(ctx context.Context) error {
+
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+
+	pods := &corev1.PodList{}
+	// Expecting NodeName to be injected via k8s downward API.
+	nodeName := os.Getenv("NODENAME")
+
+	err := c.client.List(
+		ctx,
+		pods,
+		client.MatchingFields{"spec.nodeName": nodeName},
+	)
+	if err != nil {
+		return fmt.Errorf(
+			"failed to list Pods on node %q: %w",
+			nodeName,
+			err,
+		)
+	}
+
+	for i := range pods.Items {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+
+		pod := &pods.Items[i]
+
+		if err := c.ensureIdentity(ctx, pod); err != nil {
+			return fmt.Errorf(
+				"failed to label Pod %s/%s: %w",
+				pod.Namespace,
+				pod.Name,
+				err,
+			)
+		}
+	}
+
+	return nil
+}
+
+func (c *CiliumIsolator) ensureIdentity(
+	ctx context.Context,
+	pod *corev1.Pod,
+) error {
+	return retry.RetryOnConflict(retry.DefaultRetry, func() error {
+		latest := &corev1.Pod{}
+
+		err := c.client.Get(
+			ctx,
+			types.NamespacedName{
+				Namespace: pod.Namespace,
+				Name:      pod.Name,
+			},
+			latest,
+		)
+		if err != nil {
+			if apierrors.IsNotFound(err) {
+				return nil
+			}
+			return err
+		}
+
+		if latest.Labels != nil {
+			if value, exists := latest.Labels[c.config.PodIdentityLabel]; exists {
+				if value != "" {
+					log.Printf("Pod: %v already has an identity label value", pod.Name)
+					return nil
+				}
+				if value == InitialIdentityValue {
+					return fmt.Errorf("pod: %v has DefaultPodIdentityLabel", pod.Name)
+				}
+				return nil
+			}
+		}
+
+		identity, err := uuid.NewUUID()
+		if err != nil {
+			return fmt.Errorf("failed to generate Pod identity: %w", err)
+		}
+
+		base := latest.DeepCopy()
+
+		if latest.Labels == nil {
+			latest.Labels = make(map[string]string)
+		}
+
+		latest.Labels[c.config.PodIdentityLabel] = identity.String()
+
+		return c.client.Patch(
+			ctx,
+			latest,
+			client.MergeFromWithOptions(
+				base,
+				client.MergeFromWithOptimisticLock{},
+			),
+		)
+	})
 }
