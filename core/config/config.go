@@ -4,13 +4,23 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"path/filepath"
 	"strings"
 
+	ciliumv2 "github.com/cilium/cilium/pkg/k8s/apis/cilium.io/v2"
+	corev1 "k8s.io/api/core/v1"
+	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/client-go/rest"
+	"k8s.io/client-go/tools/clientcmd"
+	"sigs.k8s.io/controller-runtime/pkg/client"
+
+	"github.com/sathwikshetty33/hydranet/core/isolator"
 	"github.com/sathwikshetty33/hydranet/core/telemetry"
 )
 
 type HydranetAgent struct {
 	TelemetryCollector telemetry.TelemetryCollector
+	Isolator           isolator.Isolator
 }
 
 func NewHydranetAgent() (*HydranetAgent, error) {
@@ -48,6 +58,69 @@ func newTelemetryCollector() (telemetry.TelemetryCollector, error) {
 	default:
 		return nil, fmt.Errorf(
 			"unknown telemetry collector: %s", collector,
+		)
+	}
+}
+
+func NewKubeClient() (client.Client, error) {
+	config, err := rest.InClusterConfig()
+
+	if err != nil {
+		kubeconfig := os.Getenv("KUBECONFIG")
+
+		if kubeconfig == "" {
+			home, homeErr := os.UserHomeDir()
+			if homeErr != nil {
+				return nil, fmt.Errorf("get home directory: %w", homeErr)
+			}
+
+			kubeconfig = filepath.Join(home, ".kube", "config")
+		}
+
+		config, err = clientcmd.BuildConfigFromFlags("", kubeconfig)
+		if err != nil {
+			return nil, fmt.Errorf("load Kubernetes configuration: %w", err)
+		}
+	}
+
+	scheme := runtime.NewScheme()
+
+	if err := corev1.AddToScheme(scheme); err != nil {
+		return nil, fmt.Errorf("register core Kubernetes API: %w", err)
+	}
+
+	if err := ciliumv2.AddToScheme(scheme); err != nil {
+		return nil, fmt.Errorf("register Cilium API: %w", err)
+	}
+
+	kubeClient, err := client.New(config, client.Options{
+		Scheme: scheme,
+	})
+	if err != nil {
+		return nil, fmt.Errorf("create Kubernetes client: %w", err)
+	}
+
+	return kubeClient, nil
+}
+
+func NewIsolator() (isolator.Isolator, error) {
+	isolatorType := strings.ToLower(
+		strings.TrimSpace(os.Getenv("ISOLATOR")),
+	)
+	switch isolatorType {
+	case "cillium":
+		kubeClient, err := NewKubeClient()
+		if err != nil {
+			return nil, fmt.Errorf("initialize Kubernetes client: %w", err)
+		}
+		return isolator.NewCiliumIsolator(
+			kubeClient,
+			isolator.Config{},
+		)
+	default:
+		return nil, fmt.Errorf(
+			"unsupported isolator type: %q",
+			isolatorType,
 		)
 	}
 }

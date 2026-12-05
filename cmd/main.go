@@ -29,6 +29,10 @@ func main() {
 		log.Fatalf("Error while starting Telemetry collector: %v", err)
 	}
 
+	if err := hydranetAgent.Isolator.Start(ctx); err != nil {
+		log.Fatalf("Error while starting Isollator: %v", err)
+	}
+
 	log.Println("HydraNet agent started successfully")
 
 	for {
