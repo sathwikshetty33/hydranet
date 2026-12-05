@@ -115,7 +115,7 @@ func metav1ObjectMeta(name string) metav1.ObjectMeta {
 func (c *CiliumIsolator) newCiliumPolicy() *ciliumv2.CiliumClusterwideNetworkPolicy {
 	// TODO: i) Currentlty we only support TCP in for decption while UDP requests apart from
 	// DNS are blocked. We would want to support that as well in future.
-	// ii) Cillium does not support DNS detection over port ranges it considers the default port 53
+	// ii) Cilium does not support DNS detection over port ranges it considers the default port 53
 	// for both TCP and UDP requests. So a DNS request made over other ports (also includes DoT, DoH and DoQ)
 	// are still redirected to HydraNet deception engine.
 	// So we must handle it there and redirect to k8s DNS server.

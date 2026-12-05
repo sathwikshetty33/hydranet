@@ -108,7 +108,7 @@ func NewIsolator() (isolator.Isolator, error) {
 		strings.TrimSpace(os.Getenv("ISOLATOR")),
 	)
 	switch isolatorType {
-	case "cillium":
+	case "cilium":
 		kubeClient, err := NewKubeClient()
 		if err != nil {
 			return nil, fmt.Errorf("initialize Kubernetes client: %w", err)
