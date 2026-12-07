@@ -259,7 +259,21 @@ func (c *CiliumIsolator) Start(ctx context.Context) error {
 		c.startMu.Unlock()
 		return err
 	}
-
+	config := AdmissionWebhookConfig{
+		Address:  ":9443",
+		CertFile: "/etc/hydranet/tls/tls.crt",
+		KeyFile:  "/etc/hydranet/tls/tls.key",
+	}
+	admissionWebhook, err := NewAdmissionWebhook(config, c, ctx)
+	if err != nil {
+		c.startMu.Unlock()
+		return err
+	}
+	err = admissionWebhook.Start(ctx)
+	if err != nil {
+		c.startMu.Unlock()
+		return err
+	}
 	c.stateMu.Lock()
 	c.started = true
 	c.stateMu.Unlock()
