@@ -15,6 +15,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	"github.com/sathwikshetty33/hydranet/core/isolator"
+	"github.com/sathwikshetty33/hydranet/core/isolator/cilium"
 	"github.com/sathwikshetty33/hydranet/core/telemetry"
 )
 
@@ -118,9 +119,9 @@ func NewIsolator() (isolator.Isolator, error) {
 		if err != nil {
 			return nil, fmt.Errorf("initialize Kubernetes client: %w", err)
 		}
-		return isolator.NewCiliumIsolator(
+		return cilium.NewCiliumIsolator(
 			kubeClient,
-			isolator.Config{},
+			cilium.Config{},
 		)
 	default:
 		return nil, fmt.Errorf(

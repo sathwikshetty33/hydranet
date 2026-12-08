@@ -1,4 +1,4 @@
-package isolator
+package cilium
 
 import (
 	"context"
