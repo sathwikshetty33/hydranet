@@ -113,6 +113,10 @@ func NewIsolator() (isolator.Isolator, error) {
 	isolatorType := strings.ToLower(
 		strings.TrimSpace(os.Getenv("ISOLATOR")),
 	)
+
+	if isolatorType == "" {
+		isolatorType = "cilium"
+	}
 	switch isolatorType {
 	case "cilium":
 		kubeClient, err := NewKubeClient()
