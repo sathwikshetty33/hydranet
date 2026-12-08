@@ -269,9 +269,11 @@ func (c *CiliumIsolator) Start(ctx context.Context) error {
 	}
 	envoyListener, err := NewCiliumEnvoyConfigManager(c.client, envoyConfig)
 	if err != nil {
+		c.startMu.Unlock()
 		return err
 	}
 	if err := envoyListener.Ensure(ctx); err != nil {
+		c.startMu.Unlock()
 		return err
 	}
 	config := AdmissionWebhookConfig{
