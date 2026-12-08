@@ -28,9 +28,14 @@ func NewHydranetAgent() (*HydranetAgent, error) {
 	if err != nil {
 		return nil, err
 	}
+	isolator, err := NewIsolator()
+	if err != nil {
+		return nil, err
+	}
 
 	return &HydranetAgent{
 		TelemetryCollector: collector,
+		Isolator:           isolator,
 	}, nil
 }
 
