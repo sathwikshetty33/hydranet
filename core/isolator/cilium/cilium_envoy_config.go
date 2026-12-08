@@ -20,6 +20,8 @@ const (
 
 	SharedConfigName = "hydranet-envoy"
 	SharedListener   = "hydranet-redirect"
+
+	OriginalSourceAddressAnnotation = "cec.cilium.io/use-original-source-address"
 )
 
 type EnvoyConfig struct {
@@ -88,6 +90,14 @@ func (m *CiliumEnvoyConfigManager) desired() *unstructured.Unstructured {
 
 	obj := ccecObject()
 	obj.SetName(SharedConfigName)
+
+	// Disable original source address preservation for upstream
+	// connections. Envoy must establish its own connection to
+	// the HydraNet receiver rather than reuse the source Pod's
+	// IP address and port.
+	obj.SetAnnotations(map[string]string{
+		OriginalSourceAddressAnnotation: "false",
+	})
 
 	obj.Object["spec"] = map[string]interface{}{
 		"backendServices": []interface{}{
@@ -214,6 +224,26 @@ func (m *CiliumEnvoyConfigManager) Ensure(ctx context.Context) error {
 func validateExisting(
 	existing, desired *unstructured.Unstructured,
 ) error {
+	// Validate the annotation controlling upstream source
+	// address preservation.
+	existingAnnotations := existing.GetAnnotations()
+	desiredAnnotations := desired.GetAnnotations()
+
+	expectedValue := desiredAnnotations[OriginalSourceAddressAnnotation]
+	actualValue, found := existingAnnotations[OriginalSourceAddressAnnotation]
+
+	if !found || actualValue != expectedValue {
+		return fmt.Errorf(
+			"existing CCEC %q has missing or unexpected annotation %q; "+
+				"expected %q, got %q; refusing to overwrite",
+			existing.GetName(),
+			OriginalSourceAddressAnnotation,
+			expectedValue,
+			actualValue,
+		)
+	}
+
+	// Validate the existing CCEC specification.
 	existingSpec, found, err := unstructured.NestedFieldNoCopy(
 		existing.Object,
 		"spec",
