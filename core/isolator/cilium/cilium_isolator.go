@@ -262,6 +262,18 @@ func (c *CiliumIsolator) Start(ctx context.Context) error {
 		c.startMu.Unlock()
 		return err
 	}
+	envoyConfig := EnvoyConfig{
+		ReceiverNamespace: "hydranet-envoy-test",
+		ReceiverService:   "hydranet-test-receiver",
+		ReceiverPort:      8080,
+	}
+	envoyListener, err := NewCiliumEnvoyConfigManager(c.client, envoyConfig)
+	if err != nil {
+		return err
+	}
+	if err := envoyListener.Ensure(ctx); err != nil {
+		return err
+	}
 	config := AdmissionWebhookConfig{
 		Address:  ":9443",
 		CertFile: "/etc/hydranet/tls/tls.crt",
