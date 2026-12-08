@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hydranet-system
+  labels:
+    app.kubernetes.io/name: hydranet
+    app.kubernetes.io/part-of: hydranet
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: hydranet-agent
+  namespace: hydranet-system
+automountServiceAccountToken: true
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: hydranet-agent
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "patch"]
+  - apiGroups: ["cilium.io"]
+    resources: ["ciliumclusterwidenetworkpolicies"]
+    verbs: ["get", "create", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: hydranet-agent
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: hydranet-agent
+subjects:
+  - kind: ServiceAccount
+    name: hydranet-agent
+    namespace: hydranet-system

@@ -1,0 +1,55 @@
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: hydranet-selfsigned
+  namespace: hydranet-system
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: hydranet-webhook-ca
+  namespace: hydranet-system
+spec:
+  isCA: true
+  commonName: hydranet-webhook-ca
+  secretName: hydranet-webhook-ca
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  issuerRef:
+    name: hydranet-selfsigned
+    kind: Issuer
+    group: cert-manager.io
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: hydranet-webhook-ca
+  namespace: hydranet-system
+spec:
+  ca:
+    secretName: hydranet-webhook-ca
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: hydranet-webhook-cert
+  namespace: hydranet-system
+spec:
+  secretName: hydranet-webhook-tls
+  duration: 2160h
+  renewBefore: 360h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  dnsNames:
+    - hydranet-webhook.hydranet-system.svc
+    - hydranet-webhook.hydranet-system.svc.cluster.local
+  issuerRef:
+    name: hydranet-webhook-ca
+    kind: Issuer
+    group: cert-manager.io

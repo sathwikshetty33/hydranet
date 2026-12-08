@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: hydranet-agent
+  namespace: hydranet-system
+  labels:
+    app.kubernetes.io/name: hydranet-agent
+    app.kubernetes.io/part-of: hydranet
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: hydranet-agent
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: hydranet-agent
+        app.kubernetes.io/part-of: hydranet
+    spec:
+      serviceAccountName: hydranet-agent
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: hydranet
+          image: ghcr.io/sathwikshetty33/hydranet:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ISOLATOR
+              value: cilium
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: NODENAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: WEBHOOK_ADDRESS
+              value: ":9443"
+            - name: WEBHOOK_CERT_FILE
+              value: /etc/hydranet/tls/tls.crt
+            - name: WEBHOOK_KEY_FILE
+              value: /etc/hydranet/tls/tls.key
+            - name: EXCLUDED_NAMESPACES
+              value: kube-system,kube-public,kube-node-lease,cilium-secrets,hydranet-system,hydranet-demo,cert-manager
+            - name: SOCKETPATH
+              value: /var/run/tetragon/tetragon.sock
+          ports:
+            - name: webhook
+              containerPort: 9443
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              scheme: HTTPS
+              path: /healthz
+              port: webhook
+            initialDelaySeconds: 2
+            periodSeconds: 5
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              scheme: HTTPS
+              path: /healthz
+              port: webhook
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 2
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          volumeMounts:
+            - name: webhook-tls
+              mountPath: /etc/hydranet/tls
+              readOnly: true
+            - name: tetragon-socket
+              mountPath: /var/run/tetragon
+              readOnly: true
+      volumes:
+        - name: webhook-tls
+          secret:
+            secretName: hydranet-webhook-tls
+            defaultMode: 0440
+        - name: tetragon-socket
+          hostPath:
+            path: /var/run/tetragon
+            type: Directory
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hydranet-webhook
+  namespace: hydranet-system
+spec:
+  selector:
+    app.kubernetes.io/name: hydranet-agent
+  ports:
+    - name: https
+      port: 443
+      targetPort: webhook
+      protocol: TCP
