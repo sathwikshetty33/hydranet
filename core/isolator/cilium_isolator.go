@@ -1,7 +1,9 @@
 package isolator
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"fmt"
 	"log"
 	"os"
@@ -383,10 +385,16 @@ func (c *CiliumIsolator) validatePolicy(
 
 	expected := c.newCiliumPolicy()
 
-	// Compare the complete typed Cilium policy rule.
-	// This includes selector, description, egress, port ranges,
-	// protocols, endpoint selectors, and listener reference.
-	if !actualCopy.Spec.DeepEqual(expected.Spec) {
+	// Compare the complete API representation.
+	actualJSON, err := json.Marshal(actualCopy.Spec)
+	if err != nil {
+		return fmt.Errorf("serialize existing CCNP spec: %w", err)
+	}
+	expectedJSON, err := json.Marshal(expected.Spec)
+	if err != nil {
+		return fmt.Errorf("serialize expected CCNP spec: %w", err)
+	}
+	if !bytes.Equal(actualJSON, expectedJSON) {
 		return fmt.Errorf(
 			"policy spec does not match expected Hydranet policy",
 		)
