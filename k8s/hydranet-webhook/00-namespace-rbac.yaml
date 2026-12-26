@@ -28,7 +28,12 @@ rules:
 
   - apiGroups: ["cilium.io"]
     resources: ["ciliumclusterwideenvoyconfigs"]
-    verbs: ["get", "create"]
+    verbs: ["get", "create", "patch"]
+
+  # The addresses of Envoy, for the deception engine.
+  - apiGroups: ["cilium.io"]
+    resources: ["ciliumnodes"]
+    verbs: ["list"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
