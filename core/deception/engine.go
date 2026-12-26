@@ -10,6 +10,7 @@ import (
 	"os"
 	"runtime/debug"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	protocolhandler "github.com/sathwikshetty33/hydranet/core/deception/protocol_handlers"
@@ -38,17 +39,23 @@ type Config struct {
 // never opens a connection.
 type Engine struct {
 	config   Config
-	registry *Registry
+	registry atomic.Pointer[Registry]
 	slots    chan struct{}
+
+	updates sync.Mutex         // one change of the profiles at a time
+	follow  context.CancelFunc // ends the watch of the current profiles
 
 	mu        sync.Mutex
 	listener  net.Listener
+	ctx       context.Context // from Start to Shutdown
 	cancel    context.CancelFunc
 	perSource map[netip.Addr]int
 	wg        sync.WaitGroup
 }
 
 var _ DeceptionService = (*Engine)(nil)
+
+var errNoEndpoints = errors.New("a profile names a Service, but the engine cannot look up Services")
 
 func NewEngine(config Config) (*Engine, error) {
 	if config.Address == "" || config.Metadata == nil {
@@ -63,17 +70,18 @@ func NewEngine(config Config) (*Engine, error) {
 		return nil, err
 	}
 	if len(registry.followed) > 0 && config.Endpoints == nil {
-		return nil, errors.New("a profile names a Service, but the engine cannot look up Services")
+		return nil, errNoEndpoints
 	}
 	if config.Report == nil {
 		config.Report = LogSession
 	}
-	return &Engine{
+	e := &Engine{
 		config:    config,
-		registry:  registry,
 		slots:     make(chan struct{}, config.MaxConnections),
 		perSource: make(map[netip.Addr]int),
-	}, nil
+	}
+	e.registry.Store(registry)
+	return e, nil
 }
 
 // Start finds the Pods of the Services, opens the listener and returns. The engine runs
@@ -85,22 +93,59 @@ func (e *Engine) Start(ctx context.Context) error {
 		return errors.New("deception engine is already started")
 	}
 	ctx, cancel := context.WithCancel(ctx)
-	if ports := e.registry.ports(); len(ports) > 0 {
-		if err := e.config.Endpoints.Watch(ctx, ports, e.registry.update); err != nil {
-			cancel()
-			return fmt.Errorf("follow the imitated Services: %w", err)
-		}
+	if err := e.use(ctx, e.registry.Load()); err != nil {
+		cancel()
+		return err
 	}
 	listener, err := net.Listen("tcp", e.config.Address)
 	if err != nil {
 		cancel()
 		return fmt.Errorf("listen for intercepted connections: %w", err)
 	}
-	e.cancel = cancel
+	e.cancel, e.ctx = cancel, ctx
 	e.listener = listener
 	e.wg.Add(1)
 	go e.accept(ctx, listener)
 	return nil
+}
+
+// use follows the Services of a registry and then answers with it.
+func (e *Engine) use(ctx context.Context, registry *Registry) error {
+	e.updates.Lock()
+	defer e.updates.Unlock()
+	ctx, stop := context.WithCancel(ctx)
+	if ports := registry.ports(); len(ports) > 0 {
+		if e.config.Endpoints == nil {
+			stop()
+			return errNoEndpoints
+		}
+		if err := e.config.Endpoints.Watch(ctx, ports, registry.update); err != nil {
+			stop()
+			return fmt.Errorf("follow the imitated Services: %w", err)
+		}
+	}
+	e.registry.Store(registry)
+	if e.follow != nil {
+		e.follow()
+	}
+	e.follow = stop
+	return nil
+}
+
+// Update replaces the profiles of a started engine. Open connections keep the old ones,
+// and so does the engine after an error.
+func (e *Engine) Update(profiles []ServiceProfile) error {
+	registry, err := NewRegistry(profiles)
+	if err != nil {
+		return err
+	}
+	e.mu.Lock()
+	ctx := e.ctx
+	e.mu.Unlock()
+	if ctx == nil {
+		return errors.New("the deception engine is not started")
+	}
+	return e.use(ctx, registry)
 }
 
 // Addr is the address of the listener, or nil before Start.
@@ -208,7 +253,7 @@ func (e *Engine) session(ctx context.Context, conn net.Conn, record *SessionReco
 	}
 	defer e.leave(source)
 
-	target, ok := e.registry.find(metadata.Destination)
+	target, ok := e.registry.Load().find(metadata.Destination)
 	if !ok {
 		// Never forwarded: the engine only closes the connection.
 		record.Outcome = OutcomeUnknownDestination

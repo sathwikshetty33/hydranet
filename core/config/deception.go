@@ -1,8 +1,11 @@
 package config
 
 import (
+	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
+	"log"
 	"os"
 	"strconv"
 	"strings"
@@ -16,6 +19,7 @@ import (
 // adds the parts that need the cluster.
 type deceptionConfig struct {
 	Engine            deception.Config
+	ProfilesFile      string
 	ReceiverNamespace string
 	ReceiverService   string
 	ReceiverPort      int32
@@ -43,19 +47,12 @@ func deceptionFromEnv() (*deceptionConfig, error) {
 	}
 	c.ReceiverPort = int32(port)
 
-	path := os.Getenv("DECEPTION_PROFILES_FILE")
-	if path == "" {
+	c.ProfilesFile = os.Getenv("DECEPTION_PROFILES_FILE")
+	if c.ProfilesFile == "" {
 		return nil, fmt.Errorf("DECEPTION_PROFILES_FILE is not set")
 	}
-	file, err := os.Open(path)
-	if err != nil {
-		return nil, fmt.Errorf("open deception profiles: %w", err)
-	}
-	defer file.Close()
-	decoder := json.NewDecoder(file)
-	decoder.DisallowUnknownFields()
-	if err := decoder.Decode(&c.Engine.Profiles); err != nil {
-		return nil, fmt.Errorf("read deception profiles %s: %w", path, err)
+	if c.Engine.Profiles, _, err = readProfiles(c.ProfilesFile); err != nil {
+		return nil, err
 	}
 
 	for _, limit := range []struct {
@@ -82,6 +79,69 @@ func deceptionFromEnv() (*deceptionConfig, error) {
 		}
 	}
 	return c, nil
+}
+
+// readProfiles also returns the content of the file and of the certificates it names, to
+// notice changes.
+func readProfiles(path string) ([]deception.ServiceProfile, string, error) {
+	content, err := os.ReadFile(path)
+	if err != nil {
+		return nil, "", fmt.Errorf("open deception profiles: %w", err)
+	}
+	var profiles []deception.ServiceProfile
+	decoder := json.NewDecoder(bytes.NewReader(content))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&profiles); err != nil {
+		return nil, string(content), fmt.Errorf("read deception profiles %s: %w", path, err)
+	}
+	for _, p := range profiles {
+		if p.TLS != nil {
+			for _, name := range []string{p.TLS.CertFile, p.TLS.KeyFile} {
+				part, _ := os.ReadFile(name) // the engine reports a missing file
+				content = append(content, part...)
+			}
+		}
+	}
+	return profiles, string(content), nil
+}
+
+// reloadingEngine applies changes of the profiles file while the engine runs.
+type reloadingEngine struct {
+	*deception.Engine
+	path  string
+	every time.Duration
+}
+
+func (r reloadingEngine) Start(ctx context.Context) error {
+	_, last, _ := readProfiles(r.path)
+	if err := r.Engine.Start(ctx); err != nil {
+		return err
+	}
+	go func() {
+		ticker := time.NewTicker(r.every)
+		defer ticker.Stop()
+		for {
+			select {
+			case <-ctx.Done():
+				return
+			case <-ticker.C:
+			}
+			profiles, content, err := readProfiles(r.path)
+			if content == last {
+				continue
+			}
+			last = content
+			if err == nil {
+				err = r.Engine.Update(profiles)
+			}
+			if err != nil {
+				log.Printf("deception: the changed profiles are not used: %v", err)
+				continue
+			}
+			log.Printf("deception: using the changed profiles")
+		}
+	}()
+	return nil
 }
 
 func valueOr(name, preset string) string {

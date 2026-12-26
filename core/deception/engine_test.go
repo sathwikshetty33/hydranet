@@ -194,7 +194,7 @@ func (panicking) Handle(context.Context, protocolhandler.StreamSession) error {
 
 func TestHandlerPanicDoesNotEndTheAgent(t *testing.T) {
 	e, records := start(t, nil)
-	e.registry.services[netip.MustParseAddrPort("10.1.0.50:1")] = service{name: "broken", handler: panicking{}}
+	e.registry.Load().services[netip.MustParseAddrPort("10.1.0.50:1")] = service{name: "broken", handler: panicking{}}
 	io.ReadAll(dial(t, e, pod, "10.1.0.50:1"))
 	if r := next(t, records); r.Outcome != OutcomeHandlerPanic {
 		t.Errorf("record %+v", r)
@@ -282,6 +282,24 @@ func TestFollowsTheServicesPods(t *testing.T) {
 	if _, err := NewEngine(Config{Address: "a", Metadata: ProxyV2Adapter{}, MaxConnections: 1, MaxConnectionsPerSource: 1, IdleTimeout: 1,
 		SessionTimeout: 1, Profiles: profiles(t, `[{"name": "a", "protocol": "http", "service": "a/b"}]`)}); err == nil {
 		t.Error("a Service was accepted without a way to look it up")
+	}
+}
+
+func TestUpdate(t *testing.T) {
+	endpoints := &fakeEndpoints{}
+	e, _ := start(t, func(c *Config) { c.Endpoints = endpoints })
+	if err := e.Update(profiles(t, `[{"name": "new", "protocol": "http", "service": "shop/new", "settings": {"default": {"body": "new"}}}]`)); err != nil {
+		t.Fatal(err)
+	}
+	endpoints.update(map[ServicePort][]netip.AddrPort{{"shop", "new", ""}: {netip.MustParseAddrPort("10.1.0.9:8080")}})
+	if got := get(t, dial(t, e, pod, "10.1.0.9:8080"), "/health"); got != "new" {
+		t.Errorf("got %q", got)
+	}
+	if err := e.Update(profiles(t, `[{"name": "a", "protocol": "smtp"}]`)); err == nil {
+		t.Error("invalid profiles were accepted")
+	}
+	if got := get(t, dial(t, e, pod, "10.1.0.9:8080"), "/"); got != "new" {
+		t.Errorf("after invalid profiles: %q", got)
 	}
 }
 

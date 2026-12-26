@@ -1,9 +1,16 @@
 package config
 
 import (
+	"context"
+	"io"
+	"net"
+	"net/http"
+	"net/netip"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/sathwikshetty33/hydranet/core/deception"
 )
@@ -61,6 +68,55 @@ func TestDeceptionRejectsBadSettings(t *testing.T) {
 	if _, err := deceptionFromEnv(); err == nil {
 		t.Error("a typing mistake in the profiles was accepted")
 	}
+}
+
+func TestChangedProfilesAreUsed(t *testing.T) {
+	setDeceptionEnv(t, webProfile)
+	c, err := deceptionFromEnv()
+	if err != nil {
+		t.Fatal(err)
+	}
+	c.Engine.Address, c.Engine.Metadata = "127.0.0.1:0", direct{}
+	engine, err := deception.NewEngine(c.Engine)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	if err := (reloadingEngine{engine, c.ProfilesFile, 20 * time.Millisecond}).Start(ctx); err != nil {
+		t.Fatal(err)
+	}
+	body := func() string {
+		answer, err := http.Get("http://" + engine.Addr().String())
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer answer.Body.Close()
+		text, _ := io.ReadAll(answer.Body)
+		return string(text)
+	}
+	write := func(text string) {
+		if err := os.WriteFile(c.ProfilesFile, []byte(text), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		time.Sleep(200 * time.Millisecond)
+	}
+	write("not json")
+	if got := body(); got != "hello" {
+		t.Errorf("after a broken file: %q", got)
+	}
+	write(strings.Replace(webProfile, "hello", "changed", 1))
+	http.DefaultClient.CloseIdleConnections()
+	if got := body(); got != "changed" {
+		t.Errorf("after a change: %q", got)
+	}
+}
+
+// direct gives every connection the destination of webProfile.
+type direct struct{}
+
+func (direct) Adapt(_ context.Context, conn net.Conn) (net.Conn, deception.ConnectionMetadata, error) {
+	return conn, deception.ConnectionMetadata{Source: netip.MustParseAddrPort(conn.RemoteAddr().String()), Destination: netip.MustParseAddrPort("192.0.2.20:8080")}, nil
 }
 
 func TestLabProfiles(t *testing.T) {

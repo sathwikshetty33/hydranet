@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	ciliumv2 "github.com/cilium/cilium/pkg/k8s/apis/cilium.io/v2"
 	corev1 "k8s.io/api/core/v1"
@@ -52,9 +53,11 @@ func NewHydranetAgent() (*HydranetAgent, error) {
 		deceptionConfig.Engine.Endpoints = deceptionkubernetes.Endpoints{Client: clientset}
 		deceptionConfig.Engine.PodName = deceptionkubernetes.NewPodNames(clientset).Find
 		deceptionConfig.Engine.Metadata = deception.ProxyV2Adapter{Trusted: cilium.NewEnvoyAddresses(kubeClient).Contains}
-		if agent.Deception, err = deception.NewEngine(deceptionConfig.Engine); err != nil {
+		engine, err := deception.NewEngine(deceptionConfig.Engine)
+		if err != nil {
 			return nil, fmt.Errorf("configure the deception engine: %w", err)
 		}
+		agent.Deception = reloadingEngine{engine, deceptionConfig.ProfilesFile, 10 * time.Second}
 		receiver.ReceiverNamespace = deceptionConfig.ReceiverNamespace
 		receiver.ReceiverService = deceptionConfig.ReceiverService
 		receiver.ReceiverPort = deceptionConfig.ReceiverPort
