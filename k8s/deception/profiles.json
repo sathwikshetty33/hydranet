@@ -5,6 +5,7 @@
     "protocol": "postgres",
     "settings": {
       "database": "shop",
+      "writable": true,
       "server_version": "16.4",
       "tables": {
         "users": {
@@ -92,6 +93,7 @@
     "protocol": "mysql",
     "settings": {
       "database": "wordpress",
+      "writable": true,
       "tables": {
         "wp_options": {
           "columns": ["option_id int", "option_name", "option_value", "autoload"],
@@ -137,7 +139,18 @@
             ["1", "1", "2026-09-02 12:20:41", "Opening the workshop", "The workshop opens on Monday.", "publish", "post"],
             ["4", "2", "2026-09-18 09:10:00", "Tool list", "A list of the tools we use.", "publish", "post"]
           ]
-        }
+        },
+        "wp_postmeta": {"columns": ["meta_id int", "post_id int", "meta_key", "meta_value"], "rows": []},
+        "wp_terms": {"columns": ["term_id int", "name", "slug", "term_group int"], "rows": [["1", "Uncategorized", "uncategorized", "0"]]},
+        "wp_term_taxonomy": {"columns": ["term_taxonomy_id int", "term_id int", "taxonomy", "description", "parent int", "count int"], "rows": [["1", "1", "category", "", "0", "2"]]},
+        "wp_term_relationships": {"columns": ["object_id int", "term_taxonomy_id int", "term_order int"], "rows": [["1", "1", "0"], ["4", "1", "0"]]},
+        "wp_termmeta": {"columns": ["meta_id int", "term_id int", "meta_key", "meta_value"], "rows": []},
+        "wp_comments": {
+          "columns": ["comment_ID int", "comment_post_ID int", "comment_author", "comment_author_email", "comment_author_IP", "comment_date timestamp", "comment_content", "comment_approved", "user_id int"],
+          "rows": []
+        },
+        "wp_commentmeta": {"columns": ["meta_id int", "comment_id int", "meta_key", "meta_value"], "rows": []},
+        "wp_links": {"columns": ["link_id int", "link_url", "link_name", "link_visible"], "rows": []}
       }
     }
   },
@@ -169,6 +182,7 @@
     "protocol": "postgres",
     "settings": {
       "database": "gitea",
+      "writable": true,
       "server_version": "16.4",
       "tables": {
         "user": {

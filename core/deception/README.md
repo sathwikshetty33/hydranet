@@ -19,8 +19,10 @@ isolated Pod -> Cilium policy -> Envoy -> engine: PROXY v2 header -> profile of 
 
 2. `kubectl -n hydranet-system set env ds/hydranet-agent DECEPTION_ENABLED=true`
 
-The agents read the profiles at start-up; restart them after a change. An agent does not
-start with an invalid profile.
+A change of the ConfigMap needs no restart. Kubernetes takes up to about a minute to bring it to
+the agents, which check the file every 10 seconds. Open connections keep the old profiles, and so
+does the agent if the new ones are invalid; it then writes the reason to its log. At start-up,
+an agent does not run with an invalid profile.
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -62,6 +64,7 @@ start with an invalid profile.
     "protocol": "postgres",
     "settings": {
       "database": "shop",
+      "writable": true,
       "tables": {
         "users": {"columns": ["id int", "email", "created_at timestamp"], "rows": [["1", "ann@example.com", "2026-10-01 08:00:00"]]}
       }
@@ -83,17 +86,22 @@ is explained at the `Settings` type of its handler in `protocol_handlers/`.
 
 | Protocol | Supported | Not supported |
 |---|---|---|
-| `http` | HTTP/1.x with keep-alive. Matches method and path; a final `*` matches every ending; the query is ignored | HTTP/2 |
+| `http` | HTTP/1.x and HTTP/2, with and without TLS. Matches method and path; a final `*` matches every ending; the query is ignored | gRPC, WebSocket, the upgrade from HTTP/1.1 to HTTP/2 |
 | `redis` | RESP2 and RESP3, common string and key commands. Changes last for the session | other data types |
-| `postgres`, `mysql` | password login, plain and prepared queries, transactions | writes, joins, grouping |
+| `postgres`, `mysql` | password login, plain and prepared queries, joins, sorting, writes, transactions | grouping, subqueries, `UNION` |
 
-**Databases.** The handlers answer `SELECT` on one table from `tables`: columns, `*`,
-`count(*)`, `LIMIT`, and conditions of the form `column = value` joined by `AND`. Other
-conditions are ignored, so all rows are returned, and `ORDER BY` keeps the order of the profile.
-The usual questions about the server also work, such as `\dt`, `SHOW TABLES` and `version()`.
-Everything else is refused, as for a user that can only read. `queries` holds answers to exact
-queries that need more. Column types are `text` (default), `int`, `numeric`, `timestamp` and
-`bool`; an empty value is NULL, except in text.
+**Databases.** The handlers answer `SELECT` from `tables`, with inner and left joins, `count(*)`,
+`ORDER BY` and `LIMIT`. Conditions can use `=`, `<`, `>`, `<=`, `>=`, `<>`, `LIKE`, `ILIKE`, `IN` and
+`IS NULL`, joined by `AND`. With any other condition, such as `OR`, `SELECT` returns all rows. The
+usual questions about the server also work, such as `\dt`, `SHOW TABLES` and `version()`. `queries`
+holds answers to exact queries that need more. Column types are `text` (default), `int`, `numeric`,
+`timestamp` and `bool`; an empty value is NULL, except in text.
+
+With `"writable": true`, `INSERT`, `UPDATE`, `DELETE`, `CREATE TABLE`, `DROP TABLE` and `TRUNCATE`
+work too, and transactions can be rolled back. The changes are kept in memory, up to 256 KiB, and
+only for that connection: the next connection may reach another agent, and starts with the profile
+again. Without the setting, writes are refused, as for a user that can only read. Everything
+that a handler does not know is refused in the same way.
 
 ## What is recorded
 
@@ -145,6 +153,18 @@ the lab shop, while a probe in the same Pod read a product from the database twi
   again after about a second, and the worker, which was not isolated, the real ones.
 - The agent used 41 MB, and no password was in its log.
 
+**The same on two nodes**, with one attacked backend Pod on each:
+
+- Both Pods were isolated in the first test. Their probes got the made-up product 0.4 s and 0.7 s
+  after it started. The test setup had raised their severity to about 30 before, as above.
+- Each Pod got made-up answers from the agents of both nodes. The worker kept reading the real database.
+- While the database Pod was replaced, all three Pods had errors for 2 to 3 seconds. Then they
+  got the same kind of answers as before.
+- The agents used 26 and 36 MB and did not restart.
+- Both Pods inserted a user and dropped a table. This changed nothing in the real database.
+- A changed ConfigMap was in use on both agents after 41 seconds, without a restart. A broken one
+  was reported in the log and not used.
+
 **The engine alone**, on two nodes with an earlier version:
 
 - Two isolated Pods, one per node, got only made-up answers. Other Pods reached the real service.
@@ -156,10 +176,11 @@ the lab shop, while a probe in the same Pod read a product from the database twi
 
 **Clients** that worked against the engine directly: curl, redis-cli, redis-py, psql, psycopg 3,
 asyncpg, mysql 9, PyMySQL, MySQL Connector and SQLAlchemy. The lab shop's backend ran on the
-made-up PostgreSQL, and WordPress 6.8 showed its login page from the made-up MariaDB.
+made-up PostgreSQL, including registering, ordering and changing products over one connection.
+WordPress 6.8 showed its login page, posts and search from the made-up MariaDB.
 
 ## Known limits
 
-- TCP only. Port 53 is not redirected.
-- The answers are fixed and writes are refused, so a careful attacker can notice them.
-- The agents read the profiles and certificates only when they start.
+- TCP only, because Cilium cannot redirect other traffic to Envoy. Port 53 is not redirected.
+- A careful attacker can notice the imitation. For example, a change in a database is gone on the
+  next connection, so an application with several connections may not find a row it just wrote.
