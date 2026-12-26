@@ -149,6 +149,17 @@ func TestReadParameters(t *testing.T) {
 	}
 }
 
+func TestDatesAndFloats(t *testing.T) {
+	// a datetime, a date and the double 14.5
+	body := "\x00\x00\x00\x00\x00" + "\x00\x01" + "\x0c\x00\x0a\x00\x05\x00" + "\x07\xea\x07\x0c\x01\x02\x03\x04" + "\x04\xea\x07\x0c\x01" + "\x00\x00\x00\x00\x00\x00\x2d\x40"
+	want := []string{"2026-12-01 02:03:04", "2026-12-01 00:00:00", "14.5"}
+	for i, p := range readParameters(body, 3) {
+		if p == nil || *p != want[i] {
+			t.Errorf("parameter %d: got %v, want %q", i, p, want[i])
+		}
+	}
+}
+
 func FuzzReadParameters(f *testing.F) {
 	f.Add("\x00\x01\x00\x00\x00\x00\x01\x08\x00\x00", 1)
 	f.Fuzz(func(_ *testing.T, body string, count int) { readParameters(body, count&0xffff) })

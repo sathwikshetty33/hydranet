@@ -12,6 +12,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"strconv"
 	"strings"
 	"time"
@@ -501,15 +502,23 @@ func readParameters(body string, count int) []*string {
 			continue // NULL
 		}
 		size, number := 0, true
-		switch types[2*i] {
+		kind := types[2*i]
+		switch kind {
 		case 1:
 			size = 1
 		case 2:
 			size = 2
-		case 3:
+		case 3, 4:
 			size = 4
-		case 8:
+		case 5, 8:
 			size = 8
+		case 7, 0x0a, 0x0c: // timestamp, date, datetime
+			number = false
+			if rest == "" {
+				return parameters
+			}
+			size = int(rest[0])
+			rest = rest[1:]
 		case 0x0f, 0xf6, 0xfc, 0xfd, 0xfe: // strings and decimals, up to 64 KiB
 			number = false
 			if rest == "" {
@@ -534,8 +543,17 @@ func readParameters(body string, count int) []*string {
 			for j := range size {
 				n |= uint64(value[j]) << (8 * j)
 			}
-			shift := 64 - 8*size
-			value = strconv.FormatInt(int64(n<<shift)>>shift, 10)
+			switch shift := 64 - 8*size; kind {
+			case 4:
+				value = strconv.FormatFloat(float64(math.Float32frombits(uint32(n))), 'f', -1, 32)
+			case 5:
+				value = strconv.FormatFloat(math.Float64frombits(n), 'f', -1, 64)
+			default:
+				value = strconv.FormatInt(int64(n<<shift)>>shift, 10)
+			}
+		} else if (kind == 7 || kind == 0x0a || kind == 0x0c) && size >= 4 {
+			clock := (value + "\x00\x00\x00")[4:7] // a date has none
+			value = fmt.Sprintf("%04d-%02d-%02d %02d:%02d:%02d", int(value[0])|int(value[1])<<8, value[2], value[3], clock[0], clock[1], clock[2])
 		}
 		parameters[i] = &value
 	}

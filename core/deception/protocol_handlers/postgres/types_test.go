@@ -34,6 +34,29 @@ func TestTypedColumnsAndNull(t *testing.T) {
 	}
 }
 
+func TestBinaryParameters(t *testing.T) {
+	for _, c := range []struct {
+		kind        int
+		value, want string
+	}{
+		{16, "\x01", "true"},
+		{701, "\x40\x2d\x00\x00\x00\x00\x00\x00", "14.5"},
+		{700, "\xbf\x80\x00\x00", "-1"},
+		{1082, "\x00\x00\x00\x1f", "2000-02-01"},
+		{1184, string(inBinary(sqldata.Timestamp, "2026-10-01 08:00:00")), "2026-10-01 08:00:00"},
+		{1700, string(numeric("14.50")), "14.50"},
+		{1700, string(numeric("-120000.0625")), "-120000.0625"},
+		{1700, "\x00\x01\xff\xff\x00\x00\x00\x02\x01\xf4", "0.05"},
+		{1700, "\x00\x00\x00\x00\x00\x00\x00\x00", "0"},
+		{1700, "\x00\x00\x00\x00\xc0\x00\x00\x00", ""},
+		{17, "x", ""},
+	} {
+		if got, _ := fromBinary(c.kind, c.value); got != c.want {
+			t.Errorf("type %d, %q: got %q, want %q", c.kind, c.value, got, c.want)
+		}
+	}
+}
+
 func TestParameters(t *testing.T) {
 	const settings = `{"tables": {"t": {"columns": ["id int", "name"], "rows": [["7", "ann"], ["8", "bob"]]}}}`
 	for name, c := range map[string][2]string{ // types of the statement; formats and value of the parameter
