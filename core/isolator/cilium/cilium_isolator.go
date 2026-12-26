@@ -52,6 +52,9 @@ type Config struct {
 	ReceiverNamespace string
 	ReceiverService   string
 	ReceiverPort      int32
+
+	// ReplacePods takes an isolated Pod out of its ReplicaSet and its Services.
+	ReplacePods bool
 }
 
 type CiliumIsolator struct {
@@ -541,6 +544,10 @@ func (c *CiliumIsolator) Isolate(
 			pod.UID,
 			err,
 		)
+	}
+
+	if c.config.ReplacePods {
+		go c.releaseLater(context.WithoutCancel(ctx), pod)
 	}
 
 	return nil

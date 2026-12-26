@@ -36,7 +36,7 @@ func NewHydranetAgent() (*HydranetAgent, error) {
 	}
 	agent := &HydranetAgent{TelemetryCollector: collector}
 
-	var receiver cilium.Config
+	receiver := cilium.Config{ReplacePods: strings.EqualFold(strings.TrimSpace(os.Getenv("ISOLATION_REPLACE_PODS")), "true")}
 	deceptionConfig, err := deceptionFromEnv()
 	if err != nil {
 		return nil, fmt.Errorf("configure the deception engine: %w", err)

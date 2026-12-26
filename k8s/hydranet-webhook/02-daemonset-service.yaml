@@ -43,6 +43,9 @@ spec:
               value: kube-system,kube-public,kube-node-lease,cilium-secrets,hydranet-system,hydranet-demo,cert-manager
             - name: SOCKETPATH
               value: /var/run/tetragon/tetragon.sock
+            # "true": an isolated Pod leaves its Services, and its ReplicaSet starts a new one.
+            - name: ISOLATION_REPLACE_PODS
+              value: "false"
             # The deception engine, see core/deception/README.md.
             - name: DECEPTION_ENABLED
               value: "false"
