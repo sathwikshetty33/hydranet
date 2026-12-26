@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
+	"time"
 
 	"github.com/sathwikshetty33/hydranet/core/config"
 )
@@ -27,6 +28,20 @@ func main() {
 	if err := hydranetAgent.TelemetryCollector.Start(ctx); err != nil {
 		// TODO: Add a retry mechanism with exponential backoff here.
 		log.Fatalf("Error while starting Telemetry collector: %v", err)
+	}
+
+	// The engine must be ready before the isolator can send traffic to it.
+	if engine := hydranetAgent.Deception; engine != nil {
+		if err := engine.Start(ctx); err != nil {
+			log.Fatalf("Error while starting the deception engine: %v", err)
+		}
+		defer func() {
+			shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+			defer cancel()
+			if err := engine.Shutdown(shutdownCtx); err != nil {
+				log.Printf("Error while stopping the deception engine: %v", err)
+			}
+		}()
 	}
 
 	if err := hydranetAgent.Isolator.Start(ctx); err != nil {

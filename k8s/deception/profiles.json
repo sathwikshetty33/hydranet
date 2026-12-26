@@ -1,0 +1,224 @@
+[
+  {
+    "name": "shop-postgres",
+    "service": "hydranet-lab/postgres",
+    "protocol": "postgres",
+    "settings": {
+      "database": "shop",
+      "writable": true,
+      "server_version": "16.4",
+      "tables": {
+        "users": {
+          "columns": ["id int", "email", "password_hash", "created_at timestamp"],
+          "rows": [
+            ["1", "m.keller@example.com", "pbkdf2_sha256$310000$a4c123b1612dd272d1371c17149d4395$36b3216fdaeeb975729fae923d5a4fd12aabfe228f219e9cb0eb53f16947ccf2", "2026-10-10 08:00:11"],
+            ["2", "ines.duarte@example.com", "pbkdf2_sha256$310000$5ec84d8dbc74254770f58904dba41ecc$cc3fc1626e53a13043b026c48bbf33feff9243a8f506b40928b5b7a767c76fb0", "2026-10-11 08:01:11"],
+            ["3", "t.okafor@example.com", "pbkdf2_sha256$310000$08f86bebb2737f6a6f0fb23c6f5da2ce$c255404e4fb440034d6608697a8d41bed440e50454f31af3176813e02ea68ef7", "2026-10-12 08:02:11"],
+            ["4", "shop-admin@example.com", "pbkdf2_sha256$310000$86e4d3cea27d26934b484e73cf575dca$d6ba2b0aee0ca923732881584d8c4fa2815d2802827283e0ad84173581569969", "2026-10-13 08:03:11"]
+          ]
+        },
+        "products": {
+          "columns": ["id int", "name", "description", "price numeric", "stock int", "image_id", "created_at timestamp"],
+          "rows": [
+            ["1", "Enamel mug", "White enamel, 350 ml", "14.50", "120", "", "2026-11-01 09:14:21"],
+            ["2", "Linen apron", "Washed linen, one size", "39.00", "34", "", "2026-11-02 09:14:22"],
+            ["3", "Oak board", "Oiled oak, 40 x 25 cm", "52.00", "18", "", "2026-11-03 09:14:23"],
+            ["4", "Steel kettle", "1.2 l, for all hobs", "68.90", "9", "", "2026-11-04 09:14:24"]
+          ]
+        },
+        "orders": {
+          "columns": ["id int", "user_id int", "product_id int", "quantity int", "total numeric", "status", "created_at timestamp"],
+          "rows": [
+            ["1", "1", "2", "1", "39.00", "fulfilled", "2026-11-20 10:31:02"],
+            ["2", "3", "1", "4", "58.00", "fulfilled", "2026-11-21 16:05:47"],
+            ["3", "2", "4", "1", "68.90", "fulfilled", "2026-11-23 07:44:19"]
+          ]
+        },
+        "uploads": {
+          "columns": ["id int", "owner_id int", "original_name", "mime_type", "size_bytes int", "created_at timestamp"],
+          "rows": []
+        },
+        "alembic_version": {"columns": ["version_num"], "rows": [["0001"]]}
+      }
+    }
+  },
+  {
+    "name": "shop-backend",
+    "service": "hydranet-lab/backend",
+    "protocol": "http",
+    "settings": {
+      "server": "uvicorn",
+      "responses": [
+        {"method": "GET", "path": "/healthz", "headers": {"Content-Type": "application/json"}, "body": "{\"status\":\"ok\"}"},
+        {"method": "GET", "path": "/readyz", "headers": {"Content-Type": "application/json"}, "body": "{\"status\":\"ready\"}"},
+        {"method": "GET", "path": "/api/products", "headers": {"Content-Type": "application/json"}, "body": "[{\"name\":\"Enamel mug\",\"description\":\"White enamel, 350 ml\",\"price\":\"14.50\",\"stock\":120,\"image_id\":null,\"id\":1,\"created_at\":\"2026-11-01T09:14:21\"},{\"name\":\"Linen apron\",\"description\":\"Washed linen, one size\",\"price\":\"39.00\",\"stock\":34,\"image_id\":null,\"id\":2,\"created_at\":\"2026-11-02T09:14:22\"},{\"name\":\"Oak board\",\"description\":\"Oiled oak, 40 x 25 cm\",\"price\":\"52.00\",\"stock\":18,\"image_id\":null,\"id\":3,\"created_at\":\"2026-11-03T09:14:23\"},{\"name\":\"Steel kettle\",\"description\":\"1.2 l, for all hobs\",\"price\":\"68.90\",\"stock\":9,\"image_id\":null,\"id\":4,\"created_at\":\"2026-11-04T09:14:24\"}]"},
+        {"method": "GET", "path": "/api/products/1", "headers": {"Content-Type": "application/json"}, "body": "{\"name\":\"Enamel mug\",\"description\":\"White enamel, 350 ml\",\"price\":\"14.50\",\"stock\":120,\"image_id\":null,\"id\":1,\"created_at\":\"2026-11-01T09:14:21\"}"},
+        {"method": "GET", "path": "/api/products/2", "headers": {"Content-Type": "application/json"}, "body": "{\"name\":\"Linen apron\",\"description\":\"Washed linen, one size\",\"price\":\"39.00\",\"stock\":34,\"image_id\":null,\"id\":2,\"created_at\":\"2026-11-02T09:14:22\"}"},
+        {"method": "GET", "path": "/api/products/3", "headers": {"Content-Type": "application/json"}, "body": "{\"name\":\"Oak board\",\"description\":\"Oiled oak, 40 x 25 cm\",\"price\":\"52.00\",\"stock\":18,\"image_id\":null,\"id\":3,\"created_at\":\"2026-11-03T09:14:23\"}"},
+        {"method": "GET", "path": "/api/products/4", "headers": {"Content-Type": "application/json"}, "body": "{\"name\":\"Steel kettle\",\"description\":\"1.2 l, for all hobs\",\"price\":\"68.90\",\"stock\":9,\"image_id\":null,\"id\":4,\"created_at\":\"2026-11-04T09:14:24\"}"},
+        {"method": "GET", "path": "/api/products/*", "status": 404, "headers": {"Content-Type": "application/json"}, "body": "{\"detail\":\"product not found\"}"},
+        {"path": "/api/products*", "status": 401, "headers": {"Content-Type": "application/json"}, "body": "{\"detail\":\"invalid credentials\"}"},
+        {"path": "/api/orders*", "status": 401, "headers": {"Content-Type": "application/json"}, "body": "{\"detail\":\"invalid credentials\"}"},
+        {"path": "/api/uploads*", "status": 401, "headers": {"Content-Type": "application/json"}, "body": "{\"detail\":\"invalid credentials\"}"},
+        {"method": "POST", "path": "/api/auth/*", "status": 401, "headers": {"Content-Type": "application/json"}, "body": "{\"detail\":\"invalid credentials\"}"},
+        {"method": "GET", "path": "/api/rates", "status": 503, "headers": {"Content-Type": "application/json"}, "body": "{\"detail\":\"rates provider unavailable\"}"}
+      ],
+      "default": {
+        "status": 404,
+        "headers": {"Content-Type": "application/json"},
+        "body": "{\"detail\":\"Not Found\"}"
+      }
+    }
+  },
+  {
+    "name": "shop-frontend",
+    "service": "hydranet-lab/frontend",
+    "protocol": "http",
+    "settings": {
+      "server": "nginx",
+      "responses": [
+        {"method": "GET", "path": "/nginx-health", "headers": {"Content-Type": "text/plain"}, "body": "ok\n"},
+        {"path": "/api/*", "status": 401, "headers": {"Content-Type": "application/json"}, "body": "{\"detail\":\"invalid credentials\"}"}
+      ],
+      "default": {
+        "status": 200,
+        "headers": {"Content-Type": "text/html"},
+        "body": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Shop</title></head>\n<body><div id=\"root\"></div></body>\n</html>\n"
+      }
+    }
+  },
+  {
+    "name": "wordpress-mariadb",
+    "service": "hydranet-wordpress/mariadb",
+    "protocol": "mysql",
+    "settings": {
+      "database": "wordpress",
+      "writable": true,
+      "tables": {
+        "wp_options": {
+          "columns": ["option_id int", "option_name", "option_value", "autoload"],
+          "rows": [
+            ["1", "siteurl", "http://127.0.0.1:18080", "on"],
+            ["2", "home", "http://127.0.0.1:18080", "on"],
+            ["3", "blogname", "Workshop notes", "on"],
+            ["4", "admin_email", "editor@example.com", "on"],
+            ["5", "template", "twentytwentyfive", "on"],
+            ["6", "stylesheet", "twentytwentyfive", "on"],
+            ["7", "active_plugins", "a:0:{}", "on"],
+            ["8", "db_version", "60421", "on"]
+          ]
+        },
+        "wp_users": {
+          "columns": [
+            "ID int",
+            "user_login",
+            "user_pass",
+            "user_nicename",
+            "user_email",
+            "user_url",
+            "user_registered timestamp",
+            "user_activation_key",
+            "user_status int",
+            "display_name"
+          ],
+          "rows": [
+            ["1", "editor", "$wp$2y$10$3UgqAeC/AW6d3L19wlZbpXPxqEO/He1SFIuidjD4VSg3.fsondClZ", "editor", "editor@example.com", "", "2026-09-02 12:20:41", "", "0", "Editor"],
+            ["2", "j.lind", "$wp$2y$10$rV.ouI6hXd.JfJQxDwAkkbIRvn9RiQD0PAbIBDPsLu3EAd8f.4GJG", "j-lind", "j.lind@example.com", "", "2026-09-15 07:58:03", "", "0", "J. Lind"]
+          ]
+        },
+        "wp_usermeta": {
+          "columns": ["umeta_id int", "user_id int", "meta_key", "meta_value"],
+          "rows": [
+            ["1", "1", "wp_capabilities", "a:1:{s:13:\"administrator\";b:1;}"],
+            ["2", "2", "wp_capabilities", "a:1:{s:6:\"author\";b:1;}"]
+          ]
+        },
+        "wp_posts": {
+          "columns": ["ID int", "post_author int", "post_date timestamp", "post_title", "post_content", "post_status", "post_type"],
+          "rows": [
+            ["1", "1", "2026-09-02 12:20:41", "Opening the workshop", "The workshop opens on Monday.", "publish", "post"],
+            ["4", "2", "2026-09-18 09:10:00", "Tool list", "A list of the tools we use.", "publish", "post"]
+          ]
+        },
+        "wp_postmeta": {"columns": ["meta_id int", "post_id int", "meta_key", "meta_value"], "rows": []},
+        "wp_terms": {"columns": ["term_id int", "name", "slug", "term_group int"], "rows": [["1", "Uncategorized", "uncategorized", "0"]]},
+        "wp_term_taxonomy": {"columns": ["term_taxonomy_id int", "term_id int", "taxonomy", "description", "parent int", "count int"], "rows": [["1", "1", "category", "", "0", "2"]]},
+        "wp_term_relationships": {"columns": ["object_id int", "term_taxonomy_id int", "term_order int"], "rows": [["1", "1", "0"], ["4", "1", "0"]]},
+        "wp_termmeta": {"columns": ["meta_id int", "term_id int", "meta_key", "meta_value"], "rows": []},
+        "wp_comments": {
+          "columns": ["comment_ID int", "comment_post_ID int", "comment_author", "comment_author_email", "comment_author_IP", "comment_date timestamp", "comment_content", "comment_approved", "user_id int"],
+          "rows": []
+        },
+        "wp_commentmeta": {"columns": ["meta_id int", "comment_id int", "meta_key", "meta_value"], "rows": []},
+        "wp_links": {"columns": ["link_id int", "link_url", "link_name", "link_visible"], "rows": []}
+      }
+    }
+  },
+  {
+    "name": "wordpress",
+    "service": "hydranet-wordpress/wordpress",
+    "protocol": "http",
+    "settings": {
+      "server": "Apache/2.4.65 (Debian)",
+      "responses": [
+        {"path": "/", "headers": {"Content-Type": "text/html; charset=UTF-8", "X-Powered-By": "PHP/8.3.26"}, "body": "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head><meta charset=\"UTF-8\"><meta name=\"generator\" content=\"WordPress 6.8.3\"><title>Workshop notes</title></head>\n<body><h1>Workshop notes</h1><h2>Tool list</h2><p>A list of the tools we use.</p><h2>Opening the workshop</h2><p>The workshop opens on Monday.</p></body>\n</html>\n"},
+        {"method": "GET", "path": "/wp-login.php", "headers": {"Content-Type": "text/html; charset=UTF-8", "X-Powered-By": "PHP/8.3.26"}, "body": "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head><meta charset=\"UTF-8\"><title>Log In &lsaquo; Workshop notes &#8212; WordPress</title></head>\n<body class=\"login\">\n<form name=\"loginform\" id=\"loginform\" action=\"/wp-login.php\" method=\"post\">\n<p><label for=\"user_login\">Username or Email Address</label><input type=\"text\" name=\"log\" id=\"user_login\"></p>\n<p><label for=\"user_pass\">Password</label><input type=\"password\" name=\"pwd\" id=\"user_pass\"></p>\n<p><input type=\"submit\" name=\"wp-submit\" value=\"Log In\"></p>\n</form>\n</body>\n</html>\n"},
+        {"method": "POST", "path": "/wp-login.php", "headers": {"Content-Type": "text/html; charset=UTF-8", "X-Powered-By": "PHP/8.3.26"}, "body": "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head><meta charset=\"UTF-8\"><title>Log In &lsaquo; Workshop notes &#8212; WordPress</title></head>\n<body class=\"login\">\n<form name=\"loginform\" id=\"loginform\" action=\"/wp-login.php\" method=\"post\">\n<div id=\"login_error\"><strong>Error:</strong> The username or password you entered is incorrect.</div>\n<p><label for=\"user_login\">Username or Email Address</label><input type=\"text\" name=\"log\" id=\"user_login\"></p>\n<p><label for=\"user_pass\">Password</label><input type=\"password\" name=\"pwd\" id=\"user_pass\"></p>\n<p><input type=\"submit\" name=\"wp-submit\" value=\"Log In\"></p>\n</form>\n</body>\n</html>\n"},
+        {"path": "/wp-admin/*", "status": 302, "headers": {"Content-Type": "text/html; charset=UTF-8", "X-Powered-By": "PHP/8.3.26", "Location": "/wp-login.php"}},
+        {"method": "GET", "path": "/wp-json/wp/v2/users", "headers": {"Content-Type": "application/json; charset=UTF-8"}, "body": "[{\"id\":1,\"name\":\"Editor\",\"slug\":\"editor\"},{\"id\":2,\"name\":\"J. Lind\",\"slug\":\"j-lind\"}]"},
+        {"method": "GET", "path": "/xmlrpc.php", "status": 405, "headers": {"Content-Type": "text/html; charset=UTF-8", "X-Powered-By": "PHP/8.3.26"}, "body": "XML-RPC server accepts POST requests only."},
+        {"path": "/wp-includes/images/blank.gif", "headers": {"Content-Type": "image/gif"}}
+      ],
+      "default": {
+        "status": 404,
+        "headers": {"Content-Type": "text/html; charset=iso-8859-1"},
+        "body": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>404 Not Found</title>\n</head><body>\n<h1>Not Found</h1>\n<p>The requested URL was not found on this server.</p>\n</body></html>\n"
+      }
+    }
+  },
+  {
+    "name": "gitea-db",
+    "service": "hydranet-gitea/gitea-db",
+    "protocol": "postgres",
+    "settings": {
+      "database": "gitea",
+      "writable": true,
+      "server_version": "16.4",
+      "tables": {
+        "user": {
+          "columns": ["id int", "lower_name", "name", "email", "passwd", "is_admin bool"],
+          "rows": [
+            ["1", "maintainer", "maintainer", "maintainer@example.com", "f828767efc2f91624a8940f1f836f99eee3692f09e2e8c662248b483b7ffc050fec94dbca3a0aac36098b2cc2bd818319478", "t"],
+            ["2", "buildbot", "buildbot", "buildbot@example.com", "da6bd0c621de49f145fda9988c79fc35526f7eaed46725a2a7b860dcd6c8a1f8b46287cced9041dff02cee737443e2104719", "f"]
+          ]
+        },
+        "repository": {
+          "columns": ["id int", "owner_id int", "lower_name", "name", "is_private bool"],
+          "rows": [["1", "1", "handbook", "handbook", "t"], ["2", "1", "site", "site", "f"]]
+        },
+        "access_token": {
+          "columns": ["id int", "uid int", "name", "token_hash", "token_last_eight"],
+          "rows": [
+            ["1", "2", "ci", "48d33296c87009e8a7f770d9106fd287db7f1adbc60926f6967e7893f57fd14c1604d115cea325a65e19cbae530282bd36cb", "9d21f6be"]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "gitea",
+    "service": "hydranet-gitea/gitea",
+    "protocol": "http",
+    "settings": {
+      "responses": [
+        {"method": "GET", "path": "/api/healthz", "headers": {"Content-Type": "application/json"}, "body": "{\"status\":\"pass\",\"description\":\"Gitea: Git with a cup of tea\"}"},
+        {"method": "GET", "path": "/api/v1/version", "headers": {"Content-Type": "application/json"}, "body": "{\"version\":\"1.27.3\"}"},
+        {"method": "GET", "path": "/api/v1/repos/search", "headers": {"Content-Type": "application/json"}, "body": "{\"ok\":true,\"data\":[{\"id\":2,\"name\":\"site\",\"full_name\":\"maintainer/site\",\"private\":false}]}"},
+        {"path": "/api/v1/*", "status": 401, "headers": {"Content-Type": "application/json"}, "body": "{\"message\":\"token is required\",\"url\":\"http://127.0.0.1:18081/api/swagger\"}"},
+        {"path": "/user/login", "headers": {"Content-Type": "text/html; charset=UTF-8"}, "body": "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head><meta charset=\"utf-8\"><title>Sign In - Gitea: Git with a cup of tea</title></head>\n<body><form action=\"/user/login\" method=\"post\"><input name=\"user_name\"><input name=\"password\" type=\"password\"><button>Sign In</button></form></body>\n</html>\n"},
+        {"path": "/", "status": 303, "headers": {"Location": "/user/login"}}
+      ],
+      "default": {"status": 404, "headers": {"Content-Type": "text/plain; charset=utf-8"}, "body": "Not found.\n"}
+    }
+  }
+]

@@ -5,11 +5,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"reflect"
+	"slices"
 
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/types"
+	"k8s.io/client-go/util/retry"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
@@ -22,6 +24,7 @@ const (
 	SharedListener   = "hydranet-redirect"
 
 	OriginalSourceAddressAnnotation = "cec.cilium.io/use-original-source-address"
+	ProxyProtocolUpstreamTransport  = "envoy.transport_sockets.upstream_proxy_protocol"
 )
 
 type EnvoyConfig struct {
@@ -141,6 +144,24 @@ func (m *CiliumEnvoyConfigManager) desired() *unstructured.Unstructured {
 				"connect_timeout": "5s",
 				"type":            "EDS",
 				"lb_policy":       "ROUND_ROBIN",
+				// Carry the intercepted connection's addresses to the shared
+				// receiver. In Cilium's redirect path the destination is the
+				// backend endpoint IP/port, which the profile registry maps.
+				"transport_socket": map[string]interface{}{
+					"name": ProxyProtocolUpstreamTransport,
+					"typed_config": map[string]interface{}{
+						"@type": "type.googleapis.com/envoy.extensions.transport_sockets.proxy_protocol.v3.ProxyProtocolUpstreamTransport",
+						"config": map[string]interface{}{
+							"version": "V2",
+						},
+						"transport_socket": map[string]interface{}{
+							"name": "envoy.transport_sockets.raw_buffer",
+							"typed_config": map[string]interface{}{
+								"@type": "type.googleapis.com/envoy.extensions.transport_sockets.raw_buffer.v3.RawBuffer",
+							},
+						},
+					},
+				},
 
 				"eds_cluster_config": map[string]interface{}{
 					"service_name": serviceName,
@@ -179,7 +200,7 @@ func (m *CiliumEnvoyConfigManager) Ensure(ctx context.Context) error {
 	)
 
 	if err == nil {
-		return validateExisting(existing, desired)
+		return m.reconcileExisting(ctx, desired)
 	}
 
 	if !apierrors.IsNotFound(err) {
@@ -215,10 +236,69 @@ func (m *CiliumEnvoyConfigManager) Ensure(ctx context.Context) error {
 			)
 		}
 
-		return validateExisting(existing, desired)
+		return m.reconcileExisting(ctx, desired)
 	}
 
 	return nil
+}
+
+// reconcileExisting accepts the desired CCEC. It upgrades the ones that earlier HydraNet
+// versions created: without the PROXY v2 transport, for this receiver or for the default
+// one. Any other difference remains an error.
+func (m *CiliumEnvoyConfigManager) reconcileExisting(
+	ctx context.Context,
+	desired *unstructured.Unstructured,
+) error {
+	defaultReceiver := &CiliumEnvoyConfigManager{config: EnvoyConfig{
+		ReceiverNamespace: DefaultReceiverNamespace,
+		ReceiverService:   DefaultReceiverService,
+		ReceiverPort:      DefaultReceiverPort,
+	}}
+	upgradable := []*unstructured.Unstructured{
+		m.desiredWithoutProxyProtocol(),
+		defaultReceiver.desiredWithoutProxyProtocol(),
+		defaultReceiver.desired(),
+	}
+	return retry.RetryOnConflict(retry.DefaultRetry, func() error {
+		current := ccecObject()
+		if err := m.client.Get(ctx, types.NamespacedName{Name: SharedConfigName}, current); err != nil {
+			return fmt.Errorf("get shared CCEC %q during validation: %w", SharedConfigName, err)
+		}
+		err := validateExisting(current, desired)
+		if err == nil {
+			return nil
+		}
+		if !slices.ContainsFunc(upgradable, func(old *unstructured.Unstructured) bool {
+			return validateExisting(current, old) == nil
+		}) {
+			return err
+		}
+
+		before := current.DeepCopy()
+		current.Object["spec"] = desired.Object["spec"]
+		patch := client.MergeFromWithOptions(before, client.MergeFromWithOptimisticLock{})
+		if err := m.client.Patch(ctx, current, patch); err != nil {
+			return fmt.Errorf("upgrade shared CCEC %q: %w", SharedConfigName, err)
+		}
+		return nil
+	})
+}
+
+func (m *CiliumEnvoyConfigManager) desiredWithoutProxyProtocol() *unstructured.Unstructured {
+	legacy := m.desired()
+	resources, found, err := unstructured.NestedSlice(legacy.Object, "spec", "resources")
+	if err != nil || !found || len(resources) < 2 {
+		return legacy
+	}
+	cluster, ok := resources[1].(map[string]interface{})
+	if !ok {
+		return legacy
+	}
+	delete(cluster, "transport_socket")
+	if err := unstructured.SetNestedSlice(legacy.Object, resources, "spec", "resources"); err != nil {
+		return legacy
+	}
+	return legacy
 }
 
 func validateExisting(
