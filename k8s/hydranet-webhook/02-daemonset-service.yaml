@@ -43,7 +43,15 @@ spec:
               value: kube-system,kube-public,kube-node-lease,cilium-secrets,hydranet-system,hydranet-demo,cert-manager
             - name: SOCKETPATH
               value: /var/run/tetragon/tetragon.sock
+            # The deception engine, see core/deception/README.md.
+            - name: DECEPTION_ENABLED
+              value: "false"
+            - name: DECEPTION_PROFILES_FILE
+              value: /etc/hydranet/deception/profiles.json
           ports:
+            - name: deception
+              containerPort: 8080
+              protocol: TCP
             - name: webhook
               containerPort: 9443
               protocol: TCP
@@ -77,6 +85,12 @@ spec:
             - name: tetragon-socket
               mountPath: /var/run/tetragon
               readOnly: true
+            - name: deception-profiles
+              mountPath: /etc/hydranet/deception
+              readOnly: true
+            - name: deception-tls
+              mountPath: /etc/hydranet/deception-tls
+              readOnly: true
       volumes:
         - name: webhook-tls
           secret:
@@ -86,6 +100,16 @@ spec:
           hostPath:
             path: /var/run/tetragon
             type: Directory
+        - name: deception-profiles
+          configMap:
+            name: hydranet-deception-profiles
+            optional: true
+        # A certificate for imitated services that speak TLS.
+        - name: deception-tls
+          secret:
+            secretName: hydranet-deception-tls
+            optional: true
+            defaultMode: 0440
 ---
 apiVersion: v1
 kind: Service
@@ -99,4 +123,19 @@ spec:
     - name: https
       port: 443
       targetPort: webhook
+      protocol: TCP
+---
+# Envoy sends the redirected traffic of isolated Pods here.
+apiVersion: v1
+kind: Service
+metadata:
+  name: hydranet-deception
+  namespace: hydranet-system
+spec:
+  selector:
+    app.kubernetes.io/name: hydranet-agent
+  ports:
+    - name: deception
+      port: 8080
+      targetPort: deception
       protocol: TCP

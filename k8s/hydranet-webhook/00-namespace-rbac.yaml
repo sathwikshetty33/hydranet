@@ -22,6 +22,11 @@ rules:
     resources: ["pods"]
     verbs: ["get", "list", "patch"]
 
+  # The Pods of the Services that the deception engine imitates.
+  - apiGroups: ["discovery.k8s.io"]
+    resources: ["endpointslices"]
+    verbs: ["list", "watch"]
+
   - apiGroups: ["cilium.io"]
     resources: ["ciliumclusterwidenetworkpolicies"]
     verbs: ["get", "create", "patch"]
