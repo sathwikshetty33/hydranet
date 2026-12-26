@@ -1,0 +1,24 @@
+concurrent-5 batch 2/10
+concurrent-5 batch 3/10
+concurrent-5 batch 4/10
+concurrent-5 batch 5/10
+concurrent-5 batch 6/10
+concurrent-5 batch 7/10
+concurrent-5 batch 8/10
+concurrent-5 batch 9/10
+concurrent-5 batch 10/10
+remote invocation server->worker 1/5
+remote invocation server->worker 2/5
+remote invocation server->worker 3/5
+remote invocation server->worker 4/5
+remote invocation server->worker 5/5
+remote invocation worker->server 1/5
+remote invocation worker->server 2/5
+remote invocation worker->server 3/5
+remote invocation worker->server 4/5
+remote invocation worker->server 5/5
+established 1/5
+established 2/5
+established 3/5
+established 4/5
+established 5/5

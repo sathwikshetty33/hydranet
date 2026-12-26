@@ -1,0 +1,45 @@
+{
+  "batch": 1,
+  "size": 2,
+  "barrier": "2026-12-08T15:26:16.697752Z",
+  "targets": [
+    {
+      "pod": "src-021-2df17",
+      "uuid": "4588abd6-b960-4c5f-a0e4-3b144a8779b1",
+      "identity": 12909,
+      "success": "success"
+    },
+    {
+      "pod": "src-022-5c48f",
+      "uuid": "a9775358-0123-40c0-b5b9-98e430aa0b41",
+      "identity": 29375,
+      "success": "success"
+    }
+  ],
+  "all_uuids_in_selector": true,
+  "selector_duplicate_count": 0,
+  "resource_version": "23611",
+  "selector_count": 67,
+  "individual_isolate": [
+    {
+      "helper": "iso-021-2df17",
+      "success": true,
+      "events": {
+        "STARTED": "2026-12-08T15:26:18.10815698Z",
+        "T0": "2026-12-08T15:26:18.164703452Z",
+        "T1": "2026-12-08T15:26:18.262725175Z"
+      },
+      "log": "{\"event\":\"STARTED\",\"time\":\"2026-12-08T15:26:18.10815698Z\"}\n{\"event\":\"T0\",\"time\":\"2026-12-08T15:26:18.164703452Z\"}\n{\"event\":\"T1\",\"time\":\"2026-12-08T15:26:18.262725175Z\"}\n"
+    },
+    {
+      "helper": "iso-022-5c48f",
+      "success": true,
+      "events": {
+        "STARTED": "2026-12-08T15:26:17.480082787Z",
+        "T0": "2026-12-08T15:26:17.484413692Z",
+        "T1": "2026-12-08T15:26:17.570364501Z"
+      },
+      "log": "{\"event\":\"STARTED\",\"time\":\"2026-12-08T15:26:17.480082787Z\"}\n{\"event\":\"T0\",\"time\":\"2026-12-08T15:26:17.484413692Z\"}\n{\"event\":\"T1\",\"time\":\"2026-12-08T15:26:17.570364501Z\"}\n"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+A worker 2/10
+A worker 3/10
+A worker 4/10
+A worker 5/10
+A worker 6/10
+A worker 7/10
+A worker 8/10
+A worker 9/10
+A worker 10/10
+B server->worker 1/10
+B server->worker 2/10
+B server->worker 3/10
+B server->worker 4/10
+B server->worker 5/10
+B server->worker 6/10
+B server->worker 7/10
+B server->worker 8/10
+B server->worker 9/10
+B server->worker 10/10
+B worker->server 1/10
+B worker->server 2/10
+B worker->server 3/10
+B worker->server 4/10
+B worker->server 5/10
+B worker->server 6/10
+B worker->server 7/10
+B worker->server 8/10
+B worker->server 9/10
+B worker->server 10/10
+C-service-clusterip-distributed 1/5
+BENCHMARK_FATAL: source pod not Ready src-030-f9e56: Error from server (NotFound): pods "src-030-f9e56" not found
+
+Traceback (most recent call last):
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 494, in <module>
+    try: main()
+         ^^^^^^
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 471, in main
+    run_sequential_scenarios()
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 368, in run_sequential_scenarios
+    run_one(scen,i,src,dest or '',NODES[dst])
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 190, in run_one
+    t=create_source(tid,node_key,destination)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 70, in create_source
+    if p.returncode: raise RuntimeError(f'source pod not Ready {name}: '+(p.stdout or '')[-1500:])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: source pod not Ready src-030-f9e56: Error from server (NotFound): pods "src-030-f9e56" not found
+

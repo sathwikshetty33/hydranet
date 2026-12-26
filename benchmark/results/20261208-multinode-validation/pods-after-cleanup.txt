@@ -1,0 +1,11 @@
+NAMESPACE     NAME                                      READY   STATUS      RESTARTS       AGE     IP            NODE                       NOMINATED NODE   READINESS GATES
+kube-system   cilium-2tj8z                              1/1     Running     2 (23m ago)    3h42m   172.29.0.4    k3d-hydranet-mn-agent-0    <none>           <none>
+kube-system   cilium-cvln5                              1/1     Running     2 (24m ago)    3h42m   172.29.0.3    k3d-hydranet-mn-server-0   <none>           <none>
+kube-system   cilium-envoy-g9wfn                        1/1     Running     2 (24m ago)    4h18m   172.29.0.3    k3d-hydranet-mn-server-0   <none>           <none>
+kube-system   cilium-envoy-pp6dh                        1/1     Running     2 (23m ago)    4h18m   172.29.0.4    k3d-hydranet-mn-agent-0    <none>           <none>
+kube-system   cilium-operator-6c987dd86c-fwl9w          1/1     Running     1 (23m ago)    3h25m   172.29.0.4    k3d-hydranet-mn-agent-0    <none>           <none>
+kube-system   coredns-d58955f79-dffzf                   1/1     Running     0              22m     10.52.1.229   k3d-hydranet-mn-server-0   <none>           <none>
+kube-system   helm-install-gateway-api-crd-mgstd        0/1     Completed   4 (4h3m ago)   4h19m   <none>        k3d-hydranet-mn-agent-0    <none>           <none>
+kube-system   hubble-relay-78dffb9bc7-k2jk2             1/1     Running     0              32m     10.52.1.71    k3d-hydranet-mn-server-0   <none>           <none>
+kube-system   local-path-provisioner-5f855fd5cb-6wqx6   1/1     Running     0              22m     10.52.1.62    k3d-hydranet-mn-server-0   <none>           <none>
+kube-system   metrics-server-74889fb6f9-pb9mh           1/1     Running     0              22m     10.52.0.205   k3d-hydranet-mn-agent-0    <none>           <none>

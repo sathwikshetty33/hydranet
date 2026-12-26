@@ -1,0 +1,294 @@
+KVStore:                Disabled   
+Kubernetes:             Ok         1.37 (v1.37.2+k3s1) [linux/amd64]
+Kubernetes APIs:        ["cilium/v2::CiliumCIDRGroup", "cilium/v2::CiliumClusterwideEnvoyConfig", "cilium/v2::CiliumClusterwideNetworkPolicy", "cilium/v2::CiliumEndpoint", "cilium/v2::CiliumEnvoyConfig", "cilium/v2::CiliumNetworkPolicy", "cilium/v2::CiliumNode", "core/v1::Pods", "networking.k8s.io/v1::NetworkPolicy"]
+KubeProxyReplacement:   True   [eth0  172.29.0.4 (Direct Routing)]
+Host firewall:          Disabled
+SRv6:                   Disabled
+CNI Chaining:           none
+CNI Config file:        successfully wrote CNI configuration file to /host/etc/cni/net.d/05-cilium.conflist
+Cilium:                 Ok   1.20.5 (v1.20.5-15012141)
+NodeMonitor:            Listening for events on 2 CPUs with 64x4096 of shared memory
+Cilium health daemon:   Ok   
+IPAM:                   IPv4: 7/254 allocated from 10.52.0.0/24, 
+Allocated addresses:
+  10.52.0.102 (hydranet-live-wiring/source-a)
+  10.52.0.13 (hydranet-envoy-test/backend-agent)
+  10.52.0.170 (ingress)
+  10.52.0.194 (health)
+  10.52.0.197 (hydranet-envoy-test/receiver-agent)
+  10.52.0.205 (kube-system/metrics-server-74889fb6f9-pb9mh)
+  10.52.0.8 (router)
+IPv4 BIG TCP:           Disabled
+IPv6 BIG TCP:           Disabled
+BandwidthManager:       Disabled
+Routing:                Network: Tunnel [vxlan]   Host: Legacy
+Attach Mode:            TCX
+Device Mode:            veth
+Masquerading:           IPTables [IPv4: Enabled, IPv6: Disabled]
+Clock Source for BPF:   ktime
+Controller Status:      35/35 healthy
+  Name                                                         Last success   Last error   Count   Message
+  cilium-health-ep                                             30s ago        never        0       no error   
+  ct-map-pressure                                              31s ago        never        0       no error   
+  endpoint-117-regeneration-recovery                           never          never        0       no error   
+  endpoint-1255-regeneration-recovery                          never          never        0       no error   
+  endpoint-148-regeneration-recovery                           never          never        0       no error   
+  endpoint-2738-regeneration-recovery                          never          never        0       no error   
+  endpoint-502-regeneration-recovery                           never          never        0       no error   
+  endpoint-711-regeneration-recovery                           never          never        0       no error   
+  endpoint-723-regeneration-recovery                           never          never        0       no error   
+  endpoint-gc                                                  3m31s ago      never        0       no error   
+  endpoint-periodic-regeneration                               31s ago        never        0       no error   
+  ipcache-inject-labels                                        33s ago        never        0       no error   
+  k8s-heartbeat                                                3s ago         never        0       no error   
+  resolve-identity-117                                         3m31s ago      never        0       no error   
+  resolve-identity-1255                                        1m30s ago      never        0       no error   
+  resolve-identity-148                                         1m29s ago      never        0       no error   
+  resolve-identity-2738                                        3m30s ago      never        0       no error   
+  resolve-identity-502                                         3m31s ago      never        0       no error   
+  resolve-identity-711                                         2m42s ago      never        0       no error   
+  resolve-identity-723                                         1m30s ago      never        0       no error   
+  resolve-labels-hydranet-envoy-test/backend-agent             6m30s ago      never        0       no error   
+  resolve-labels-hydranet-envoy-test/receiver-agent            6m30s ago      never        0       no error   
+  resolve-labels-hydranet-live-wiring/source-a                 6m29s ago      never        0       no error   
+  resolve-labels-kube-system/metrics-server-74889fb6f9-pb9mh   47m42s ago     never        0       no error   
+  sync-policymap-1255                                          6m29s ago      never        0       no error   
+  sync-policymap-148                                           6m28s ago      never        0       no error   
+  sync-policymap-2738                                          2m41s ago      never        0       no error   
+  sync-policymap-502                                           2m45s ago      never        0       no error   
+  sync-policymap-711                                           2m36s ago      never        0       no error   
+  sync-policymap-723                                           6m28s ago      never        0       no error   
+  sync-to-k8s-ciliumendpoint (1255)                            9s ago         never        0       no error   
+  sync-to-k8s-ciliumendpoint (148)                             9s ago         never        0       no error   
+  sync-to-k8s-ciliumendpoint (711)                             12s ago        never        0       no error   
+  sync-to-k8s-ciliumendpoint (723)                             9s ago         never        0       no error   
+  write-cni-file                                               48m33s ago     never        0       no error   
+Proxy Status:   OK, ip 10.52.0.8, 2 redirects active on ports 10000-20000, Envoy: external
+  Protocol                            Redirect                                                  Proxy Port
+  /hydranet-envoy/hydranet-redirect   148:egress:TCP:1:crd:/hydranet-envoy/hydranet-redirect    18011
+  /hydranet-envoy/hydranet-redirect   148:egress:TCP:54:crd:/hydranet-envoy/hydranet-redirect   18011
+Global Identity Range:   min 256, max 65535
+Hubble:                  Ok   Current/Max Flows: 4095/4095 (100.00%), Flows/s: 26.69   Metrics: Ok
+KubeProxyReplacement Details:
+  Status:               True
+  Socket LB:            Enabled
+  Socket LB Tracing:    Enabled
+  Socket LB Coverage:   Hostns-only
+  Devices:              eth0  172.29.0.4 (Direct Routing)
+  Mode:                 SNAT
+  Backend Selection:    Random
+  Session Affinity:     Enabled
+  NAT46/64 Support:     Disabled
+  XDP Acceleration:     Disabled
+  Services:
+  - ClusterIP:      Enabled
+  - NodePort:       Enabled (Range: 30000-32767) 
+  - LoadBalancer:   Enabled 
+  - externalIPs:    Enabled 
+  - HostPort:       Enabled
+  Annotations:
+  - service.cilium.io/node
+  - service.cilium.io/node-selector
+  - service.cilium.io/proxy-delegation
+  - service.cilium.io/src-ranges-policy
+  - service.cilium.io/type
+BPF Maps:   dynamic sizing: on (ratio: 0.002500)
+  Name                          Size
+  Auth                          524288
+  Non-TCP connection tracking   65536
+  TCP connection tracking       131072
+  Endpoints                     65535
+  IP cache                      512000
+  IPv4 masquerading agent       16384
+  IPv6 masquerading agent       16384
+  IPv4 fragmentation            8192
+  IPv4 service                  65536
+  IPv6 service                  65536
+  IPv4 service backend          65536
+  IPv6 service backend          65536
+  IPv4 service reverse NAT      65536
+  IPv6 service reverse NAT      65536
+  Metrics                       1024
+  Ratelimit metrics             64
+  NAT                           131072
+  Neighbor table                131072
+  Endpoint policy               16384
+  Policy stats                  65536
+  Session affinity              65536
+  Sock reverse NAT              65536
+Encryption:       Disabled        
+Cluster health:   2/2 reachable   (2026-12-08T13:51:10Z)   (Probe interval: 1m36.566274746s)
+Name              IP              Node                     Endpoints
+  k3d-hydranet-mn-agent-0 (localhost):
+    Host connectivity to 172.29.0.4:
+      ICMP to stack:   OK, RTT=320.841µs    (Last probed: 2026-12-08T13:50:22Z)
+      HTTP to agent:   OK, RTT=5.083757ms   (Last probed: 2026-12-08T13:50:22Z)
+    Endpoint connectivity to 10.52.0.194:
+      ICMP to stack:   OK, RTT=164.204µs    (Last probed: 2026-12-08T13:50:46Z)
+      HTTP to agent:   OK, RTT=2.065253ms   (Last probed: 2026-12-08T13:50:46Z)
+  k3d-hydranet-mn-server-0:
+    Host connectivity to 172.29.0.3:
+      ICMP to stack:   OK, RTT=520.011µs    (Last probed: 2026-12-08T13:51:10Z)
+      HTTP to agent:   OK, RTT=1.166926ms   (Last probed: 2026-12-08T13:51:10Z)
+    Endpoint connectivity to 10.52.1.37:
+      ICMP to stack:   OK, RTT=1.062712ms   (Last probed: 2026-12-08T13:49:57Z)
+      HTTP to agent:   OK, RTT=1.804119ms   (Last probed: 2026-12-08T13:49:57Z)
+Modules Health:        Stopped(0) Degraded(0) OK(91)
+  agent
+  ├── controlplane
+  │   ├── cilium-agent-dynamic-config
+  │   │   └── job-k8s-reflector-cilium-configs-cm-cilium-config-kube-system      [OK] 172 upserted, 0 deleted, 172 total objects (48m, x1)
+  │   ├── ciliumenvoyconfig
+  │   │   ├── job-controller                                      [OK] Running (48m, x1)
+  │   │   ├── job-k8s-reflector-ciliumenvoyconfigs-ccec           [OK] 1 upserted, 0 deleted, 1 total objects (74s, x1)
+  │   │   ├── job-k8s-reflector-ciliumenvoyconfigs-cec            [OK] 0 upserted, 0 deleted, 0 total objects (48m, x1)
+  │   │   ├── job-node-labels                                     [OK] Running (48m, x1)
+  │   │   ├── job-reconcile                                       [OK] OK, 2 object(s) (73s, x4)
+  │   │   └── job-refresh                                         [OK] Next refresh in 30m0s (18m, x2)
+  │   ├── config-drift-checker
+  │   │   └── job-drift-checker                                   [OK] Running (48m, x1)
+  │   ├── daemonconfig
+  │   │   └── timer-job-validate-unchanged-daemon-config          [OK] OK (242.006µs) (46s, x1)
+  │   ├── dynamic-lifecycle-manager
+  │   │   ├── job-reconcile                                       [OK] OK, 0 object(s) (48m, x3)
+  │   │   └── job-refresh                                         [OK] Next refresh in 30m0s (18m, x2)
+  │   ├── endpoint-manager
+  │   │   ├── cilium-endpoint-117 (/)
+  │   │   │   └── datapath-regenerate                             [OK] Endpoint regeneration successful (31s, x30)
+  │   │   ├── cilium-endpoint-1255 (hydranet-envoy-test/backend-agent)
+  │   │   │   ├── cep-k8s-sync                                    [OK] sync-to-k8s-ciliumendpoint (1255) (9s, x40)
+  │   │   │   ├── datapath-regenerate                             [OK] Endpoint regeneration successful (31s, x6)
+  │   │   │   └── policymap-sync                                  [OK] sync-policymap-1255 (6m29s, x1)
+  │   │   ├── cilium-endpoint-148 (hydranet-live-wiring/source-a)
+  │   │   │   ├── cep-k8s-sync                                    [OK] sync-to-k8s-ciliumendpoint (148) (9s, x40)
+  │   │   │   ├── datapath-regenerate                             [OK] Endpoint regeneration successful (31s, x7)
+  │   │   │   └── policymap-sync                                  [OK] sync-policymap-148 (6m28s, x1)
+  │   │   ├── cilium-endpoint-2738 (/)
+  │   │   │   ├── datapath-regenerate                             [OK] Endpoint regeneration successful (31s, x31)
+  │   │   │   └── policymap-sync                                  [OK] sync-policymap-2738 (2m41s, x4)
+  │   │   ├── cilium-endpoint-502 (/)
+  │   │   │   ├── datapath-regenerate                             [OK] Endpoint regeneration successful (31s, x31)
+  │   │   │   └── policymap-sync                                  [OK] sync-policymap-502 (2m45s, x4)
+  │   │   ├── cilium-endpoint-711 (kube-system/metrics-server-74889fb6f9-pb9mh)
+  │   │   │   ├── cep-k8s-sync                                    [OK] sync-to-k8s-ciliumendpoint (711) (2s, x288)
+  │   │   │   ├── datapath-regenerate                             [OK] Endpoint regeneration successful (31s, x29)
+  │   │   │   └── policymap-sync                                  [OK] sync-policymap-711 (2m36s, x4)
+  │   │   ├── cilium-endpoint-723 (hydranet-envoy-test/receiver-agent)
+  │   │   │   ├── cep-k8s-sync                                    [OK] sync-to-k8s-ciliumendpoint (723) (9s, x40)
+  │   │   │   ├── datapath-regenerate                             [OK] Endpoint regeneration successful (31s, x5)
+  │   │   │   └── policymap-sync                                  [OK] sync-policymap-723 (6m28s, x1)
+  │   │   ├── endpoint-gc                                         [OK] endpoint-gc (3m31s, x10)
+  │   │   └── job-namespace-updater                               [OK] Running (48m, x1)
+  │   ├── envoy-proxy
+  │   │   ├── job-accesslog-server                                [OK] Running (48m, x1)
+  │   │   ├── job-xds-server                                      [OK] Running (48m, x1)
+  │   │   ├── observer-job-k8s-secrets-resource-events-cilium-secrets      [OK] Primed (48m, x1)
+  │   │   └── timer-job-version-check                             [OK] OK (5.987112ms) (33s, x1)
+  │   ├── ep-bpf-prog-watchdog
+  │   │   └── timer-job-ep-bpf-prog-watchdog                      [OK] OK (3.435337ms) (1s, x1)
+  │   ├── fqdn
+  │   │   └── namemanager
+  │   │       ├── observer-job-preallocate                        [OK] Primed (48m, x1)
+  │   │       └── timer-job-dns-garbage-collector-job             [OK] OK (99.202µs) (31s, x1)
+  │   ├── hostip-sync
+  │   │   └── job-sync-hostips                                    [OK] Synchronized (33s, x50)
+  │   ├── hubble
+  │   │   ├── hubble-metrics
+  │   │   │   └── job-hubble-metrics-server                       [OK] Running (48m, x1)
+  │   │   └── timer-job-hubble-namespace-cleanup                  [OK] OK (2.501µs) (3m33s, x1)
+  │   ├── identity-policy-computer
+  │   │   └── job-policy-computation-loop                         [OK] Running (48m, x1)
+  │   ├── ipam
+  │   │   └── ipam-podippool-table
+  │   │       └── job-k8s-reflector-podippools-daemon-k8s         [OK] 0 upserted, 0 deleted, 0 total objects (48m, x1)
+  │   ├── ipcache
+  │   │   └── job-api-server-backend-watcher                      [OK] Running (48m, x1)
+  │   ├── k8s-tables
+  │   │   ├── job-k8s-reflector-k8s-namespaces-daemon-k8s         [OK] 1 upserted, 0 deleted, 7 total objects (6m31s, x1)
+  │   │   └── job-k8s-reflector-k8s-pods-daemon-k8s               [OK] 0 upserted, 1 deleted, 9 total objects (117s, x1)
+  │   ├── l7-proxy
+  │   │   └── timer-job-proxy-ports-checkpoint                    [OK] OK (505.61µs) (33s, x1)
+  │   ├── loadbalancer-healthserver
+  │   │   └── job-control-loop                                    [OK] 0 health servers running (6m1s, x105)
+  │   ├── loadbalancer-maps
+  │   │   └── timer-job-pressure-metrics-reporter                 [OK] OK (1.114408ms) (3m33s, x1)
+  │   ├── loadbalancer-reconciler
+  │   │   ├── job-reconcile                                       [OK] OK, 9 object(s) (6m1s, x21)
+  │   │   ├── job-refresh                                         [OK] Next refresh in 27m56.506929428s (16m, x1)
+  │   │   └── socket-termination
+  │   │       └── job-socket-termination                          [OK] Running (48m, x1)
+  │   ├── loadbalancer-reflectors
+  │   │   └── k8s-reflector
+  │   │       ├── job-reflect-pods                                [OK] Running (48m, x1)
+  │   │       └── job-reflect-services-endpoints                  [OK] Running (48m, x1)
+  │   ├── loadbalancer-writer
+  │   │   ├── job-node-addr-reconciler                            [OK] Running (48m, x1)
+  │   │   └── job-wildcard-addr-reconciler                        [OK] Running (48m, x1)
+  │   ├── local-node-store
+  │   │   └── job-sync-local-node                                 [OK] Running (48m, x1)
+  │   ├── nat-stats
+  │   │   └── timer-job-nat-stats                                 [OK] OK (791.408µs) (3s, x1)
+  │   ├── node-manager
+  │   │   ├── job-backgroundSync                                  [OK] Node validation successful (19s, x44)
+  │   │   ├── node-checkpoint-writer                              [OK] node checkpoint written (47m, x2)
+  │   │   └── nodes-add                                           [OK] Node adds successful (48m, x2)
+  │   ├── policy
+  │   │   ├── observer-job-policy-importer                        [OK] OK (679.507µs) [8] (74s, x1)
+  │   │   └── timer-job-id-alloc-update-policy-maps               [OK] OK (2.228325ms) (75s, x1)
+  │   ├── status
+  │   │   └── job-probes                                          [OK] Running (48m, x1)
+  │   └── ztunnel
+  │       └── enrollment-reconciler
+  │           └── job-derive-desired-mtls-namespace-enrollments    [OK] Running (48m, x1)
+  ├── datapath
+  │   ├── agent-liveness-updater
+  │   │   └── timer-job-agent-liveness-updater                    [OK] OK (198.502µs) (0s, x1)
+  │   ├── device-reconciler
+  │   │   ├── job-reconcile                                       [OK] OK, 0 object(s) (18m, x3)
+  │   │   └── job-refresh                                         [OK] Next refresh in 30m0s (18m, x2)
+  │   ├── iptables
+  │   │   ├── ipset
+  │   │   │   ├── job-reconcile                                   [OK] OK, 0 object(s) (48m, x2)
+  │   │   │   └── job-refresh                                     [OK] Next refresh in 30m0s (18m, x2)
+  │   │   └── job-iptables-reconciliation-loop                    [OK] iptables rules full reconciliation completed (18m, x1)
+  │   ├── l2-responder
+  │   │   └── job-l2-responder-reconciler                         [OK] Running (48m, x1)
+  │   ├── link-cache
+  │   │   └── timer-job-sync                                      [OK] OK (530.406µs) (3s, x1)
+  │   ├── maps
+  │   │   ├── ct-nat-map-gc
+  │   │   │   ├── observer-job-nat-map-next4                      [OK] OK (1µs) [17033] (118s, x1)
+  │   │   │   └── observer-job-nat-map-next6                      [OK] Primed (48m, x1)
+  │   │   ├── netdev-map
+  │   │   │   └── netdev-map-sync
+  │   │   │       └── job-netdev-map-sync                         [OK] Running (48m, x1)
+  │   │   └── subnet-map
+  │   │       └── timer-job-pressure-metric-subnet_map            [OK] OK (3.1µs) (3s, x1)
+  │   ├── mtu
+  │   │   ├── job-endpoint-mtu-updater                            [OK] Endpoint MTU updated (48m, x1)
+  │   │   └── job-mtu-updater                                     [OK] MTU updated (1500) (48m, x1)
+  │   ├── node-address
+  │   │   └── job-node-address-update                             [OK] 10.52.0.8 (primary), fe80::e416:ceff:fe6b:418e (48m, x1)
+  │   ├── orchestrator
+  │   │   └── job-reinitialize                                    [OK] OK (46m, x2)
+  │   ├── route-reconciler
+  │   │   ├── job-desired-route-refresher                         [OK] Running (48m, x1)
+  │   │   ├── job-reconcile                                       [OK] OK, 1 object(s) (17m, x13)
+  │   │   └── job-refresh                                         [OK] Next refresh in 30m0s (17m, x1)
+  │   ├── sysctl
+  │   │   ├── job-reconcile                                       [OK] OK, 20 object(s) (7m33s, x96)
+  │   │   └── job-refresh                                         [OK] Next refresh in 8m59.717199901s (7m33s, x1)
+  │   └── utime
+  │       └── timer-job-sync-userspace-and-datapath               [OK] OK (239.504µs) (33s, x1)
+  └── infra
+      ├── agent-healthz
+      │   └── job-agent-healthz-server-ipv4                       [OK] Running (48m, x1)
+      ├── metrics
+      │   ├── job-collect                                         [OK] Sampled 24 metrics in 11.012545ms, next collection at 2026-12-08 13:53:42.437484338 +0000 UTC m=+3002.811416427 (3m33s, x1)
+      │   └── timer-job-cleanup                                   [OK] Primed (48m, x1)
+      └── shell
+          └── job-listener                                        [OK] Listening on /var/run/cilium/shell.sock (48m, x1)
+  health
+  └── job-module-status-metrics                   [OK] Running (48m, x1)
+  
+

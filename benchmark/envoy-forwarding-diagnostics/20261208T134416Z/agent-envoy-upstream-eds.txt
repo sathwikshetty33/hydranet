@@ -1,0 +1,138 @@
+2026-12-08 14:00:30.551488 veth3190927 Out IP (tos 0x0, ttl 63, id 14199, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.8.46570 > 10.52.0.197.8080: Flags [S], cksum 0x1563 (incorrect -> 0x9614), seq 2377076498, win 64240, options [mss 1460,sackOK,TS val 78441178 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:00:30.551556 veth3190927 In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.197.8080 > 10.52.0.8.46570: Flags [S.], cksum 0x1563 (incorrect -> 0x0508), seq 3502737297, ack 2377076499, win 65160, options [mss 1460,sackOK,TS val 1576785678 ecr 78441178,nop,wscale 10], length 0
+2026-12-08 14:00:30.551631 veth3190927 Out IP (tos 0x0, ttl 63, id 14200, offset 0, flags [DF], proto TCP (6), length 52)
+    10.52.0.8.46570 > 10.52.0.197.8080: Flags [.], cksum 0x155b (incorrect -> 0x3220), seq 1, ack 1, win 63, options [nop,nop,TS val 78441179 ecr 1576785678], length 0
+2026-12-08 14:00:30.552507 veth3190927 Out IP (tos 0x0, ttl 63, id 14201, offset 0, flags [DF], proto TCP (6), length 52)
+    10.52.0.8.46570 > 10.52.0.197.8080: Flags [F.], cksum 0x155b (incorrect -> 0x321f), seq 1, ack 1, win 63, options [nop,nop,TS val 78441179 ecr 1576785678], length 0
+2026-12-08 14:00:30.553076 veth3190927 In  IP (tos 0x0, ttl 64, id 51118, offset 0, flags [DF], proto TCP (6), length 52)
+    10.52.0.197.8080 > 10.52.0.8.46570: Flags [F.], cksum 0x155b (incorrect -> 0x321c), seq 1, ack 2, win 64, options [nop,nop,TS val 1576785679 ecr 78441179], length 0
+2026-12-08 14:00:30.553192 veth3190927 Out IP (tos 0x0, ttl 63, id 14202, offset 0, flags [DF], proto TCP (6), length 52)
+    10.52.0.8.46570 > 10.52.0.197.8080: Flags [.], cksum 0x155b (incorrect -> 0x321c), seq 2, ack 2, win 63, options [nop,nop,TS val 78441180 ecr 1576785679], length 0
+2026-12-08 14:00:34.210200 veth3190927 Out IP (tos 0x0, ttl 63, id 5626, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.93.41778 > 10.52.0.197.8080: Flags [S], cksum 0x15b8 (incorrect -> 0x9889), seq 2068794940, win 64240, options [mss 1460,sackOK,TS val 1389674454 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:00:34.210229 veth3190927 In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.197.8080 > 10.52.0.93.41778: Flags [S.], cksum 0x15b8 (incorrect -> 0x3a1c), seq 1971008122, ack 2068794941, win 64308, options [mss 1410,sackOK,TS val 1821460931 ecr 1389674454,nop,wscale 10], length 0
+2026-12-08 14:00:34.210258 ?     Out IP (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.197.8080 > 10.52.0.93.41778: Flags [S.], cksum 0x15b8 (incorrect -> 0x3a1c), seq 1971008122, ack 2068794941, win 64308, options [mss 1410,sackOK,TS val 1821460931 ecr 1389674454,nop,wscale 10], length 0
+2026-12-08 14:00:34.210272 ?     In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41778 > 10.52.0.197.8080: Flags [R], cksum 0x0e08 (correct), seq 2068794941, win 0, length 0
+2026-12-08 14:00:34.210290 veth3190927 Out IP (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41778 > 10.52.0.197.8080: Flags [R], cksum 0x0e08 (correct), seq 2068794941, win 0, length 0
+2026-12-08 14:00:35.265632 veth3190927 Out IP (tos 0x0, ttl 63, id 5627, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.93.41778 > 10.52.0.197.8080: Flags [S], cksum 0x15b8 (incorrect -> 0x9469), seq 2068794940, win 64240, options [mss 1460,sackOK,TS val 1389675510 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:00:35.265690 veth3190927 In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.197.8080 > 10.52.0.93.41778: Flags [S.], cksum 0x15b8 (incorrect -> 0x8ccc), seq 1987499662, ack 2068794941, win 64308, options [mss 1410,sackOK,TS val 1821461987 ecr 1389675510,nop,wscale 10], length 0
+2026-12-08 14:00:35.265717 ?     Out IP (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.197.8080 > 10.52.0.93.41778: Flags [S.], cksum 0x15b8 (incorrect -> 0x8ccc), seq 1987499662, ack 2068794941, win 64308, options [mss 1410,sackOK,TS val 1821461987 ecr 1389675510,nop,wscale 10], length 0
+2026-12-08 14:00:35.265738 ?     In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41778 > 10.52.0.197.8080: Flags [R], cksum 0x0e08 (correct), seq 2068794941, win 0, length 0
+2026-12-08 14:00:35.265758 veth3190927 Out IP (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41778 > 10.52.0.197.8080: Flags [R], cksum 0x0e08 (correct), seq 2068794941, win 0, length 0
+2026-12-08 14:00:36.289627 veth3190927 Out IP (tos 0x0, ttl 63, id 5628, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.93.41778 > 10.52.0.197.8080: Flags [S], cksum 0x15b8 (incorrect -> 0x9069), seq 2068794940, win 64240, options [mss 1460,sackOK,TS val 1389676534 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:00:36.289676 veth3190927 In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.197.8080 > 10.52.0.93.41778: Flags [S.], cksum 0x15b8 (incorrect -> 0x6081), seq 2003499493, ack 2068794941, win 64308, options [mss 1410,sackOK,TS val 1821463011 ecr 1389676534,nop,wscale 10], length 0
+2026-12-08 14:00:36.289707 ?     Out IP (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.197.8080 > 10.52.0.93.41778: Flags [S.], cksum 0x15b8 (incorrect -> 0x6081), seq 2003499493, ack 2068794941, win 64308, options [mss 1410,sackOK,TS val 1821463011 ecr 1389676534,nop,wscale 10], length 0
+2026-12-08 14:00:36.289729 ?     In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41778 > 10.52.0.197.8080: Flags [R], cksum 0x0e08 (correct), seq 2068794941, win 0, length 0
+2026-12-08 14:00:36.289750 veth3190927 Out IP (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41778 > 10.52.0.197.8080: Flags [R], cksum 0x0e08 (correct), seq 2068794941, win 0, length 0
+2026-12-08 14:00:37.313619 veth3190927 Out IP (tos 0x0, ttl 63, id 5629, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.93.41778 > 10.52.0.197.8080: Flags [S], cksum 0x15b8 (incorrect -> 0x8c69), seq 2068794940, win 64240, options [mss 1460,sackOK,TS val 1389677558 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:00:37.313708 veth3190927 In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.197.8080 > 10.52.0.93.41778: Flags [S.], cksum 0x15b8 (incorrect -> 0x31df), seq 2019499923, ack 2068794941, win 64308, options [mss 1410,sackOK,TS val 1821464035 ecr 1389677558,nop,wscale 10], length 0
+2026-12-08 14:00:37.313741 ?     Out IP (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.197.8080 > 10.52.0.93.41778: Flags [S.], cksum 0x15b8 (incorrect -> 0x31df), seq 2019499923, ack 2068794941, win 64308, options [mss 1410,sackOK,TS val 1821464035 ecr 1389677558,nop,wscale 10], length 0
+2026-12-08 14:00:37.313777 ?     In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41778 > 10.52.0.197.8080: Flags [R], cksum 0x0e08 (correct), seq 2068794941, win 0, length 0
+2026-12-08 14:00:37.313797 veth3190927 Out IP (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41778 > 10.52.0.197.8080: Flags [R], cksum 0x0e08 (correct), seq 2068794941, win 0, length 0
+2026-12-08 14:00:38.337626 veth3190927 Out IP (tos 0x0, ttl 63, id 5630, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.93.41778 > 10.52.0.197.8080: Flags [S], cksum 0x15b8 (incorrect -> 0x8869), seq 2068794940, win 64240, options [mss 1460,sackOK,TS val 1389678582 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:00:38.337678 veth3190927 In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.197.8080 > 10.52.0.93.41778: Flags [S.], cksum 0x15b8 (incorrect -> 0x0679), seq 2035499525, ack 2068794941, win 64308, options [mss 1410,sackOK,TS val 1821465059 ecr 1389678582,nop,wscale 10], length 0
+2026-12-08 14:00:38.337701 ?     Out IP (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.197.8080 > 10.52.0.93.41778: Flags [S.], cksum 0x15b8 (incorrect -> 0x0679), seq 2035499525, ack 2068794941, win 64308, options [mss 1410,sackOK,TS val 1821465059 ecr 1389678582,nop,wscale 10], length 0
+2026-12-08 14:00:38.337719 ?     In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41778 > 10.52.0.197.8080: Flags [R], cksum 0x0e08 (correct), seq 2068794941, win 0, length 0
+2026-12-08 14:00:38.337739 veth3190927 Out IP (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41778 > 10.52.0.197.8080: Flags [R], cksum 0x0e08 (correct), seq 2068794941, win 0, length 0
+2026-12-08 14:00:40.214710 ?     Out IP (tos 0x0, ttl 64, id 42157, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.93.41786 > 10.52.1.22.8080: Flags [S], cksum 0x1609 (incorrect -> 0xd5a9), seq 3344116891, win 64860, options [mss 1410,sackOK,TS val 2764899271 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:00:40.214891 ?     P   IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.1.22.8080 > 10.52.0.93.41786: Flags [S.], cksum 0x1609 (incorrect -> 0x1abf), seq 3513632301, ack 3344116892, win 64308, options [mss 1410,sackOK,TS val 4212533839 ecr 2764899271,nop,wscale 10], length 0
+2026-12-08 14:00:40.214917 ?     Out IP (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.1.22.8080 > 10.52.0.93.41786: Flags [S.], cksum 0x1609 (incorrect -> 0x1abf), seq 3513632301, ack 3344116892, win 64308, options [mss 1410,sackOK,TS val 4212533839 ecr 2764899271,nop,wscale 10], length 0
+2026-12-08 14:00:40.214927 ?     In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41786 > 10.52.1.22.8080: Flags [R], cksum 0xe34b (correct), seq 3344116892, win 0, length 0
+2026-12-08 14:00:40.214937 ?     Out IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41786 > 10.52.1.22.8080: Flags [R], cksum 0xe34b (correct), seq 3344116892, win 0, length 0
+2026-12-08 14:00:40.557156 veth3190927 Out IP (tos 0x0, ttl 63, id 65289, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.8.59956 > 10.52.0.197.8080: Flags [S], cksum 0x1563 (incorrect -> 0x9587), seq 3690884051, win 64240, options [mss 1460,sackOK,TS val 961681255 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:00:40.557505 veth3190927 In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.197.8080 > 10.52.0.8.59956: Flags [S.], cksum 0x1563 (incorrect -> 0x4a0a), seq 450937446, ack 3690884052, win 65160, options [mss 1460,sackOK,TS val 4187123962 ecr 961681255,nop,wscale 10], length 0
+2026-12-08 14:00:40.557714 veth3190927 Out IP (tos 0x0, ttl 63, id 65290, offset 0, flags [DF], proto TCP (6), length 52)
+    10.52.0.8.59956 > 10.52.0.197.8080: Flags [.], cksum 0x155b (incorrect -> 0x7722), seq 1, ack 1, win 63, options [nop,nop,TS val 961681256 ecr 4187123962], length 0
+2026-12-08 14:00:40.558417 veth3190927 Out IP (tos 0x0, ttl 63, id 65291, offset 0, flags [DF], proto TCP (6), length 52)
+    10.52.0.8.59956 > 10.52.0.197.8080: Flags [F.], cksum 0x155b (incorrect -> 0x7721), seq 1, ack 1, win 63, options [nop,nop,TS val 961681256 ecr 4187123962], length 0
+2026-12-08 14:00:40.558585 veth3190927 In  IP (tos 0x0, ttl 64, id 61422, offset 0, flags [DF], proto TCP (6), length 52)
+    10.52.0.197.8080 > 10.52.0.8.59956: Flags [.], cksum 0x155b (incorrect -> 0x771e), seq 1, ack 2, win 64, options [nop,nop,TS val 4187123964 ecr 961681256], length 0
+2026-12-08 14:00:40.559070 veth3190927 In  IP (tos 0x0, ttl 64, id 61423, offset 0, flags [DF], proto TCP (6), length 52)
+    10.52.0.197.8080 > 10.52.0.8.59956: Flags [F.], cksum 0x155b (incorrect -> 0x771d), seq 1, ack 2, win 64, options [nop,nop,TS val 4187123964 ecr 961681256], length 0
+2026-12-08 14:00:40.559139 veth3190927 Out IP (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 52)
+    10.52.0.8.59956 > 10.52.0.197.8080: Flags [.], cksum 0x771d (correct), seq 2, ack 2, win 63, options [nop,nop,TS val 961681257 ecr 4187123964], length 0
+2026-12-08 14:00:41.218609 ?     Out IP (tos 0x0, ttl 64, id 42158, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.93.41786 > 10.52.1.22.8080: Flags [S], cksum 0x1609 (incorrect -> 0xd1bd), seq 3344116891, win 64860, options [mss 1410,sackOK,TS val 2764900275 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:00:41.219004 ?     P   IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.1.22.8080 > 10.52.0.93.41786: Flags [S.], cksum 0x1609 (incorrect -> 0xad90), seq 3529321108, ack 3344116892, win 64308, options [mss 1410,sackOK,TS val 4212534843 ecr 2764900275,nop,wscale 10], length 0
+2026-12-08 14:00:41.219034 ?     Out IP (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.1.22.8080 > 10.52.0.93.41786: Flags [S.], cksum 0x1609 (incorrect -> 0xad90), seq 3529321108, ack 3344116892, win 64308, options [mss 1410,sackOK,TS val 4212534843 ecr 2764900275,nop,wscale 10], length 0
+2026-12-08 14:00:41.219052 ?     In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41786 > 10.52.1.22.8080: Flags [R], cksum 0xe34b (correct), seq 3344116892, win 0, length 0
+2026-12-08 14:00:41.219069 ?     Out IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41786 > 10.52.1.22.8080: Flags [R], cksum 0xe34b (correct), seq 3344116892, win 0, length 0
+2026-12-08 14:00:42.241618 ?     Out IP (tos 0x0, ttl 64, id 42159, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.93.41786 > 10.52.1.22.8080: Flags [S], cksum 0x1609 (incorrect -> 0xcdbe), seq 3344116891, win 64860, options [mss 1410,sackOK,TS val 2764901298 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:00:42.241944 ?     P   IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.1.22.8080 > 10.52.0.93.41786: Flags [S.], cksum 0x1609 (incorrect -> 0xbfd4), seq 3545304926, ack 3344116892, win 64308, options [mss 1410,sackOK,TS val 4212535866 ecr 2764901298,nop,wscale 10], length 0
+2026-12-08 14:00:42.242006 ?     Out IP (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.1.22.8080 > 10.52.0.93.41786: Flags [S.], cksum 0x1609 (incorrect -> 0xbfd4), seq 3545304926, ack 3344116892, win 64308, options [mss 1410,sackOK,TS val 4212535866 ecr 2764901298,nop,wscale 10], length 0
+2026-12-08 14:00:42.242028 ?     In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41786 > 10.52.1.22.8080: Flags [R], cksum 0xe34b (correct), seq 3344116892, win 0, length 0
+2026-12-08 14:00:42.242048 ?     Out IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41786 > 10.52.1.22.8080: Flags [R], cksum 0xe34b (correct), seq 3344116892, win 0, length 0
+2026-12-08 14:00:43.265624 ?     Out IP (tos 0x0, ttl 64, id 42160, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.93.41786 > 10.52.1.22.8080: Flags [S], cksum 0x1609 (incorrect -> 0xc9be), seq 3344116891, win 64860, options [mss 1410,sackOK,TS val 2764902322 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:00:43.265954 ?     P   IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.1.22.8080 > 10.52.0.93.41786: Flags [S.], cksum 0x1609 (incorrect -> 0x91e0), seq 3561305182, ack 3344116892, win 64308, options [mss 1410,sackOK,TS val 4212536890 ecr 2764902322,nop,wscale 10], length 0
+2026-12-08 14:00:43.265988 ?     Out IP (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.1.22.8080 > 10.52.0.93.41786: Flags [S.], cksum 0x1609 (incorrect -> 0x91e0), seq 3561305182, ack 3344116892, win 64308, options [mss 1410,sackOK,TS val 4212536890 ecr 2764902322,nop,wscale 10], length 0
+2026-12-08 14:00:43.266012 ?     In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41786 > 10.52.1.22.8080: Flags [R], cksum 0xe34b (correct), seq 3344116892, win 0, length 0
+2026-12-08 14:00:43.266032 ?     Out IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41786 > 10.52.1.22.8080: Flags [R], cksum 0xe34b (correct), seq 3344116892, win 0, length 0
+2026-12-08 14:00:44.289603 ?     Out IP (tos 0x0, ttl 64, id 42161, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.93.41786 > 10.52.1.22.8080: Flags [S], cksum 0x1609 (incorrect -> 0xc5be), seq 3344116891, win 64860, options [mss 1410,sackOK,TS val 2764903346 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:00:44.289912 ?     P   IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.1.22.8080 > 10.52.0.93.41786: Flags [S.], cksum 0x1609 (incorrect -> 0x67bd), seq 3577304461, ack 3344116892, win 64308, options [mss 1410,sackOK,TS val 4212537914 ecr 2764903346,nop,wscale 10], length 0
+2026-12-08 14:00:44.289952 ?     Out IP (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.1.22.8080 > 10.52.0.93.41786: Flags [S.], cksum 0x1609 (incorrect -> 0x67bd), seq 3577304461, ack 3344116892, win 64308, options [mss 1410,sackOK,TS val 4212537914 ecr 2764903346,nop,wscale 10], length 0
+2026-12-08 14:00:44.289973 ?     In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41786 > 10.52.1.22.8080: Flags [R], cksum 0xe34b (correct), seq 3344116892, win 0, length 0
+2026-12-08 14:00:44.289991 ?     Out IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    10.52.0.93.41786 > 10.52.1.22.8080: Flags [R], cksum 0xe34b (correct), seq 3344116892, win 0, length 0
+2026-12-08 14:00:50.551382 veth3190927 Out IP (tos 0x0, ttl 63, id 7550, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.8.51390 > 10.52.0.197.8080: Flags [S], cksum 0x1563 (incorrect -> 0xb8e4), seq 1832180434, win 64240, options [mss 1460,sackOK,TS val 2041369840 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:00:50.551448 veth3190927 In  IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.52.0.197.8080 > 10.52.0.8.51390: Flags [S.], cksum 0x1563 (incorrect -> 0x28c3), seq 2851307362, ack 1832180435, win 65160, options [mss 1460,sackOK,TS val 1061692378 ecr 2041369840,nop,wscale 10], length 0
+2026-12-08 14:00:50.551543 veth3190927 Out IP (tos 0x0, ttl 63, id 7551, offset 0, flags [DF], proto TCP (6), length 52)
+    10.52.0.8.51390 > 10.52.0.197.8080: Flags [.], cksum 0x155b (incorrect -> 0x55dc), seq 1, ack 1, win 63, options [nop,nop,TS val 2041369840 ecr 1061692378], length 0
+2026-12-08 14:00:50.552190 veth3190927 Out IP (tos 0x0, ttl 63, id 7552, offset 0, flags [DF], proto TCP (6), length 52)
+    10.52.0.8.51390 > 10.52.0.197.8080: Flags [F.], cksum 0x155b (incorrect -> 0x55da), seq 1, ack 1, win 63, options [nop,nop,TS val 2041369841 ecr 1061692378], length 0
+2026-12-08 14:00:50.552366 veth3190927 In  IP (tos 0x0, ttl 64, id 21706, offset 0, flags [DF], proto TCP (6), length 52)
+    10.52.0.197.8080 > 10.52.0.8.51390: Flags [F.], cksum 0x155b (incorrect -> 0x55d7), seq 1, ack 2, win 64, options [nop,nop,TS val 1061692379 ecr 2041369841], length 0
+2026-12-08 14:00:50.552439 veth3190927 Out IP (tos 0x0, ttl 63, id 7553, offset 0, flags [DF], proto TCP (6), length 52)
+    10.52.0.8.51390 > 10.52.0.197.8080: Flags [.], cksum 0x155b (incorrect -> 0x55d8), seq 2, ack 2, win 63, options [nop,nop,TS val 2041369841 ecr 1061692379], length 0

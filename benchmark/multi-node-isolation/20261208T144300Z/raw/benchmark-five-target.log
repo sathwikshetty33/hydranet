@@ -1,0 +1,39 @@
+concurrent-5 batch 1/10
+concurrent-5 batch 2/10
+concurrent-5 batch 3/10
+concurrent-5 batch 4/10
+Traceback (most recent call last):
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 494, in <module>
+    try: main()
+         ^^^^^^
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 474, in main
+    run_concurrent(5,10); sample_resources('after-concurrent-5')
+    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 379, in run_concurrent
+    base,_=wait_probe(t,lambda e:e.get('result')=='echo' and (e.get('response') or '').startswith('REAL:'),timeout=12)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 79, in wait_probe
+    last=pod_logs(t['name'])
+         ^^^^^^^^^^^^^^^^^^^
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 39, in pod_logs
+    def pod_logs(name): return kub('-n',TNS,'logs',name,check=False).stdout or ''
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 21, in kub
+    def kub(*args, check=True, timeout=120): return run(['kubectl','--kubeconfig',K,*args],check=check,timeout=timeout)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 17, in run
+    p=subprocess.run(args, text=True, stdout=subprocess.PIPE if capture else None, stderr=subprocess.STDOUT if capture else None, timeout=timeout)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2115, in _communicate
+    ready = selector.select(timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/selectors.py", line 415, in select
+    fd_event_list = self._selector.poll(timeout)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

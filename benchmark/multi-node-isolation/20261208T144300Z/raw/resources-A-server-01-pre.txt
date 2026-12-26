@@ -1,0 +1,39 @@
+$ free -b
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5071679488   179666944    19636224  3363688448  3193683968
+Swap:              0           0           0
+
+
+$ df -B1 /
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26357940224 3710107648  88% /
+
+
+$ cat /proc/loadavg
+2.66 2.25 2.31 4/1147 82584
+
+
+$ kubectl --kubeconfig /home/azureuser/hydranet/benchmark/multi-node-isolation/cluster.kubeconfig top nodes
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    135m         6%       788Mi           48%         
+k3d-hydranet-mn-server-0   178m         8%       1308Mi          58%         
+
+
+$ kubectl --kubeconfig /home/azureuser/hydranet/benchmark/multi-node-isolation/cluster.kubeconfig top pods -A
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            1m           6Mi             
+hydranet-envoy-test   backend-worker                            1m           6Mi             
+hydranet-envoy-test   receiver-server                           0m           6Mi             
+hydranet-envoy-test   receiver-worker                           0m           6Mi             
+hydranet-mn-perf      control-server                            1m           8Mi             
+hydranet-mn-perf      control-worker                            2m           7Mi             
+kube-system           cilium-2tj8z                              43m          409Mi           
+kube-system           cilium-cvln5                              42m          428Mi           
+kube-system           cilium-envoy-g9wfn                        4m           44Mi            
+kube-system           cilium-envoy-pp6dh                        4m           34Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          9m           88Mi            
+kube-system           coredns-d58955f79-dffzf                   6m           41Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             1m           32Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           32Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           9m           31Mi            
+

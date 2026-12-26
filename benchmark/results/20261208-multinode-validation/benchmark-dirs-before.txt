@@ -1,0 +1,5 @@
+4.0K	benchmark/client
+80K	benchmark/effective-redirection
+4.0K	benchmark/k8s
+156M	benchmark/multi-node-isolation
+25M	benchmark/results

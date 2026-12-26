@@ -1,0 +1,6 @@
+NAME              STATUS   AGE
+cilium-secrets    Active   5h5m
+default           Active   5h6m
+kube-node-lease   Active   5h6m
+kube-public       Active   5h6m
+kube-system       Active   5h6m

@@ -1,0 +1,15 @@
+{
+  "configured_interval_ms": 250,
+  "probe_count": 9170,
+  "echo_count": 9170,
+  "in_run_probe_count": 1971,
+  "in_run_echo_count": 1971,
+  "control_in_run_probes": 178,
+  "control_in_run_echoes": 178,
+  "control_in_run_errors": 0,
+  "error_count": 0,
+  "actual_interval_min_ms": 250.09,
+  "actual_interval_median_ms": 380.414,
+  "actual_interval_p90_ms": 447.0588000000001,
+  "actual_interval_max_ms": 672.693
+}

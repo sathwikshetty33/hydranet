@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"hydranet-test-receiver","namespace":"hydranet-envoy-test"},"spec":{"internalTrafficPolicy":"Cluster","ports":[{"name":"tcp","port":8080,"protocol":"TCP","targetPort":"tcp"}],"selector":{"app":"hydranet-test-receiver"},"type":"ClusterIP"}}
+  creationTimestamp: "2026-12-08T13:45:44Z"
+  name: hydranet-test-receiver
+  namespace: hydranet-envoy-test
+  resourceVersion: "15001"
+  uid: 97292e26-0d25-4028-bf85-3211036a1d80
+spec:
+  clusterIP: 10.53.18.186
+  clusterIPs:
+  - 10.53.18.186
+  internalTrafficPolicy: Local
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: tcp
+    port: 8080
+    protocol: TCP
+    targetPort: tcp
+  selector:
+    app: hydranet-test-receiver
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

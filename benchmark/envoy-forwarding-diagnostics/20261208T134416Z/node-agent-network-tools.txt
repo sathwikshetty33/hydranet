@@ -1,0 +1,15 @@
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if35        UP             172.29.0.4/16 
+cilium_net@cilium_host UP             fe80::f80a:6aff:fee8:6a57/64 
+cilium_host@cilium_net UP             10.52.0.8/32 fe80::e416:ceff:fe6b:418e/64 
+cilium_vxlan     UNKNOWN        fe80::48f1:2cff:fe1d:ee08/64 
+lxc_health@if6   UP             fe80::90ec:a0ff:fec5:900b/64 
+lxcb8aeebb47b67@if14 UP             fe80::3ca4:d4ff:fe38:8a9c/64 
+lxc9f68fb8554ed@if32 UP             fe80::682b:48ff:fe25:4d/64 
+lxcdcc01bf42996@if34 UP             fe80::f038:37ff:fede:4e39/64 
+lxc254d51137558@if36 UP             fe80::e41f:1fff:fe81:ea8/64 
+default via 172.29.0.1 dev eth0 
+10.52.0.0/24 via 10.52.0.8 dev cilium_host proto kernel src 10.52.0.8 
+10.52.0.8 dev cilium_host proto kernel scope link 
+10.52.1.0/24 via 10.52.0.8 dev cilium_host proto kernel src 10.52.0.8 mtu 1450 
+172.29.0.0/16 dev eth0 proto kernel scope link src 172.29.0.4 

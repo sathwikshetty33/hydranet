@@ -1,0 +1,41 @@
+$ free -b
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5207228416   176611328    19959808  3231522816  3058135040
+Swap:              0           0           0
+
+
+$ df -B1 /
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26370957312 3697090560  88% /
+
+
+$ cat /proc/loadavg
+12.58 7.28 4.32 21/1204 91564
+
+
+$ kubectl --kubeconfig /home/azureuser/hydranet/benchmark/multi-node-isolation/cluster.kubeconfig top nodes
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    205m         10%      822Mi           50%         
+k3d-hydranet-mn-server-0   640m         32%      1431Mi          63%         
+
+
+$ kubectl --kubeconfig /home/azureuser/hydranet/benchmark/multi-node-isolation/cluster.kubeconfig top pods -A
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            1m           6Mi             
+hydranet-envoy-test   backend-worker                            1m           6Mi             
+hydranet-envoy-test   receiver-server                           7m           6Mi             
+hydranet-envoy-test   receiver-worker                           6m           6Mi             
+hydranet-mn-perf      control-server                            1m           8Mi             
+hydranet-mn-perf      control-worker                            2m           7Mi             
+hydranet-mn-perf      src-009-9cdcc                             9m           6Mi             
+hydranet-mn-perf      src-010-07632                             48m          6Mi             
+kube-system           cilium-2tj8z                              74m          433Mi           
+kube-system           cilium-cvln5                              151m         476Mi           
+kube-system           cilium-envoy-g9wfn                        25m          45Mi            
+kube-system           cilium-envoy-pp6dh                        4m           34Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          88Mi            
+kube-system           coredns-d58955f79-dffzf                   8m           42Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           32Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           32Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           10m          33Mi            
+

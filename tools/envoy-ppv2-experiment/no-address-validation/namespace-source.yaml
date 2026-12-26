@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hydranet-redirect-no-address-test
+  labels:
+    hydranet.io/experiment: redirect-no-address-test
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: source
+  namespace: hydranet-redirect-no-address-test
+  labels:
+    app: redirect-no-address-source
+    hydranet.io/pod-id: redirect-no-address-client
+    hydranet.io/experiment: redirect-no-address-test
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - name: source
+    image: python:3.13-alpine
+    imagePullPolicy: IfNotPresent
+    command: [python, -u, -c, "import time; time.sleep(864000)"]
+    resources:
+      requests: {cpu: 5m, memory: 16Mi}
+      limits: {cpu: 100m, memory: 48Mi}

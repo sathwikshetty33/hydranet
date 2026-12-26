@@ -1,0 +1,202 @@
+[
+  {
+    "trial": 1,
+    "started_utc": "2026-12-05T07:39:19.708377+00:00",
+    "api_ack_ms": 215.3,
+    "endpoint_policy_revision": 45,
+    "endpoint_update_ms": 1025.0,
+    "first_receiver_observation_ms": 3069.5,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3031 bytes=16"
+  },
+  {
+    "trial": 2,
+    "started_utc": "2026-12-05T07:39:24.386883+00:00",
+    "api_ack_ms": 225.0,
+    "endpoint_policy_revision": 47,
+    "endpoint_update_ms": 961.4,
+    "first_receiver_observation_ms": 3007.3,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3032 bytes=16"
+  },
+  {
+    "trial": 3,
+    "started_utc": "2026-12-05T07:39:28.856983+00:00",
+    "api_ack_ms": 182.9,
+    "endpoint_policy_revision": 49,
+    "endpoint_update_ms": 900.8,
+    "first_receiver_observation_ms": 2659.4,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3033 bytes=16"
+  },
+  {
+    "trial": 4,
+    "started_utc": "2026-12-05T07:39:33.087314+00:00",
+    "api_ack_ms": 215.5,
+    "endpoint_policy_revision": 51,
+    "endpoint_update_ms": 995.7,
+    "first_receiver_observation_ms": 2954.6,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3034 bytes=16"
+  },
+  {
+    "trial": 5,
+    "started_utc": "2026-12-05T07:39:37.437940+00:00",
+    "api_ack_ms": 209.6,
+    "endpoint_policy_revision": 53,
+    "endpoint_update_ms": 1006.9,
+    "first_receiver_observation_ms": 2949.6,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3035 bytes=16"
+  },
+  {
+    "trial": 6,
+    "started_utc": "2026-12-05T07:39:41.902316+00:00",
+    "api_ack_ms": 371.0,
+    "endpoint_policy_revision": 55,
+    "endpoint_update_ms": 1060.5,
+    "first_receiver_observation_ms": 2908.8,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3036 bytes=16"
+  },
+  {
+    "trial": 7,
+    "started_utc": "2026-12-05T07:39:46.208606+00:00",
+    "api_ack_ms": 288.1,
+    "endpoint_policy_revision": 57,
+    "endpoint_update_ms": 1019.5,
+    "first_receiver_observation_ms": 3014.5,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3037 bytes=16"
+  },
+  {
+    "trial": 8,
+    "started_utc": "2026-12-05T07:39:50.617463+00:00",
+    "api_ack_ms": 267.7,
+    "endpoint_policy_revision": 59,
+    "endpoint_update_ms": 938.9,
+    "first_receiver_observation_ms": 2753.2,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3038 bytes=16"
+  },
+  {
+    "trial": 9,
+    "started_utc": "2026-12-05T07:39:54.793341+00:00",
+    "api_ack_ms": 199.4,
+    "endpoint_policy_revision": 61,
+    "endpoint_update_ms": 977.3,
+    "first_receiver_observation_ms": 2915.4,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3039 bytes=16"
+  },
+  {
+    "trial": 10,
+    "started_utc": "2026-12-05T07:39:59.247031+00:00",
+    "api_ack_ms": 188.5,
+    "endpoint_policy_revision": 63,
+    "endpoint_update_ms": 1075.2,
+    "first_receiver_observation_ms": 2881.5,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3130 bytes=16"
+  },
+  {
+    "trial": 11,
+    "started_utc": "2026-12-05T07:40:03.543790+00:00",
+    "api_ack_ms": 237.5,
+    "endpoint_policy_revision": 65,
+    "endpoint_update_ms": 939.2,
+    "first_receiver_observation_ms": 2908.4,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3131 bytes=16"
+  },
+  {
+    "trial": 12,
+    "started_utc": "2026-12-05T07:40:07.733353+00:00",
+    "api_ack_ms": 213.2,
+    "endpoint_policy_revision": 67,
+    "endpoint_update_ms": 1013.1,
+    "first_receiver_observation_ms": 2986.5,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3132 bytes=16"
+  },
+  {
+    "trial": 13,
+    "started_utc": "2026-12-05T07:40:11.933239+00:00",
+    "api_ack_ms": 213.8,
+    "endpoint_policy_revision": 69,
+    "endpoint_update_ms": 991.3,
+    "first_receiver_observation_ms": 2915.5,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3133 bytes=16"
+  },
+  {
+    "trial": 14,
+    "started_utc": "2026-12-05T07:40:16.109205+00:00",
+    "api_ack_ms": 193.3,
+    "endpoint_policy_revision": 71,
+    "endpoint_update_ms": 1530.6,
+    "first_receiver_observation_ms": 3359.7,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3134 bytes=16"
+  },
+  {
+    "trial": 15,
+    "started_utc": "2026-12-05T07:40:20.876407+00:00",
+    "api_ack_ms": 202.7,
+    "endpoint_policy_revision": 73,
+    "endpoint_update_ms": 952.9,
+    "first_receiver_observation_ms": 2817.4,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3135 bytes=16"
+  },
+  {
+    "trial": 16,
+    "started_utc": "2026-12-05T07:40:25.116838+00:00",
+    "api_ack_ms": 198.6,
+    "endpoint_policy_revision": 75,
+    "endpoint_update_ms": 921.5,
+    "first_receiver_observation_ms": 2835.8,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3136 bytes=16"
+  },
+  {
+    "trial": 17,
+    "started_utc": "2026-12-05T07:40:29.339881+00:00",
+    "api_ack_ms": 227.6,
+    "endpoint_policy_revision": 77,
+    "endpoint_update_ms": 891.6,
+    "first_receiver_observation_ms": 2916.7,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3137 bytes=16"
+  },
+  {
+    "trial": 18,
+    "started_utc": "2026-12-05T07:40:33.618218+00:00",
+    "api_ack_ms": 206.4,
+    "endpoint_policy_revision": 79,
+    "endpoint_update_ms": 1417.4,
+    "first_receiver_observation_ms": 3302.1,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3138 bytes=16"
+  },
+  {
+    "trial": 19,
+    "started_utc": "2026-12-05T07:40:38.272730+00:00",
+    "api_ack_ms": 329.4,
+    "endpoint_policy_revision": 81,
+    "endpoint_update_ms": 1086.2,
+    "first_receiver_observation_ms": 2890.4,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3139 bytes=16"
+  },
+  {
+    "trial": 20,
+    "started_utc": "2026-12-05T07:40:42.508093+00:00",
+    "api_ack_ms": 259.6,
+    "endpoint_policy_revision": 83,
+    "endpoint_update_ms": 1016.0,
+    "first_receiver_observation_ms": 2910.5,
+    "probes": 1,
+    "probe_output": "TCP_RESPONSE 4c4154454e43592d545249414c2d3230 bytes=16"
+  }
+]

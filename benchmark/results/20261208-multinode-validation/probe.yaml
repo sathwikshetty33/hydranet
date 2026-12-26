@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: probe
+  namespace: hydranet-live-wiring
+data:
+  probe.py: |
+    import datetime,json,socket,time,uuid
+    dest='real-backend.hydranet-envoy-test.svc.cluster.local'; port=8080
+    while True:
+      ident=str(uuid.uuid4()); ts=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='microseconds'); sport=None; result='error'; error=None
+      try:
+        with socket.socket() as s:
+          s.settimeout(1.0); s.connect((dest,port)); sport=s.getsockname()[1]; payload=ident.encode(); s.sendall(payload); result='echo' if s.recv(512)==payload else 'bad_echo'
+      except Exception as e: error=repr(e)
+      print(json.dumps({'ts':ts,'id':ident,'sport':sport,'result':result,'error':error}),flush=True)
+      time.sleep(.5)

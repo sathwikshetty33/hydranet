@@ -1,0 +1,845 @@
+apiVersion: v1
+items:
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:55Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: control
+      hydranet.io/pod-id: 7f0aed5c-f502-4793-bd9a-3aac55904ff9
+    name: control
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: control
+      uid: e3d2c97c-f703-4b9c-8e29-b70878f4e31c
+    resourceVersion: "134409"
+    uid: 111d458f-52c7-47e2-80f1-bce01a8e5626
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: ae18901cab644c77412b51418e984abbb83adfb7a28a02220f34957b5448e0f1:eth0
+    id: 2984
+    identity:
+      id: 381
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=control
+      - k8s:hydranet.io/pod-id=7f0aed5c-f502-4793-bd9a-3aac55904ff9
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.183
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:25Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: eeddc5f6-af10-4f81-b6ee-517eee74395c
+    name: target-01
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-01
+      uid: 8f6f3743-0669-4e06-a2d8-3024350c67a6
+    resourceVersion: "134200"
+    uid: 24c7b9e6-5659-42a2-9969-b8d00e252958
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 2f5a87d0fb08005ec7329eb4e7e9f147fae842c81e710804a60083f5f1c93605:eth0
+    id: 610
+    identity:
+      id: 61184
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=eeddc5f6-af10-4f81-b6ee-517eee74395c
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.54
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:25Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: f2f9f286-a210-4b9b-bbb5-8115e0ccf40d
+    name: target-02
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-02
+      uid: 92dbdfc8-49ba-4c90-9f6a-1b9e20e5d0cf
+    resourceVersion: "134195"
+    uid: a3083dd6-fb14-4d9c-bc42-8349c6df1756
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: f0aa3035712e46f5efc5ff7d490aa27fcf6be9811c157d80143e478f6058d0cc:eth0
+    id: 60
+    identity:
+      id: 4096
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=f2f9f286-a210-4b9b-bbb5-8115e0ccf40d
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.207
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:25Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: a8fc6961-2041-48c1-8c7f-7603b62c704e
+    name: target-03
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-03
+      uid: 51c09020-68ac-47a4-989b-575035e0777d
+    resourceVersion: "134193"
+    uid: ebdfd47b-f834-4679-9eca-4db65be472a7
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: f0213defadedf1d1651dc517107c126ed04b2680d6313392f0ce78dcb2fe5dd7:eth0
+    id: 508
+    identity:
+      id: 5073
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=a8fc6961-2041-48c1-8c7f-7603b62c704e
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.115
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:27Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: a351e9b7-9fdd-4f63-93bd-69b7bcfcb46f
+    name: target-04
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-04
+      uid: 44fe8302-2568-4f75-9f9a-fda5c24ceec2
+    resourceVersion: "134217"
+    uid: 0a9eed01-99d7-40ee-8309-603ecc5f61b8
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 7b11a2b8ccae44459bbdfd527cc97e57cfecec9b107fe2ea524a2c4936e04475:eth0
+    id: 24
+    identity:
+      id: 26673
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=a351e9b7-9fdd-4f63-93bd-69b7bcfcb46f
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.155
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:30Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: 32d341ca-9230-4d78-97a6-b52c201c8419
+    name: target-05
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-05
+      uid: 5ef08363-0a60-48bf-a53c-c11b1b378cbc
+    resourceVersion: "134246"
+    uid: 62c7d3a1-83f3-489f-908d-64a2802c3427
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 163764948b21b56f89a93eed601aa8d291752cd16467fd7ed9f899d129929878:eth0
+    id: 172
+    identity:
+      id: 17841
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=32d341ca-9230-4d78-97a6-b52c201c8419
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.189
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:33Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: 8807e826-296d-4fd3-94c3-936307a6cd7f
+    name: target-06
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-06
+      uid: 8ca5fe74-7ef9-44c6-9754-963fa094cb96
+    resourceVersion: "134279"
+    uid: 161d7b7a-3a75-4686-a162-5a735487a821
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 5b7bf572533adcd94fab35acde4caa16ad0782bced9df02a06d995a693db9431:eth0
+    id: 2610
+    identity:
+      id: 15779
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=8807e826-296d-4fd3-94c3-936307a6cd7f
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.198
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:35Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: 420c051e-7bd2-47f2-b611-3f4cf680d355
+    name: target-07
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-07
+      uid: 8f5cc640-3166-42a3-9fa6-60c2f6aeda39
+    resourceVersion: "134300"
+    uid: b993d13b-0f38-40c0-9dc0-002aa470dd6c
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: e55ee0ed87d949676d9ac8ee38677cf6a414dfc0f376acfe72ddd696fbc33a2f:eth0
+    id: 2491
+    identity:
+      id: 32547
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=420c051e-7bd2-47f2-b611-3f4cf680d355
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.234
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:38Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: 547bfffb-2c4e-4981-a221-43061b431aa6
+    name: target-08
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-08
+      uid: a6e6d13e-5031-487c-a5e2-baf284fcbef1
+    resourceVersion: "134312"
+    uid: 8ec3de97-eefa-45a6-8623-2d8076580168
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 7a3ad8773b41043ed518c610f58338a2121b8f13b42ba0f325368a2df21dae47:eth0
+    id: 333
+    identity:
+      id: 10857
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=547bfffb-2c4e-4981-a221-43061b431aa6
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.72
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:40Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: 7983d455-a6ca-405c-9dce-2012c6abe434
+    name: target-09
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-09
+      uid: 95af9559-9ec8-40ea-9e15-5720b3926605
+    resourceVersion: "134321"
+    uid: 70382549-45f6-4cec-ab4d-a1a1d9485544
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 5f19fea130c5a94ff635ebd35afc92e9a492c96e3e0c4ea944d781404c91e452:eth0
+    id: 1985
+    identity:
+      id: 34652
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=7983d455-a6ca-405c-9dce-2012c6abe434
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.178
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:42Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: 2d2322fd-ae42-4f48-a0b7-80ac843ca495
+    name: target-10
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-10
+      uid: f6a86ed2-1847-453f-a5ca-a3937f348468
+    resourceVersion: "134330"
+    uid: 34861840-f902-41a8-869b-3ba7c8cc9b06
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: e002a12548563bafe8c14905f89fede4a345aae81ea2718da824113f5b650b95:eth0
+    id: 1328
+    identity:
+      id: 4308
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=2d2322fd-ae42-4f48-a0b7-80ac843ca495
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.7
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:44Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: 91dc98d4-4df9-4f2c-a1c3-476b30a102cb
+    name: target-11
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-11
+      uid: a5d50c9a-23e0-4184-8e87-0cdf7c605c11
+    resourceVersion: "134337"
+    uid: d34240e5-e252-4956-a6b7-019ddcaef9ac
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: dd51a5739f94e05b94683bd8e1cc862a4664753aac0de2de0b34a2e34a7ff124:eth0
+    id: 2624
+    identity:
+      id: 1771
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=91dc98d4-4df9-4f2c-a1c3-476b30a102cb
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.180
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:45Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: d70d3507-50e1-4fec-ab9e-0e0c6abbb933
+    name: target-12
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-12
+      uid: fcfd5afa-5064-4e2d-a8fe-edf961b6f808
+    resourceVersion: "134343"
+    uid: 9b9c2032-80f4-427b-af10-ff7c5b22b7b0
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 6a1aa9b5e16545ce308f5b76eb2bc37236810016cf1746838f09e9ff7e10a679:eth0
+    id: 3291
+    identity:
+      id: 41719
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=d70d3507-50e1-4fec-ab9e-0e0c6abbb933
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.146
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:46Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: fc4a517d-f815-456a-8859-8a279eee1cb6
+    name: target-13
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-13
+      uid: 488f80e4-5725-4371-930c-819a07f82dc8
+    resourceVersion: "134353"
+    uid: 4ce882a3-de48-42db-8f50-64adbaaa2b24
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: c8cb90ce2ce821b6c984acba0010493271f2e3f03837a9b986a2f48dea409221:eth0
+    id: 3656
+    identity:
+      id: 17312
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=fc4a517d-f815-456a-8859-8a279eee1cb6
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.109
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:47Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: ff7ecf80-3b8c-4839-b2a9-130a66ec9d77
+    name: target-14
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-14
+      uid: 4e646b7e-a85d-4273-90b0-eadf13474c65
+    resourceVersion: "134360"
+    uid: f4ac4e09-e560-4481-8daf-66339e579ead
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 410d269d781b37f908925632e7854f961019b6b0c53ae9780324f071efb50859:eth0
+    id: 989
+    identity:
+      id: 19064
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=ff7ecf80-3b8c-4839-b2a9-130a66ec9d77
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.182
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:48Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: 5bf18ada-b72c-4433-b87c-adff8b3fd611
+    name: target-15
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-15
+      uid: 626905e5-2d38-41d5-8cfb-cdf5a06b5a3a
+    resourceVersion: "134367"
+    uid: fbfcdf38-e5cb-485e-afe6-92e91c794cf3
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 7e149b0164fb305d0ced8af13f4ec8a626aa7449059cbc2dea59447aa7666631:eth0
+    id: 3183
+    identity:
+      id: 14068
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=5bf18ada-b72c-4433-b87c-adff8b3fd611
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.125
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:48Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: 5253e8c7-52fc-4064-901c-f30e670c353c
+    name: target-16
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-16
+      uid: 72f395bd-7e08-43dc-9907-955f0c64e34a
+    resourceVersion: "134369"
+    uid: d99a2603-87a7-4d41-a214-980e3bce4ef2
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 6b24eed02cb670000e5bcd154d4df6af975a4dd0a81042a8df864d4f17870232:eth0
+    id: 534
+    identity:
+      id: 9333
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=5253e8c7-52fc-4064-901c-f30e670c353c
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.24
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:49Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: d1432b10-1605-454b-a5c4-c6fe52feb727
+    name: target-17
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-17
+      uid: b01ddc66-78fb-46a4-b063-9562bdf39971
+    resourceVersion: "134374"
+    uid: 5f4002c9-8832-4042-b323-356bf184e76a
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 54ae1ca23d4a31517fe054468e43ef776981edc2ed51832b9faaa8215687701d:eth0
+    id: 2194
+    identity:
+      id: 2097
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=d1432b10-1605-454b-a5c4-c6fe52feb727
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.104
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:50Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: 20708654-b2b4-4f25-b39a-1e39d30c4bfd
+    name: target-18
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-18
+      uid: a8c9e59a-8ea0-405a-963c-f3bc213dc281
+    resourceVersion: "134380"
+    uid: 747c0d66-556f-4ef3-bdfb-9bcda1c2d973
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 6b743391dd86a38feffb49a5f435110cd03975f2633a32ec5bb255fcbf204b6e:eth0
+    id: 14
+    identity:
+      id: 41692
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=20708654-b2b4-4f25-b39a-1e39d30c4bfd
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.27
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:51Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: 2a1d427a-c295-421f-b1bc-8d3d19275011
+    name: target-19
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-19
+      uid: 288c8cc7-6fb8-4682-9327-38039b73bd20
+    resourceVersion: "134385"
+    uid: 05050ac4-5e36-4999-9d84-062782af5ce7
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: d1f985c6561022ea202d6fab615186ae3832ce2d988068bfa6d8f00ff662d197:eth0
+    id: 394
+    identity:
+      id: 15730
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=2a1d427a-c295-421f-b1bc-8d3d19275011
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.159
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T07:19:54Z"
+    generation: 1
+    labels:
+      app: hydranet-effective-redirect-probe
+      hydranet.io/benchmark-role: target
+      hydranet.io/pod-id: ddfda4d4-6c2d-4522-b05c-052720556e78
+    name: target-20
+    namespace: hydranet-effective-redirect
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: target-20
+      uid: e31deb4b-794d-4254-919b-46b71c5bc261
+    resourceVersion: "134403"
+    uid: fe6145eb-eacf-4404-8696-dd6cb256b362
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: c7ceab00608624df75b576aef751c820e842748532c9be1ed5e5f56fd9b1b6b3:eth0
+    id: 1295
+    identity:
+      id: 4184
+      labels:
+      - k8s:app=hydranet-effective-redirect-probe
+      - k8s:hydranet.io/benchmark-role=target
+      - k8s:hydranet.io/pod-id=ddfda4d4-6c2d-4522-b05c-052720556e78
+      - k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect
+    networking:
+      addressing:
+      - ipv4: 10.42.0.40
+      node: 172.16.0.4
+    service-account: default
+    state: ready
+kind: List
+metadata:
+  resourceVersion: ""

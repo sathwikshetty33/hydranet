@@ -1,0 +1,3 @@
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    110m         5%       887Mi           54%         
+k3d-hydranet-mn-server-0   151m         7%       1380Mi          61%         

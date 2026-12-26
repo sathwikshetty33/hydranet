@@ -1,0 +1,2 @@
+Scenario,Trial,Source node,Destination node,API ack (ms),Policy import source (ms),BPF reload source (ms),First redirection (ms),Receiver close witness (ms),Result
+B-cross-node,1,k3d-hydranet-mn-agent-0,k3d-hydranet-mn-server-0,25.126,20.999,745.826,973.713,1004.280,redirect observed; receiver echo correlated; other probes timed out

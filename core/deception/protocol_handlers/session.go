@@ -19,3 +19,34 @@ type DatagramSession struct {
 	Source      net.Addr
 	Destination Destination
 }
+
+// ServiceProfile describes one configured synthetic service.
+type ServiceProfile struct {
+	Name         string
+	Protocol     string
+	Destinations []Destination
+	HTTP         HTTPResponseProfile
+	Redis        RedisResponseProfile
+	PostgreSQL   PostgreSQLResponseProfile
+}
+
+type HTTPResponseProfile struct {
+	StatusCode int
+	Headers    map[string]string
+	Body       []byte
+}
+
+type RedisResponseProfile struct {
+	Info        string
+	Values      map[string]string
+	Config      map[string]string
+	CommandList []string
+}
+
+type PostgreSQLResponseProfile struct {
+	Username         string
+	Database         string
+	AuthenticationOK bool
+	ServerVersion    string
+	QueryResults     map[string]string
+}

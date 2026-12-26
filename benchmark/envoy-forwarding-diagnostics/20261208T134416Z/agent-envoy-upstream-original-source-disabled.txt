@@ -1,0 +1,64 @@
+2026-12-08 14:08:50.551025 veth3190927 Out IP 10.52.0.8.44730 > 10.52.0.197.8080: Flags [S], seq 4024840572, win 64240, options [mss 1460,sackOK,TS val 3715357126 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:08:50.551063 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.44730: Flags [S.], seq 3787513199, ack 4024840573, win 65160, options [mss 1460,sackOK,TS val 2617221879 ecr 3715357126,nop,wscale 10], length 0
+2026-12-08 14:08:50.551138 veth3190927 Out IP 10.52.0.8.44730 > 10.52.0.197.8080: Flags [.], ack 1, win 63, options [nop,nop,TS val 3715357126 ecr 2617221879], length 0
+2026-12-08 14:08:50.551392 veth3190927 Out IP 10.52.0.8.44730 > 10.52.0.197.8080: Flags [F.], seq 1, ack 1, win 63, options [nop,nop,TS val 3715357126 ecr 2617221879], length 0
+2026-12-08 14:08:50.551552 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.44730: Flags [.], ack 2, win 64, options [nop,nop,TS val 2617221880 ecr 3715357126], length 0
+2026-12-08 14:08:50.556590 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.44730: Flags [F.], seq 1, ack 2, win 64, options [nop,nop,TS val 2617221885 ecr 3715357126], length 0
+2026-12-08 14:08:50.556667 veth3190927 Out IP 10.52.0.8.44730 > 10.52.0.197.8080: Flags [.], ack 2, win 63, options [nop,nop,TS val 3715357132 ecr 2617221885], length 0
+2026-12-08 14:08:56.419725 ?     Out IP 10.52.0.8.56028 > 10.52.1.22.8080: Flags [S], seq 3851538693, win 64860, options [mss 1410,sackOK,TS val 398573118 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:08:56.419902 ?     P   IP 10.52.1.22.8080 > 10.52.0.8.56028: Flags [S.], seq 3619047648, ack 3851538694, win 64308, options [mss 1410,sackOK,TS val 2336879430 ecr 398573118,nop,wscale 10], length 0
+2026-12-08 14:08:56.419902 br-a61b593353c6 In  IP 10.52.1.22.8080 > 10.52.0.8.56028: Flags [S.], seq 3619047648, ack 3851538694, win 64308, options [mss 1410,sackOK,TS val 2336879430 ecr 398573118,nop,wscale 10], length 0
+2026-12-08 14:08:56.419964 ?     Out IP 10.52.0.8.56028 > 10.52.1.22.8080: Flags [.], ack 1, win 64, options [nop,nop,TS val 398573118 ecr 2336879430], length 0
+2026-12-08 14:08:56.421656 ?     Out IP 10.52.0.8.56028 > 10.52.1.22.8080: Flags [P.], seq 1:39, ack 1, win 64, options [nop,nop,TS val 398573120 ecr 2336879430], length 38: HTTP
+2026-12-08 14:08:56.421821 ?     P   IP 10.52.1.22.8080 > 10.52.0.8.56028: Flags [.], ack 39, win 63, options [nop,nop,TS val 2336879432 ecr 398573120], length 0
+2026-12-08 14:08:56.421821 br-a61b593353c6 In  IP 10.52.1.22.8080 > 10.52.0.8.56028: Flags [.], ack 39, win 63, options [nop,nop,TS val 2336879432 ecr 398573120], length 0
+2026-12-08 14:08:56.425585 ?     P   IP 10.52.1.22.8080 > 10.52.0.8.56028: Flags [P.], seq 1:90, ack 39, win 63, options [nop,nop,TS val 2336879435 ecr 398573120], length 89: HTTP
+2026-12-08 14:08:56.425585 br-a61b593353c6 In  IP 10.52.1.22.8080 > 10.52.0.8.56028: Flags [P.], seq 1:90, ack 39, win 63, options [nop,nop,TS val 2336879435 ecr 398573120], length 89: HTTP
+2026-12-08 14:08:56.425648 ?     Out IP 10.52.0.8.56028 > 10.52.1.22.8080: Flags [.], ack 90, win 64, options [nop,nop,TS val 398573124 ecr 2336879435], length 0
+2026-12-08 14:08:56.428213 ?     Out IP 10.52.0.8.56028 > 10.52.1.22.8080: Flags [F.], seq 39, ack 90, win 64, options [nop,nop,TS val 398573126 ecr 2336879435], length 0
+2026-12-08 14:08:56.428747 ?     P   IP 10.52.1.22.8080 > 10.52.0.8.56028: Flags [F.], seq 90, ack 40, win 63, options [nop,nop,TS val 2336879438 ecr 398573126], length 0
+2026-12-08 14:08:56.428747 br-a61b593353c6 In  IP 10.52.1.22.8080 > 10.52.0.8.56028: Flags [F.], seq 90, ack 40, win 63, options [nop,nop,TS val 2336879438 ecr 398573126], length 0
+2026-12-08 14:08:56.428804 ?     Out IP 10.52.0.8.56028 > 10.52.1.22.8080: Flags [.], ack 91, win 64, options [nop,nop,TS val 398573127 ecr 2336879438], length 0
+2026-12-08 14:08:57.436225 veth3190927 Out IP 10.52.0.8.56566 > 10.52.0.197.8080: Flags [S], seq 2872775596, win 64240, options [mss 1460,sackOK,TS val 2088383896 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:08:57.436254 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.56566: Flags [S.], seq 3572082222, ack 2872775597, win 65160, options [mss 1460,sackOK,TS val 3169629973 ecr 2088383896,nop,wscale 10], length 0
+2026-12-08 14:08:57.436324 veth3190927 Out IP 10.52.0.8.56566 > 10.52.0.197.8080: Flags [.], ack 1, win 63, options [nop,nop,TS val 2088383896 ecr 3169629973], length 0
+2026-12-08 14:08:57.438180 veth3190927 Out IP 10.52.0.8.56566 > 10.52.0.197.8080: Flags [P.], seq 1:39, ack 1, win 63, options [nop,nop,TS val 2088383898 ecr 3169629973], length 38: HTTP
+2026-12-08 14:08:57.438211 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.56566: Flags [.], ack 39, win 64, options [nop,nop,TS val 3169629975 ecr 2088383898], length 0
+2026-12-08 14:08:57.438759 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.56566: Flags [P.], seq 1:88, ack 39, win 64, options [nop,nop,TS val 3169629976 ecr 2088383898], length 87: HTTP
+2026-12-08 14:08:57.438826 veth3190927 Out IP 10.52.0.8.56566 > 10.52.0.197.8080: Flags [.], ack 88, win 63, options [nop,nop,TS val 2088383899 ecr 3169629976], length 0
+2026-12-08 14:08:57.439669 veth3190927 Out IP 10.52.0.8.56566 > 10.52.0.197.8080: Flags [F.], seq 39, ack 88, win 63, options [nop,nop,TS val 2088383900 ecr 3169629976], length 0
+2026-12-08 14:08:57.439745 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.56566: Flags [F.], seq 88, ack 40, win 64, options [nop,nop,TS val 3169629977 ecr 2088383900], length 0
+2026-12-08 14:08:57.439801 veth3190927 Out IP 10.52.0.8.56566 > 10.52.0.197.8080: Flags [.], ack 89, win 63, options [nop,nop,TS val 2088383900 ecr 3169629977], length 0
+2026-12-08 14:09:00.551059 veth3190927 Out IP 10.52.0.8.56580 > 10.52.0.197.8080: Flags [S], seq 2250216487, win 64240, options [mss 1460,sackOK,TS val 1606369574 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:09:00.551096 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.56580: Flags [S.], seq 2794656536, ack 2250216488, win 65160, options [mss 1460,sackOK,TS val 1802996650 ecr 1606369574,nop,wscale 10], length 0
+2026-12-08 14:09:00.551159 veth3190927 Out IP 10.52.0.8.56580 > 10.52.0.197.8080: Flags [.], ack 1, win 63, options [nop,nop,TS val 1606369574 ecr 1802996650], length 0
+2026-12-08 14:09:00.551637 veth3190927 Out IP 10.52.0.8.56580 > 10.52.0.197.8080: Flags [F.], seq 1, ack 1, win 63, options [nop,nop,TS val 1606369575 ecr 1802996650], length 0
+2026-12-08 14:09:00.552565 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.56580: Flags [.], ack 2, win 64, options [nop,nop,TS val 1802996652 ecr 1606369575], length 0
+2026-12-08 14:09:00.556856 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.56580: Flags [F.], seq 1, ack 2, win 64, options [nop,nop,TS val 1802996656 ecr 1606369575], length 0
+2026-12-08 14:09:00.556933 veth3190927 Out IP 10.52.0.8.56580 > 10.52.0.197.8080: Flags [.], ack 2, win 63, options [nop,nop,TS val 1606369580 ecr 1802996656], length 0
+2026-12-08 14:09:10.551650 veth3190927 Out IP 10.52.0.8.47734 > 10.52.0.197.8080: Flags [S], seq 3152566149, win 64240, options [mss 1460,sackOK,TS val 1741667643 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:09:10.551696 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.47734: Flags [S.], seq 1945728667, ack 3152566150, win 65160, options [mss 1460,sackOK,TS val 3546499987 ecr 1741667643,nop,wscale 10], length 0
+2026-12-08 14:09:10.551787 veth3190927 Out IP 10.52.0.8.47734 > 10.52.0.197.8080: Flags [.], ack 1, win 63, options [nop,nop,TS val 1741667643 ecr 3546499987], length 0
+2026-12-08 14:09:10.552256 veth3190927 Out IP 10.52.0.8.47734 > 10.52.0.197.8080: Flags [F.], seq 1, ack 1, win 63, options [nop,nop,TS val 1741667643 ecr 3546499987], length 0
+2026-12-08 14:09:10.552560 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.47734: Flags [.], ack 2, win 64, options [nop,nop,TS val 3546499988 ecr 1741667643], length 0
+2026-12-08 14:09:10.553059 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.47734: Flags [F.], seq 1, ack 2, win 64, options [nop,nop,TS val 3546499988 ecr 1741667643], length 0
+2026-12-08 14:09:10.553128 veth3190927 Out IP 10.52.0.8.47734 > 10.52.0.197.8080: Flags [.], ack 2, win 63, options [nop,nop,TS val 1741667644 ecr 3546499988], length 0
+2026-12-08 14:09:20.551569 veth3190927 Out IP 10.52.0.8.38194 > 10.52.0.197.8080: Flags [S], seq 4156436184, win 64240, options [mss 1460,sackOK,TS val 1709073368 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:09:20.551609 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.38194: Flags [S.], seq 4131128711, ack 4156436185, win 65160, options [mss 1460,sackOK,TS val 2729927429 ecr 1709073368,nop,wscale 10], length 0
+2026-12-08 14:09:20.551730 veth3190927 Out IP 10.52.0.8.38194 > 10.52.0.197.8080: Flags [.], ack 1, win 63, options [nop,nop,TS val 1709073369 ecr 2729927429], length 0
+2026-12-08 14:09:20.552702 veth3190927 Out IP 10.52.0.8.38194 > 10.52.0.197.8080: Flags [F.], seq 1, ack 1, win 63, options [nop,nop,TS val 1709073370 ecr 2729927429], length 0
+2026-12-08 14:09:20.553241 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.38194: Flags [F.], seq 1, ack 2, win 64, options [nop,nop,TS val 2729927430 ecr 1709073370], length 0
+2026-12-08 14:09:20.553330 veth3190927 Out IP 10.52.0.8.38194 > 10.52.0.197.8080: Flags [.], ack 2, win 63, options [nop,nop,TS val 1709073370 ecr 2729927430], length 0
+2026-12-08 14:09:30.551101 veth3190927 Out IP 10.52.0.8.43620 > 10.52.0.197.8080: Flags [S], seq 4061496157, win 64240, options [mss 1460,sackOK,TS val 1530926549 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:09:30.551147 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.43620: Flags [S.], seq 1601443805, ack 4061496158, win 65160, options [mss 1460,sackOK,TS val 267908359 ecr 1530926549,nop,wscale 10], length 0
+2026-12-08 14:09:30.551223 veth3190927 Out IP 10.52.0.8.43620 > 10.52.0.197.8080: Flags [.], ack 1, win 63, options [nop,nop,TS val 1530926549 ecr 267908359], length 0
+2026-12-08 14:09:30.551720 veth3190927 Out IP 10.52.0.8.43620 > 10.52.0.197.8080: Flags [F.], seq 1, ack 1, win 63, options [nop,nop,TS val 1530926550 ecr 267908359], length 0
+2026-12-08 14:09:30.552492 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.43620: Flags [F.], seq 1, ack 2, win 64, options [nop,nop,TS val 267908360 ecr 1530926550], length 0
+2026-12-08 14:09:30.552592 veth3190927 Out IP 10.52.0.8.43620 > 10.52.0.197.8080: Flags [.], ack 2, win 63, options [nop,nop,TS val 1530926551 ecr 267908360], length 0
+2026-12-08 14:09:40.550893 veth3190927 Out IP 10.52.0.8.39910 > 10.52.0.197.8080: Flags [S], seq 1305336554, win 64240, options [mss 1460,sackOK,TS val 707512598 ecr 0,nop,wscale 10], length 0
+2026-12-08 14:09:40.550936 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.39910: Flags [S.], seq 3807954774, ack 1305336555, win 65160, options [mss 1460,sackOK,TS val 2727832048 ecr 707512598,nop,wscale 10], length 0
+2026-12-08 14:09:40.551001 veth3190927 Out IP 10.52.0.8.39910 > 10.52.0.197.8080: Flags [.], ack 1, win 63, options [nop,nop,TS val 707512598 ecr 2727832048], length 0
+2026-12-08 14:09:40.551222 veth3190927 Out IP 10.52.0.8.39910 > 10.52.0.197.8080: Flags [F.], seq 1, ack 1, win 63, options [nop,nop,TS val 707512598 ecr 2727832048], length 0
+2026-12-08 14:09:40.551565 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.39910: Flags [.], ack 2, win 64, options [nop,nop,TS val 2727832049 ecr 707512598], length 0
+2026-12-08 14:09:40.554837 veth3190927 In  IP 10.52.0.197.8080 > 10.52.0.8.39910: Flags [F.], seq 1, ack 2, win 64, options [nop,nop,TS val 2727832052 ecr 707512598], length 0
+2026-12-08 14:09:40.554914 veth3190927 Out IP 10.52.0.8.39910 > 10.52.0.197.8080: Flags [.], ack 2, win 63, options [nop,nop,TS val 707512602 ecr 2727832052], length 0

@@ -1,0 +1,79 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hydranet-live-wiring
+  labels: {app.kubernetes.io/name: hydranet-live-wiring}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: hydranet-live-test, namespace: hydranet-live-wiring}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: hydranet-live-test}
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list", "patch"]
+- apiGroups: ["cilium.io"]
+  resources: ["ciliumclusterwidenetworkpolicies"]
+  verbs: ["get", "create", "patch"]
+- apiGroups: ["cilium.io"]
+  resources: ["ciliumclusterwideenvoyconfigs"]
+  verbs: ["get", "create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: hydranet-live-test}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: hydranet-live-test}
+subjects: [{kind: ServiceAccount, name: hydranet-live-test, namespace: hydranet-live-wiring}]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: probe, namespace: hydranet-live-wiring}
+data:
+  probe.py: |
+    import datetime,json,os,socket,time,uuid
+    dest=os.getenv('DEST','real-backend.hydranet-envoy-test.svc.cluster.local'); port=8080; interval=float(os.getenv('INTERVAL','0.5'))
+    while True:
+      ident=str(uuid.uuid4()); ts=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='microseconds'); result='error'; response=None; err=None; sport=None
+      try:
+        with socket.create_connection((dest,port),timeout=2.0) as s:
+          sport=s.getsockname()[1]; s.settimeout(2.0); s.sendall((ident+'\\n').encode()); response=s.recv(512).decode(errors='replace').strip(); result='ok'
+      except Exception as e: err=repr(e)
+      print(json.dumps({'ts':ts,'id':ident,'sport':sport,'dest':dest,'result':result,'response':response,'error':err}),flush=True)
+      time.sleep(interval)
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: source-a
+  namespace: hydranet-live-wiring
+  labels: {app: source, hydranet.io/pod-id: aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa}
+spec:
+  nodeName: k3d-hydranet-mn-agent-0
+  containers:
+  - name: probe
+    image: python:3.13-alpine
+    command: ["python", "-u", "/app/probe.py"]
+    env: [{name: DEST, value: real-backend.hydranet-envoy-test.svc.cluster.local}]
+    volumeMounts: [{name: script, mountPath: /app, readOnly: true}]
+    resources: {requests: {cpu: 10m, memory: 16Mi}, limits: {cpu: 100m, memory: 48Mi}}
+  volumes: [{name: script, configMap: {name: probe}}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: source-b
+  namespace: hydranet-live-wiring
+  labels: {app: source, hydranet.io/pod-id: bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb}
+spec:
+  nodeName: k3d-hydranet-mn-server-0
+  containers:
+  - name: probe
+    image: python:3.13-alpine
+    command: ["python", "-u", "/app/probe.py"]
+    env: [{name: DEST, value: real-backend.hydranet-envoy-test.svc.cluster.local}]
+    volumeMounts: [{name: script, mountPath: /app, readOnly: true}]
+    resources: {requests: {cpu: 10m, memory: 16Mi}, limits: {cpu: 100m, memory: 48Mi}}
+  volumes: [{name: script, configMap: {name: probe}}]

@@ -1,0 +1,5 @@
+NAME              READY   STATUS    RESTARTS   AGE   IP            NODE                       NOMINATED NODE   READINESS GATES
+backend-agent     1/1     Running   0          30s   10.52.0.13    k3d-hydranet-mn-agent-0    <none>           <none>
+backend-server    1/1     Running   0          30s   10.52.1.188   k3d-hydranet-mn-server-0   <none>           <none>
+receiver-agent    1/1     Running   0          30s   10.52.0.197   k3d-hydranet-mn-agent-0    <none>           <none>
+receiver-server   1/1     Running   0          30s   10.52.1.22    k3d-hydranet-mn-server-0   <none>           <none>

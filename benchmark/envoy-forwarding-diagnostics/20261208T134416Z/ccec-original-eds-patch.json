@@ -1,0 +1,1 @@
+[{"op": "replace", "path": "/spec/resources/1", "value": {"@type": "type.googleapis.com/envoy.config.cluster.v3.Cluster", "name": "hydranet-envoy-test:hydranet-test-receiver:8080", "connect_timeout": "5s", "type": "EDS", "lb_policy": "ROUND_ROBIN", "eds_cluster_config": {"service_name": "hydranet-envoy-test/hydranet-test-receiver:8080"}}}]

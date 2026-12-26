@@ -1,0 +1,151 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hydranet-dns-experiment
+  labels:
+    hydranet.io/experiment: dns-destination-exceptions
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: probe
+  namespace: hydranet-dns-experiment
+data:
+  probe.py: |
+    import socket, struct, time
+    DNS_SERVICE=('10.43.0.10',53); DNS_POD=('10.42.0.71',53); APP_IP='10.43.62.124'; APP_POD_IP='10.42.0.119'
+    def query(name='kubernetes.default.svc.cluster.local'):
+      ident=int(time.time_ns())&0xffff; qname=b''.join(bytes([len(x)])+x.encode() for x in name.split('.'))+b'\0'
+      return struct.pack('!HHHHHH',ident,0x0100,1,0,0,0)+qname+struct.pack('!HH',1,1)
+    def udp_dns(target):
+      msg=query(); s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.settimeout(2); start=time.monotonic()
+      try:
+        s.sendto(msg,target); data,_=s.recvfrom(4096); return f'OK id={struct.unpack("!H",data[:2])[0]} rcode={data[3]&15} bytes={len(data)} ms={(time.monotonic()-start)*1000:.1f}'
+      except Exception as e: return f'FAIL {type(e).__name__}:{e}'
+      finally: s.close()
+    def tcp_dns(target):
+      msg=query(); s=socket.socket(); s.settimeout(2); start=time.monotonic()
+      try:
+        s.connect(target); s.sendall(struct.pack('!H',len(msg))+msg); s.shutdown(socket.SHUT_WR); head=s.recv(2)
+        if len(head)<2: return 'FAIL short DNS length'
+        n=struct.unpack('!H',head)[0]; data=b''
+        while len(data)<n:
+          part=s.recv(n-len(data))
+          if not part: break
+          data+=part
+        if len(data)<4: return f'FAIL invalid DNS response {data!r}'
+        return f'OK id={struct.unpack("!H",data[:2])[0]} rcode={data[3]&15} answers={struct.unpack("!H",data[6:8])[0]} bytes={len(data)} ms={(time.monotonic()-start)*1000:.1f}'
+      except Exception as e: return f'FAIL {type(e).__name__}:{e}'
+      finally: s.close()
+    def tcp(target,payload):
+      s=socket.socket(); s.settimeout(2); start=time.monotonic()
+      try:
+        s.connect(target); s.sendall(payload); s.shutdown(socket.SHUT_WR); data=s.recv(4096); return f'OK response={data!r} ms={(time.monotonic()-start)*1000:.1f}'
+      except Exception as e: return f'FAIL {type(e).__name__}:{e}'
+      finally: s.close()
+    print('UDP DNS service',udp_dns(DNS_SERVICE)); print('UDP DNS endpoint',udp_dns(DNS_POD))
+    print('TCP DNS service',tcp_dns(DNS_SERVICE)); print('TCP DNS endpoint',tcp_dns(DNS_POD))
+    for p in (53,8080,5432):
+      print(f'APP SERVICE TCP/{p}',tcp((APP_IP,p),f'hydranet-probe-port-{p}'.encode()))
+      print(f'APP POD TCP/{p}',tcp((APP_POD_IP,p),f'hydranet-probe-pod-port-{p}'.encode()))
+    print('EXTERNAL TCP/443',tcp(('1.1.1.1',443),b'\x16\x03\x01\x00\x00'))
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-marker
+  namespace: hydranet-dns-experiment
+data:
+  server.py: |
+    import socket, threading
+    def serve(port):
+      s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); s.bind(('0.0.0.0',port)); s.listen()
+      while True:
+        c,_=s.accept()
+        threading.Thread(target=handle,args=(c,port),daemon=True).start()
+    def handle(c,port):
+      try:
+        data=c.recv(4096); c.sendall(b'APP:%d:'%port+data)
+      except Exception: pass
+      finally: c.close()
+    for p in (53,8080,5432): threading.Thread(target=serve,args=(p,),daemon=True).start()
+    threading.Event().wait()
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-marker
+  namespace: hydranet-dns-experiment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dns-experiment-app
+  template:
+    metadata:
+      labels:
+        app: dns-experiment-app
+        hydranet.io/experiment: dns-destination-exceptions
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: marker
+        image: python:3.13-alpine
+        imagePullPolicy: IfNotPresent
+        command: [python, -u, /app/server.py]
+        ports:
+        - {name: tcp-dns, containerPort: 53, protocol: TCP}
+        - {name: tcp-8080, containerPort: 8080, protocol: TCP}
+        - {name: tcp-5432, containerPort: 5432, protocol: TCP}
+        resources:
+          requests: {cpu: 5m, memory: 16Mi}
+          limits: {cpu: 100m, memory: 48Mi}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities: {drop: [ALL], add: [NET_BIND_SERVICE]}
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 65532
+        volumeMounts:
+        - {name: code, mountPath: /app, readOnly: true}
+      volumes:
+      - name: code
+        configMap: {name: app-marker}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-marker
+  namespace: hydranet-dns-experiment
+spec:
+  selector:
+    app: dns-experiment-app
+  ports:
+  - {name: tcp-dns, port: 53, targetPort: tcp-dns, protocol: TCP}
+  - {name: tcp-8080, port: 8080, targetPort: tcp-8080, protocol: TCP}
+  - {name: tcp-5432, port: 5432, targetPort: tcp-5432, protocol: TCP}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client
+  namespace: hydranet-dns-experiment
+  labels:
+    app: dns-experiment-client
+    hydranet.io/pod-id: dns-experiment-client
+    hydranet.io/experiment: dns-destination-exceptions
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - name: client
+    image: python:3.13-alpine
+    imagePullPolicy: IfNotPresent
+    command: [python, -u, -c, "import time; time.sleep(864000)"]
+    volumeMounts:
+    - {name: probe, mountPath: /probe, readOnly: true}
+    resources:
+      requests: {cpu: 5m, memory: 16Mi}
+      limits: {cpu: 100m, memory: 48Mi}
+  volumes:
+  - name: probe
+    configMap: {name: probe}

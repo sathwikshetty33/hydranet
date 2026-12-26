@@ -1,0 +1,2 @@
+NAME          STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION             CONTAINER-RUNTIME
+hydranet-vm   Ready    control-plane   25d   v1.37.2+k3s1   172.16.0.4    <none>        Ubuntu 24.04.5 LTS   7.0.0-1020-azure (amd64)   containerd://2.3.7-k3s1

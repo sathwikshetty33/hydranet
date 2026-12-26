@@ -1,0 +1,58 @@
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  creationTimestamp: "2026-12-08T13:17:32Z"
+  generation: 2
+  name: hydranet-isolation
+  resourceVersion: "12416"
+  uid: bec9e1dd-5329-47c5-97d5-e66277109474
+spec:
+  description: Redirect compromised Pod cluster-bound TCP traffic to Hydranet
+  egress:
+  - toEntities:
+    - cluster
+    toPorts:
+    - listener:
+        envoyConfig:
+          kind: CiliumClusterwideEnvoyConfig
+          name: hydranet-envoy
+        name: hydranet-redirect
+        priority: 1
+      ports:
+      - endPort: 52
+        port: "1"
+        protocol: TCP
+      - endPort: 65535
+        port: "54"
+        protocol: TCP
+  - toEndpoints:
+    - matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: In
+        values:
+        - kube-system
+      - key: k8s:k8s-app
+        operator: In
+        values:
+        - kube-dns
+    toPorts:
+    - ports:
+      - port: "53"
+        protocol: UDP
+      - port: "53"
+        protocol: TCP
+  - toEntities:
+    - world
+  endpointSelector:
+    matchExpressions:
+    - key: hydranet.io/pod-id
+      operator: In
+      values:
+      - 11111111-1111-4111-8111-111111111111
+      - hydranet-no-pod-selected
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-08T13:17:32Z"
+    message: Policy validation succeeded
+    status: "True"
+    type: Valid

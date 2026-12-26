@@ -1,0 +1,169 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"hydranet-test-receiver","namespace":"hydranet-envoy-test"},"spec":{"internalTrafficPolicy":"Cluster","ports":[{"name":"tcp","port":8080,"protocol":"TCP","targetPort":"tcp"}],"selector":{"app":"hydranet-test-receiver"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-12-08T14:23:34Z"
+    name: hydranet-test-receiver
+    namespace: hydranet-envoy-test
+    resourceVersion: "17320"
+    uid: 7c95b32d-8cf3-413b-8d8b-d59cc337c9eb
+  spec:
+    clusterIP: 10.53.83.207
+    clusterIPs:
+    - 10.53.83.207
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: tcp
+      port: 8080
+      protocol: TCP
+      targetPort: tcp
+    selector:
+      app: hydranet-test-receiver
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"real-backend","namespace":"hydranet-envoy-test"},"spec":{"ports":[{"name":"tcp","port":8080,"protocol":"TCP","targetPort":"tcp"}],"selector":{"app":"legitimate-backend"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-12-08T14:23:34Z"
+    name: real-backend
+    namespace: hydranet-envoy-test
+    resourceVersion: "17328"
+    uid: 0016410e-ad4f-40e4-a589-e54ed3674ad7
+  spec:
+    clusterIP: 10.53.21.73
+    clusterIPs:
+    - 10.53.21.73
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: tcp
+      port: 8080
+      protocol: TCP
+      targetPort: tcp
+    selector:
+      app: legitimate-backend
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.52.0.158
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: k3d-hydranet-mn-agent-0
+    targetRef:
+      kind: Pod
+      name: receiver-agent
+      namespace: hydranet-envoy-test
+      uid: 82078584-1a53-4040-8759-a982d51565bc
+  - addresses:
+    - 10.52.1.63
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: k3d-hydranet-mn-server-0
+    targetRef:
+      kind: Pod
+      name: receiver-server
+      namespace: hydranet-envoy-test
+      uid: f7a7803a-2419-4801-9f01-f497304ec554
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-08T14:24:04Z"
+    creationTimestamp: "2026-12-08T14:23:34Z"
+    generateName: hydranet-test-receiver-
+    generation: 5
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: hydranet-test-receiver
+    name: hydranet-test-receiver-zw62t
+    namespace: hydranet-envoy-test
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: hydranet-test-receiver
+      uid: 7c95b32d-8cf3-413b-8d8b-d59cc337c9eb
+    resourceVersion: "17437"
+    uid: 1f71b28b-9d7d-41ec-abe6-319d5314be72
+  ports:
+  - name: tcp
+    port: 8080
+    protocol: TCP
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.52.0.41
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: k3d-hydranet-mn-agent-0
+    targetRef:
+      kind: Pod
+      name: backend-agent
+      namespace: hydranet-envoy-test
+      uid: 348ba6a3-f720-48ba-aba7-9e99981501ab
+  - addresses:
+    - 10.52.1.178
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: k3d-hydranet-mn-server-0
+    targetRef:
+      kind: Pod
+      name: backend-server
+      namespace: hydranet-envoy-test
+      uid: 855898a9-d59e-4ca7-bfbb-82ba4d4ab3cb
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-08T14:24:04Z"
+    creationTimestamp: "2026-12-08T14:23:34Z"
+    generateName: real-backend-
+    generation: 5
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: real-backend
+    name: real-backend-fh5wv
+    namespace: hydranet-envoy-test
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: real-backend
+      uid: 0016410e-ad4f-40e4-a589-e54ed3674ad7
+    resourceVersion: "17440"
+    uid: 52c34205-8f35-4435-9e4c-77ce9e57bc5d
+  ports:
+  - name: tcp
+    port: 8080
+    protocol: TCP
+kind: List
+metadata:
+  resourceVersion: ""

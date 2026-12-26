@@ -1,0 +1,989 @@
+{
+  "trial_count": 145,
+  "scenario_summary": {
+    "A-same-node": {
+      "n": 20,
+      "isolate_api_ack_successes": 20,
+      "observed_t4_count": 20,
+      "receiver_accept_count": 20,
+      "probe_hydranet_response_count": 20,
+      "identity_unchanged": 20,
+      "uuid_unchanged": 20,
+      "api_ack": {
+        "n": 20,
+        "min_ms": 14.596,
+        "median_ms": 94.479,
+        "p90_ms": 172.848,
+        "p95_ms": 186.071,
+        "max_ms": 186.931,
+        "mean_ms": 92.35,
+        "stdev_ms": 65.325
+      },
+      "policy_import": {
+        "n": 20,
+        "min_ms": 19.303,
+        "median_ms": 100.621,
+        "p90_ms": 145.145,
+        "p95_ms": 148.894,
+        "max_ms": 171.3,
+        "mean_ms": 81.67,
+        "stdev_ms": 54.541
+      },
+      "first_redirection_T4": {
+        "n": 20,
+        "min_ms": 621.194,
+        "median_ms": 894.611,
+        "p90_ms": 1096.813,
+        "p95_ms": 1185.891,
+        "max_ms": 1326.341,
+        "mean_ms": 907.983,
+        "stdev_ms": 165.866
+      },
+      "receiver_accept_witness": {
+        "n": 20,
+        "min_ms": 624.742,
+        "median_ms": 919.11,
+        "p90_ms": 1118.892,
+        "p95_ms": 1195.573,
+        "max_ms": 1341.964,
+        "mean_ms": 915.808,
+        "stdev_ms": 169.984
+      },
+      "source_response_T7": {
+        "n": 20,
+        "min_ms": 628.773,
+        "median_ms": 921.058,
+        "p90_ms": 1127.157,
+        "p95_ms": 1199.726,
+        "max_ms": 1350.445,
+        "mean_ms": 921.755,
+        "stdev_ms": 169.897
+      },
+      "batch_T0_skew": {
+        "n": 0,
+        "min_ms": null,
+        "median_ms": null,
+        "p90_ms": null,
+        "p95_ms": null,
+        "max_ms": null,
+        "mean_ms": null
+      }
+    },
+    "B-cross-node": {
+      "n": 20,
+      "isolate_api_ack_successes": 20,
+      "observed_t4_count": 20,
+      "receiver_accept_count": 20,
+      "probe_hydranet_response_count": 20,
+      "identity_unchanged": 20,
+      "uuid_unchanged": 20,
+      "api_ack": {
+        "n": 20,
+        "min_ms": 18.641,
+        "median_ms": 93.889,
+        "p90_ms": 163.22,
+        "p95_ms": 191.2,
+        "max_ms": 266.773,
+        "mean_ms": 95.381,
+        "stdev_ms": 64.059
+      },
+      "policy_import": {
+        "n": 20,
+        "min_ms": 21.285,
+        "median_ms": 83.838,
+        "p90_ms": 142.272,
+        "p95_ms": 155.884,
+        "max_ms": 252.01,
+        "mean_ms": 85.379,
+        "stdev_ms": 58.411
+      },
+      "first_redirection_T4": {
+        "n": 20,
+        "min_ms": 636.702,
+        "median_ms": 955.588,
+        "p90_ms": 1806.73,
+        "p95_ms": 1927.778,
+        "max_ms": 2196.532,
+        "mean_ms": 1103.068,
+        "stdev_ms": 425.811
+      },
+      "receiver_accept_witness": {
+        "n": 20,
+        "min_ms": 634.598,
+        "median_ms": 972.109,
+        "p90_ms": 1811.711,
+        "p95_ms": 1951.114,
+        "max_ms": 2194.348,
+        "mean_ms": 1115.618,
+        "stdev_ms": 424.235
+      },
+      "source_response_T7": {
+        "n": 20,
+        "min_ms": 636.776,
+        "median_ms": 985.096,
+        "p90_ms": 1814.861,
+        "p95_ms": 1968.123,
+        "max_ms": 2201.65,
+        "mean_ms": 1123.906,
+        "stdev_ms": 425.31
+      },
+      "batch_T0_skew": {
+        "n": 0,
+        "min_ms": null,
+        "median_ms": null,
+        "p90_ms": null,
+        "p95_ms": null,
+        "max_ms": null,
+        "mean_ms": null
+      }
+    },
+    "C-service-clusterip-distributed": {
+      "n": 5,
+      "isolate_api_ack_successes": 5,
+      "observed_t4_count": 5,
+      "receiver_accept_count": 5,
+      "probe_hydranet_response_count": 5,
+      "identity_unchanged": 5,
+      "uuid_unchanged": 5,
+      "api_ack": {
+        "n": 5,
+        "min_ms": 39.171,
+        "median_ms": 89.556,
+        "p90_ms": 116.936,
+        "p95_ms": 116.982,
+        "max_ms": 117.028,
+        "mean_ms": 86.833,
+        "stdev_ms": 32.865
+      },
+      "policy_import": {
+        "n": 5,
+        "min_ms": 35.571,
+        "median_ms": 66.143,
+        "p90_ms": 119.793,
+        "p95_ms": 120.583,
+        "max_ms": 121.374,
+        "mean_ms": 79.41,
+        "stdev_ms": 38.167
+      },
+      "first_redirection_T4": {
+        "n": 5,
+        "min_ms": 698.671,
+        "median_ms": 794.09,
+        "p90_ms": 1074.815,
+        "p95_ms": 1110.137,
+        "max_ms": 1145.458,
+        "mean_ms": 880.077,
+        "stdev_ms": 177.579
+      },
+      "receiver_accept_witness": {
+        "n": 5,
+        "min_ms": 704.346,
+        "median_ms": 797.811,
+        "p90_ms": 1129.934,
+        "p95_ms": 1142.34,
+        "max_ms": 1154.746,
+        "mean_ms": 909.308,
+        "stdev_ms": 200.593
+      },
+      "source_response_T7": {
+        "n": 5,
+        "min_ms": 710.247,
+        "median_ms": 802.621,
+        "p90_ms": 1139.666,
+        "p95_ms": 1150.469,
+        "max_ms": 1161.272,
+        "mean_ms": 916.499,
+        "stdev_ms": 203.18
+      },
+      "batch_T0_skew": {
+        "n": 0,
+        "min_ms": null,
+        "median_ms": null,
+        "p90_ms": null,
+        "p95_ms": null,
+        "max_ms": null,
+        "mean_ms": null
+      }
+    },
+    "C-service-clusterip-remote": {
+      "n": 5,
+      "isolate_api_ack_successes": 5,
+      "observed_t4_count": 5,
+      "receiver_accept_count": 5,
+      "probe_hydranet_response_count": 5,
+      "identity_unchanged": 5,
+      "uuid_unchanged": 5,
+      "api_ack": {
+        "n": 5,
+        "min_ms": 17.616,
+        "median_ms": 103.059,
+        "p90_ms": 125.862,
+        "p95_ms": 125.929,
+        "max_ms": 125.997,
+        "mean_ms": 93.829,
+        "stdev_ms": 44.583
+      },
+      "policy_import": {
+        "n": 5,
+        "min_ms": 22.987,
+        "median_ms": 55.251,
+        "p90_ms": 117.875,
+        "p95_ms": 120.492,
+        "max_ms": 123.108,
+        "mean_ms": 68.252,
+        "stdev_ms": 45.946
+      },
+      "first_redirection_T4": {
+        "n": 5,
+        "min_ms": 796.112,
+        "median_ms": 1031.024,
+        "p90_ms": 1376.297,
+        "p95_ms": 1452.962,
+        "max_ms": 1529.627,
+        "mean_ms": 1073.276,
+        "stdev_ms": 289.947
+      },
+      "receiver_accept_witness": {
+        "n": 5,
+        "min_ms": 798.15,
+        "median_ms": 1051.03,
+        "p90_ms": 1385.109,
+        "p95_ms": 1459.833,
+        "max_ms": 1534.558,
+        "mean_ms": 1084.115,
+        "stdev_ms": 289.406
+      },
+      "source_response_T7": {
+        "n": 5,
+        "min_ms": 799.175,
+        "median_ms": 1067.119,
+        "p90_ms": 1389.446,
+        "p95_ms": 1463.668,
+        "max_ms": 1537.89,
+        "mean_ms": 1089.566,
+        "stdev_ms": 290.27
+      },
+      "batch_T0_skew": {
+        "n": 0,
+        "min_ms": null,
+        "median_ms": null,
+        "p90_ms": null,
+        "p95_ms": null,
+        "max_ms": null,
+        "mean_ms": null
+      }
+    },
+    "C-service-dns-distributed": {
+      "n": 5,
+      "isolate_api_ack_successes": 5,
+      "observed_t4_count": 5,
+      "receiver_accept_count": 5,
+      "probe_hydranet_response_count": 5,
+      "identity_unchanged": 5,
+      "uuid_unchanged": 5,
+      "api_ack": {
+        "n": 5,
+        "min_ms": 52.271,
+        "median_ms": 122.354,
+        "p90_ms": 226.617,
+        "p95_ms": 253.083,
+        "max_ms": 279.549,
+        "mean_ms": 134.72,
+        "stdev_ms": 89.43
+      },
+      "policy_import": {
+        "n": 5,
+        "min_ms": 54.804,
+        "median_ms": 97.485,
+        "p90_ms": 259.677,
+        "p95_ms": 281.644,
+        "max_ms": 303.611,
+        "mean_ms": 141.024,
+        "stdev_ms": 107.087
+      },
+      "first_redirection_T4": {
+        "n": 5,
+        "min_ms": 1187.3,
+        "median_ms": 1446.738,
+        "p90_ms": 4323.847,
+        "p95_ms": 4990.68,
+        "max_ms": 5657.514,
+        "mean_ms": 2390.77,
+        "stdev_ms": 1878.964
+      },
+      "receiver_accept_witness": {
+        "n": 5,
+        "min_ms": 1195.067,
+        "median_ms": 1477.446,
+        "p90_ms": 4333.758,
+        "p95_ms": 4995.763,
+        "max_ms": 5657.768,
+        "mean_ms": 2404.568,
+        "stdev_ms": 1872.97
+      },
+      "source_response_T7": {
+        "n": 5,
+        "min_ms": 1200.85,
+        "median_ms": 1490.472,
+        "p90_ms": 4340.985,
+        "p95_ms": 5004.931,
+        "max_ms": 5668.877,
+        "mean_ms": 2411.808,
+        "stdev_ms": 1874.552
+      },
+      "batch_T0_skew": {
+        "n": 0,
+        "min_ms": null,
+        "median_ms": null,
+        "p90_ms": null,
+        "p95_ms": null,
+        "max_ms": null,
+        "mean_ms": null
+      }
+    },
+    "C-service-dns-remote": {
+      "n": 5,
+      "isolate_api_ack_successes": 5,
+      "observed_t4_count": 5,
+      "receiver_accept_count": 5,
+      "probe_hydranet_response_count": 5,
+      "identity_unchanged": 5,
+      "uuid_unchanged": 5,
+      "api_ack": {
+        "n": 5,
+        "min_ms": 55.884,
+        "median_ms": 153.261,
+        "p90_ms": 231.187,
+        "p95_ms": 235.773,
+        "max_ms": 240.359,
+        "mean_ms": 150.38,
+        "stdev_ms": 80.325
+      },
+      "policy_import": {
+        "n": 5,
+        "min_ms": 68.705,
+        "median_ms": 153.526,
+        "p90_ms": 224.976,
+        "p95_ms": 231.931,
+        "max_ms": 238.886,
+        "mean_ms": 152.474,
+        "stdev_ms": 71.087
+      },
+      "first_redirection_T4": {
+        "n": 5,
+        "min_ms": 1064.632,
+        "median_ms": 1647.225,
+        "p90_ms": 4203.202,
+        "p95_ms": 4319.946,
+        "max_ms": 4436.69,
+        "mean_ms": 2508.341,
+        "stdev_ms": 1523.95
+      },
+      "receiver_accept_witness": {
+        "n": 5,
+        "min_ms": 1078.612,
+        "median_ms": 1673.109,
+        "p90_ms": 4208.098,
+        "p95_ms": 4322.061,
+        "max_ms": 4436.024,
+        "mean_ms": 2506.321,
+        "stdev_ms": 1530.016
+      },
+      "source_response_T7": {
+        "n": 5,
+        "min_ms": 1086.25,
+        "median_ms": 1679.714,
+        "p90_ms": 4217.249,
+        "p95_ms": 4333.339,
+        "max_ms": 4449.429,
+        "mean_ms": 2512.756,
+        "stdev_ms": 1531.888
+      },
+      "batch_T0_skew": {
+        "n": 0,
+        "min_ms": null,
+        "median_ms": null,
+        "p90_ms": null,
+        "p95_ms": null,
+        "max_ms": null,
+        "mean_ms": null
+      }
+    },
+    "D-concurrent-2": {
+      "n": 20,
+      "isolate_api_ack_successes": 20,
+      "observed_t4_count": 0,
+      "receiver_accept_count": 20,
+      "probe_hydranet_response_count": 20,
+      "identity_unchanged": 20,
+      "uuid_unchanged": 20,
+      "api_ack": {
+        "n": 20,
+        "min_ms": 32.594,
+        "median_ms": 135.172,
+        "p90_ms": 190.232,
+        "p95_ms": 217.027,
+        "max_ms": 233.774,
+        "mean_ms": 129.282,
+        "stdev_ms": 54.918
+      },
+      "policy_import": {
+        "n": 20,
+        "min_ms": 26.882,
+        "median_ms": 114.897,
+        "p90_ms": 197.816,
+        "p95_ms": 212.56,
+        "max_ms": 231.754,
+        "mean_ms": 119.77,
+        "stdev_ms": 61.292
+      },
+      "first_redirection_T4": {
+        "n": 0,
+        "min_ms": null,
+        "median_ms": null,
+        "p90_ms": null,
+        "p95_ms": null,
+        "max_ms": null,
+        "mean_ms": null
+      },
+      "receiver_accept_witness": {
+        "n": 20,
+        "min_ms": 812.212,
+        "median_ms": 1087.398,
+        "p90_ms": 1972.277,
+        "p95_ms": 2335.857,
+        "max_ms": 2624.314,
+        "mean_ms": 1290.95,
+        "stdev_ms": 501.244
+      },
+      "source_response_T7": {
+        "n": 20,
+        "min_ms": 814.394,
+        "median_ms": 1093.396,
+        "p90_ms": 1978.653,
+        "p95_ms": 2341.666,
+        "max_ms": 2625.557,
+        "mean_ms": 1294.852,
+        "stdev_ms": 501.733
+      },
+      "batch_T0_skew": {
+        "n": 20,
+        "min_ms": 303.143,
+        "median_ms": 1839.248,
+        "p90_ms": 2984.653,
+        "p95_ms": 3243.013,
+        "max_ms": 3243.013,
+        "mean_ms": 1837.736,
+        "stdev_ms": 985.652
+      }
+    },
+    "E-concurrent-5": {
+      "n": 50,
+      "isolate_api_ack_successes": 50,
+      "observed_t4_count": 50,
+      "receiver_accept_count": 50,
+      "probe_hydranet_response_count": 35,
+      "identity_unchanged": 50,
+      "uuid_unchanged": 50,
+      "api_ack": {
+        "n": 50,
+        "min_ms": 188.596,
+        "median_ms": 1267.49,
+        "p90_ms": 2421.095,
+        "p95_ms": 2878.195,
+        "max_ms": 4317.766,
+        "mean_ms": 1373.391,
+        "stdev_ms": 899.919
+      },
+      "policy_import": {
+        "n": 50,
+        "min_ms": 7.328,
+        "median_ms": 307.458,
+        "p90_ms": 392.344,
+        "p95_ms": 406.063,
+        "max_ms": 454.993,
+        "mean_ms": 277.478,
+        "stdev_ms": 106.437
+      },
+      "first_redirection_T4": {
+        "n": 50,
+        "min_ms": 2822.976,
+        "median_ms": 36899.947,
+        "p90_ms": 60890.3,
+        "p95_ms": 62896.733,
+        "max_ms": 73006.133,
+        "mean_ms": 31881.777,
+        "stdev_ms": 23231.345
+      },
+      "receiver_accept_witness": {
+        "n": 50,
+        "min_ms": 2744.623,
+        "median_ms": 20314.436,
+        "p90_ms": 47579.296,
+        "p95_ms": 49104.14,
+        "max_ms": 61389.92,
+        "mean_ms": 23639.348,
+        "stdev_ms": 17567.977
+      },
+      "source_response_T7": {
+        "n": 35,
+        "min_ms": 2753.105,
+        "median_ms": 8387.851,
+        "p90_ms": 31638.599,
+        "p95_ms": 36905.066,
+        "max_ms": 49242.454,
+        "mean_ms": 14586.381,
+        "stdev_ms": 12051.693
+      },
+      "batch_T0_skew": {
+        "n": 50,
+        "min_ms": 54.268,
+        "median_ms": 92.4,
+        "p90_ms": 319.285,
+        "p95_ms": 447.665,
+        "max_ms": 447.665,
+        "mean_ms": 164.169,
+        "stdev_ms": 128.92
+      }
+    },
+    "F-established-connection": {
+      "n": 5,
+      "isolate_api_ack_successes": 5,
+      "observed_t4_count": 5,
+      "receiver_accept_count": 5,
+      "probe_hydranet_response_count": 0,
+      "identity_unchanged": 5,
+      "uuid_unchanged": 5,
+      "api_ack": {
+        "n": 5,
+        "min_ms": 40.942,
+        "median_ms": 110.166,
+        "p90_ms": 143.465,
+        "p95_ms": 145.607,
+        "max_ms": 147.748,
+        "mean_ms": 106.559,
+        "stdev_ms": 41.945
+      },
+      "policy_import": {
+        "n": 5,
+        "min_ms": 46.6,
+        "median_ms": 123.736,
+        "p90_ms": 154.548,
+        "p95_ms": 156.37,
+        "max_ms": 158.192,
+        "mean_ms": 119.214,
+        "stdev_ms": 43.89
+      },
+      "first_redirection_T4": {
+        "n": 5,
+        "min_ms": 701.26,
+        "median_ms": 1412.982,
+        "p90_ms": 1702.783,
+        "p95_ms": 1786.306,
+        "max_ms": 1869.829,
+        "mean_ms": 1270.962,
+        "stdev_ms": 463.799
+      },
+      "receiver_accept_witness": {
+        "n": 5,
+        "min_ms": 721.529,
+        "median_ms": 1422.071,
+        "p90_ms": 1696.41,
+        "p95_ms": 1781.207,
+        "max_ms": 1866.004,
+        "mean_ms": 1275.026,
+        "stdev_ms": 455.161
+      },
+      "source_response_T7": {
+        "n": 0,
+        "min_ms": null,
+        "median_ms": null,
+        "p90_ms": null,
+        "p95_ms": null,
+        "max_ms": null,
+        "mean_ms": null
+      },
+      "batch_T0_skew": {
+        "n": 0,
+        "min_ms": null,
+        "median_ms": null,
+        "p90_ms": null,
+        "p95_ms": null,
+        "max_ms": null,
+        "mean_ms": null
+      }
+    },
+    "G-remote-invocation": {
+      "n": 10,
+      "isolate_api_ack_successes": 10,
+      "observed_t4_count": 10,
+      "receiver_accept_count": 10,
+      "probe_hydranet_response_count": 10,
+      "identity_unchanged": 10,
+      "uuid_unchanged": 10,
+      "api_ack": {
+        "n": 10,
+        "min_ms": 70.452,
+        "median_ms": 115.436,
+        "p90_ms": 201.62,
+        "p95_ms": 209.195,
+        "max_ms": 216.769,
+        "mean_ms": 133.139,
+        "stdev_ms": 56.161
+      },
+      "policy_import": {
+        "n": 10,
+        "min_ms": 25.589,
+        "median_ms": 113.91,
+        "p90_ms": 188.238,
+        "p95_ms": 189.278,
+        "max_ms": 190.317,
+        "mean_ms": 114.121,
+        "stdev_ms": 66.833
+      },
+      "first_redirection_T4": {
+        "n": 10,
+        "min_ms": 762.891,
+        "median_ms": 1288.706,
+        "p90_ms": 1458.089,
+        "p95_ms": 1486.684,
+        "max_ms": 1515.28,
+        "mean_ms": 1197.583,
+        "stdev_ms": 268.978
+      },
+      "receiver_accept_witness": {
+        "n": 10,
+        "min_ms": 772.875,
+        "median_ms": 1303.438,
+        "p90_ms": 1466.077,
+        "p95_ms": 1481.459,
+        "max_ms": 1496.84,
+        "mean_ms": 1215.164,
+        "stdev_ms": 269.286
+      },
+      "source_response_T7": {
+        "n": 10,
+        "min_ms": 779.481,
+        "median_ms": 1310.377,
+        "p90_ms": 1492.978,
+        "p95_ms": 1500.329,
+        "max_ms": 1507.681,
+        "mean_ms": 1226.882,
+        "stdev_ms": 268.933
+      },
+      "batch_T0_skew": {
+        "n": 0,
+        "min_ms": null,
+        "median_ms": null,
+        "p90_ms": null,
+        "p95_ms": null,
+        "max_ms": null,
+        "mean_ms": null
+      }
+    }
+  },
+  "identity_unchanged_count": 145,
+  "uuid_unchanged_count": 145,
+  "final_policy_selector_values": 179,
+  "final_policy_unique_selector_values": 179,
+  "final_policy_duplicate_selector_values": 0,
+  "all_measured_trial_uuids_in_final_selector": true,
+  "bpf_reload_sample_count": 0,
+  "envoy_arrival_sample_count": 0,
+  "concurrent_batches": [
+    {
+      "scenario": "D-concurrent-2",
+      "batch": 1,
+      "targets": 2,
+      "isolate_successes": 2,
+      "t0_skew_ms": 680.29,
+      "all_isolate_completion_ms": 778.312,
+      "receiver_accept_count": 2,
+      "all_receiver_accept_completion_ms": 1647.008,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "D-concurrent-2",
+      "batch": 2,
+      "targets": 2,
+      "isolate_successes": 2,
+      "t0_skew_ms": 1817.161,
+      "all_isolate_completion_ms": 2050.935,
+      "receiver_accept_count": 2,
+      "all_receiver_accept_completion_ms": 3486.61,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "D-concurrent-2",
+      "batch": 3,
+      "targets": 2,
+      "isolate_successes": 2,
+      "t0_skew_ms": 1861.335,
+      "all_isolate_completion_ms": 2046.501,
+      "receiver_accept_count": 2,
+      "all_receiver_accept_completion_ms": 3794.901,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "D-concurrent-2",
+      "batch": 4,
+      "targets": 2,
+      "isolate_successes": 2,
+      "t0_skew_ms": 2923.963,
+      "all_isolate_completion_ms": 3140.109,
+      "receiver_accept_count": 2,
+      "all_receiver_accept_completion_ms": 3870.253,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "D-concurrent-2",
+      "batch": 5,
+      "targets": 2,
+      "isolate_successes": 2,
+      "t0_skew_ms": 2955.946,
+      "all_isolate_completion_ms": 3143.299,
+      "receiver_accept_count": 2,
+      "all_receiver_accept_completion_ms": 3955.006,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "D-concurrent-2",
+      "batch": 6,
+      "targets": 2,
+      "isolate_successes": 2,
+      "t0_skew_ms": 2234.265,
+      "all_isolate_completion_ms": 2313.495,
+      "receiver_accept_count": 2,
+      "all_receiver_accept_completion_ms": 3522.393,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "D-concurrent-2",
+      "batch": 7,
+      "targets": 2,
+      "isolate_successes": 2,
+      "t0_skew_ms": 1406.967,
+      "all_isolate_completion_ms": 1498.729,
+      "receiver_accept_count": 2,
+      "all_receiver_accept_completion_ms": 2241.9,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "D-concurrent-2",
+      "batch": 8,
+      "targets": 2,
+      "isolate_successes": 2,
+      "t0_skew_ms": 3243.013,
+      "all_isolate_completion_ms": 3403.224,
+      "receiver_accept_count": 2,
+      "all_receiver_accept_completion_ms": 5563.688,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "D-concurrent-2",
+      "batch": 9,
+      "targets": 2,
+      "isolate_successes": 2,
+      "t0_skew_ms": 303.143,
+      "all_isolate_completion_ms": 452.845,
+      "receiver_accept_count": 2,
+      "all_receiver_accept_completion_ms": 2927.457,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "D-concurrent-2",
+      "batch": 10,
+      "targets": 2,
+      "isolate_successes": 2,
+      "t0_skew_ms": 951.274,
+      "all_isolate_completion_ms": 1108.275,
+      "receiver_accept_count": 2,
+      "all_receiver_accept_completion_ms": 2494.946,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "E-concurrent-5",
+      "batch": 1,
+      "targets": 5,
+      "isolate_successes": 5,
+      "t0_skew_ms": 86.194,
+      "all_isolate_completion_ms": 2329.035,
+      "receiver_accept_count": 5,
+      "all_receiver_accept_completion_ms": 39509.144,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "E-concurrent-5",
+      "batch": 2,
+      "targets": 5,
+      "isolate_successes": 5,
+      "t0_skew_ms": 158.554,
+      "all_isolate_completion_ms": 2526.401,
+      "receiver_accept_count": 5,
+      "all_receiver_accept_completion_ms": 61390.382,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "E-concurrent-5",
+      "batch": 3,
+      "targets": 5,
+      "isolate_successes": 5,
+      "t0_skew_ms": 59.486,
+      "all_isolate_completion_ms": 1875.3,
+      "receiver_accept_count": 5,
+      "all_receiver_accept_completion_ms": 49197.592,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "E-concurrent-5",
+      "batch": 4,
+      "targets": 5,
+      "isolate_successes": 5,
+      "t0_skew_ms": 54.268,
+      "all_isolate_completion_ms": 2466.131,
+      "receiver_accept_count": 5,
+      "all_receiver_accept_completion_ms": 39300.092,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "E-concurrent-5",
+      "batch": 5,
+      "targets": 5,
+      "isolate_successes": 5,
+      "t0_skew_ms": 79.189,
+      "all_isolate_completion_ms": 2534.204,
+      "receiver_accept_count": 5,
+      "all_receiver_accept_completion_ms": 47568.566,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "E-concurrent-5",
+      "batch": 6,
+      "targets": 5,
+      "isolate_successes": 5,
+      "t0_skew_ms": 72.181,
+      "all_isolate_completion_ms": 2476.539,
+      "receiver_accept_count": 5,
+      "all_receiver_accept_completion_ms": 42466.069,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "E-concurrent-5",
+      "batch": 7,
+      "targets": 5,
+      "isolate_successes": 5,
+      "t0_skew_ms": 280.532,
+      "all_isolate_completion_ms": 2363.839,
+      "receiver_accept_count": 5,
+      "all_receiver_accept_completion_ms": 51357.647,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "E-concurrent-5",
+      "batch": 8,
+      "targets": 5,
+      "isolate_successes": 5,
+      "t0_skew_ms": 305.02,
+      "all_isolate_completion_ms": 3287.18,
+      "receiver_accept_count": 5,
+      "all_receiver_accept_completion_ms": 49183.403,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "E-concurrent-5",
+      "batch": 9,
+      "targets": 5,
+      "isolate_successes": 5,
+      "t0_skew_ms": 447.665,
+      "all_isolate_completion_ms": 2222.861,
+      "receiver_accept_count": 5,
+      "all_receiver_accept_completion_ms": 48616.009,
+      "t4_batch_completion_ms": null
+    },
+    {
+      "scenario": "E-concurrent-5",
+      "batch": 10,
+      "targets": 5,
+      "isolate_successes": 5,
+      "t0_skew_ms": 98.606,
+      "all_isolate_completion_ms": 4354.727,
+      "receiver_accept_count": 5,
+      "all_receiver_accept_completion_ms": 37419.411,
+      "t4_batch_completion_ms": null
+    }
+  ],
+  "concurrent_batch_aggregate": {
+    "D-concurrent-2": {
+      "batch_count": 10,
+      "t0_skew_ms": {
+        "n": 10,
+        "min_ms": 303.143,
+        "median_ms": 1839.248,
+        "p90_ms": 2984.653,
+        "p95_ms": 3113.833,
+        "max_ms": 3243.013,
+        "mean_ms": 1837.736,
+        "stdev_ms": 1012.661
+      },
+      "all_isolate_completion_from_first_t0_ms": {
+        "n": 10,
+        "min_ms": 452.845,
+        "median_ms": 2048.718,
+        "p90_ms": 3169.291,
+        "p95_ms": 3286.258,
+        "max_ms": 3403.224,
+        "mean_ms": 1993.572,
+        "stdev_ms": 1033.403
+      },
+      "all_receiver_accept_completion_from_first_t0_ms": {
+        "n": 10,
+        "min_ms": 1647.008,
+        "median_ms": 3504.502,
+        "p90_ms": 4115.874,
+        "p95_ms": 4839.781,
+        "max_ms": 5563.688,
+        "mean_ms": 3350.416,
+        "stdev_ms": 1096.517
+      }
+    },
+    "E-concurrent-5": {
+      "batch_count": 10,
+      "t0_skew_ms": {
+        "n": 10,
+        "min_ms": 54.268,
+        "median_ms": 92.4,
+        "p90_ms": 319.284,
+        "p95_ms": 383.475,
+        "max_ms": 447.665,
+        "mean_ms": 164.169,
+        "stdev_ms": 134.528
+      },
+      "all_isolate_completion_from_first_t0_ms": {
+        "n": 10,
+        "min_ms": 1875.3,
+        "median_ms": 2471.335,
+        "p90_ms": 3393.935,
+        "p95_ms": 3874.331,
+        "max_ms": 4354.727,
+        "mean_ms": 2643.622,
+        "stdev_ms": 696.96
+      },
+      "all_receiver_accept_completion_from_first_t0_ms": {
+        "n": 10,
+        "min_ms": 37419.411,
+        "median_ms": 48092.287,
+        "p90_ms": 52360.92,
+        "p95_ms": 56875.651,
+        "max_ms": 61390.382,
+        "mean_ms": 46600.832,
+        "stdev_ms": 7186.066
+      }
+    }
+  },
+  "method_notes": [
+    "T4 is the first Cilium monitor to-proxy event received by the benchmark host, relative to helper T0. The monitor event has no usable kernel timestamp; this is an observation-time measurement.",
+    "Where a redirected probe response supplied a source port, matching uses exact source IP and port. Otherwise, source-IP matches are bounded by the next recorded Pod start reusing that IP, with a 120-second maximum.",
+    "Concurrent policy import events are shared CCNP imports and cannot be attributed uniquely to each individual target update.",
+    "T3 endpoint BPF reload completion and T5 Envoy listener acceptance were not directly observable. Receiver application accept is reported separately and does not substitute for either timestamp."
+  ]
+}

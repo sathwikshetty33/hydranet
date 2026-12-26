@@ -1,0 +1,255 @@
+AddressScopeMax: 254
+AgentNotReadyNodeTaintKey: node.cilium.io/agent-not-ready
+AllocatorListTimeout: 1.8e+11
+AllowICMPFragNeeded: true
+AnnotateK8sNode: false
+AuthMapEntries: 524288
+AutoCreateCiliumNodeResource: true
+BGPRouterIDAllocationIPPool: ""
+BGPRouterIDAllocationMode: default
+BGPSecretsNamespace: ""
+BPFCompileDebug: ""
+BPFConntrackAccounting: false
+BPFDistributedLRU: false
+BPFEventsDefaultBurstLimit: 0
+BPFEventsDefaultRateLimit: 0
+BPFEventsDropEnabled: true
+BPFEventsPolicyVerdictEnabled: true
+BPFEventsTraceEnabled: true
+BPFMapEventBuffers: {}
+BPFMapsDynamicSizeRatio: 0.0025
+BPFRoot: /sys/fs/bpf
+BootIDFile: /proc/sys/kernel/random/boot_id
+BpfDir: /var/lib/cilium/bpf
+BypassIPAvailabilityUponRestore: false
+CGroupRoot: /run/cilium/cgroupv2
+CTMapEntriesGlobalAny: 65536
+CTMapEntriesGlobalTCP: 131072
+CTMapEntriesTimeoutAny: 6e+10
+CTMapEntriesTimeoutFIN: 1e+10
+CTMapEntriesTimeoutSVCAny: 6e+10
+CTMapEntriesTimeoutSVCTCP: 8e+12
+CTMapEntriesTimeoutSVCTCPGrace: 6e+10
+CTMapEntriesTimeoutSYN: 6e+10
+CTMapEntriesTimeoutTCP: 8e+12
+CgroupPathMKE: ""
+CiliumIdentityMaxJitter: 3e+10
+ClockSource: 0
+ClusterHealthPort: 4240
+ClusterID: 0
+ClusterName: default
+ConfigDir: /tmp/cilium/config-map
+ConfigFile: ""
+ConnectivityProbeFrequencyRatio: 0.5
+ContainerIPLocalReservedPorts: auto
+CreationTime: "2026-12-08T13:03:27.335349831Z"
+DNSPolicyUnloadOnShutdown: false
+DNSProxyConcurrencyLimit: 0
+DNSProxyEnableTransparentMode: true
+DNSProxyLockCount: 131
+DNSProxyLockTimeout: 5e+08
+DNSProxySocketLingerTimeout: 10
+DatapathMode: veth
+Debug: false
+DebugVerbose: []
+Devices:
+    - eth0
+DirectRoutingSkipUnreachable: false
+DisableCiliumEndpointCRD: false
+DisableExternalIPMitigation: false
+DryMode: false
+EnableAutoDirectRouting: false
+EnableAutoProtectNodePortRange: true
+EnableBGPControlPlane: false
+EnableBGPControlPlaneStatusReport: true
+EnableBPFClockProbe: false
+EnableBPFMasquerade: false
+EnableBPFTProxy: false
+EnableCiliumClusterwideNetworkPolicy: true
+EnableCiliumEndpointSlice: false
+EnableCiliumNetworkPolicy: true
+EnableCiliumNodeCRD: true
+EnableDatapathPlugins: false
+EnableEgressGateway: false
+EnableEncryptionStrictModeEgress: false
+EnableEncryptionStrictModeIngress: false
+EnableEndpointHealthChecking: true
+EnableEndpointLockdownOnPolicyOverflow: false
+EnableEndpointRoutes: false
+EnableEnvoyConfig: true
+EnableExtendedIPProtocols: false
+EnableFibTableIDAnnotation: false
+EnableHealthChecking: true
+EnableHostFirewall: false
+EnableICMPRules: true
+EnableIPIPTermination: false
+EnableIPMasqAgent: false
+EnableIPv4: true
+EnableIPv4FragmentsTracking: true
+EnableIPv4Masquerade: true
+EnableIPv6: false
+EnableIPv6FragmentsTracking: false
+EnableIPv6Masquerade: false
+EnableIPv6NDP: false
+EnableIdentityMark: true
+EnableK8sClusterNetworkPolicy: false
+EnableK8sNetworkPolicy: true
+EnableL2Announcements: false
+EnableL7Proxy: true
+EnableLocalNodeRoute: true
+EnableLocalRedirectPolicy: false
+EnableMKE: false
+EnableMasqueradeRouteSource: false
+EnableNat46X64Gateway: false
+EnableNodeSelectorLabels: false
+EnableNonDefaultDenyPolicies: true
+EnablePMTUDiscovery: false
+EnablePolicy: default
+EnableRemoteNodeMasquerade: false
+EnableSCTP: false
+EnableSRv6: false
+EnableSourceIPVerification: true
+EnableTCX: true
+EnableTracing: false
+EnableUnreachableRoutes: false
+EnableVTEP: false
+EnableXDPPrefilter: false
+EncryptNode: false
+EncryptionStrictEgressAllowRemoteNodeIdentities: false
+EncryptionStrictEgressCIDR: ""
+EndpointQueueSize: 25
+ExcludeLocalAddresses: null
+ExcludeNodeLabelPatterns: null
+ExternalEnvoyProxy: true
+FQDNProxyResponseMaxDelay: 1e+08
+FQDNRegexCompileLRUSize: 1024
+FQDNRejectResponse: refused
+FixedIdentityMapping: {}
+FixedZoneMapping: null
+ForceDeviceRequired: false
+FragmentsMapEntries: 8192
+HTTP403Message: ""
+HealthCheckICMPFailureThreshold: 3
+HiveConfig:
+    LogThreshold: 1e+08
+    StartTimeout: 3e+11
+    StopTimeout: 6e+10
+IPAM: cluster-pool
+IPAMCiliumNodeUpdateRate: 1.5e+10
+IPAMDefaultIPPool: default
+IPAMMultiPoolPreAllocation:
+    default: "8"
+IPTracingOptionType: 0
+IPv4NativeRoutingCIDR: null
+IPv4NodeAddr: auto
+IPv4PodSubnets: []
+IPv4Range: auto
+IPv4ServiceRange: auto
+IPv6ClusterAllocCIDR: f00d::/64
+IPv6ClusterAllocCIDRBase: 'f00d::'
+IPv6MCastDevice: ""
+IPv6NAT46x64CIDR: 64:ff9b::/96
+IPv6NAT46x64CIDRBase: '64:ff9b::'
+IPv6NativeRoutingCIDR: null
+IPv6NodeAddr: auto
+IPv6PodSubnets: []
+IPv6Range: auto
+IPv6ServiceRange: auto
+IdentityAllocationMode: crd
+IdentityChangeGracePeriod: 5e+09
+IdentityRestoreGracePeriod: 3e+10
+InstallIptRules: true
+InstallNoConntrackIptRules: false
+InstallUplinkRoutesForDelegatedIPAM: false
+K8sNamespace: kube-system
+K8sRequireIPv4PodCIDR: true
+K8sRequireIPv6PodCIDR: false
+K8sSyncTimeout: 1.8e+11
+KeepConfig: false
+KernelHz: 1000
+L2AnnouncerLeaseDuration: 1.5e+10
+L2AnnouncerRenewDeadline: 5e+09
+L2AnnouncerRetryPeriod: 2e+09
+LabelPrefixFile: ""
+Labels: []
+LibDir: /var/lib/cilium
+LoadBalancerIPIPSockMark: false
+LoadBalancerRSSv4CIDR: ""
+LoadBalancerRSSv6CIDR: ""
+LocalRouterIPv4: ""
+LocalRouterIPv6: ""
+LogDriver: []
+LogOpt: {}
+LogSystemLoadConfig: false
+MasqueradeInterfaces: []
+MaxConnectedClusters: 255
+MaxControllerInterval: 0
+MonitorAggregation: medium
+MonitorAggregationFlags: 255
+MonitorAggregationInterval: 5e+09
+NATMapEntriesGlobal: 131072
+NeighMapEntriesGlobal: 131072
+NodeLabels: []
+NodePortAcceleration: disabled
+NodePortBindProtection: true
+NodePortNat46X64: false
+PolicyAccounting: true
+PolicyAuditMode: false
+PolicyCIDRMatchMode: []
+PolicyDenyResponse: none
+PolicyMapFullReconciliationInterval: 9e+11
+PolicyTriggerInterval: 1e+09
+PreAllocateMaps: false
+PreferIpv6: false
+ProcFs: /host/proc
+RestoreState: true
+ReverseFixedZoneMapping: null
+RouteMetric: 0
+RoutingMode: tunnel
+RunDir: /var/run/cilium
+SRv6EncapMode: reduced
+ServiceNoBackendResponse: reject
+SizeofCTElement: 94
+SizeofNATElement: 94
+SizeofNeighElement: 24
+SizeofSockRevElement: 52
+SocketPath: /var/run/cilium/cilium.sock
+StateDir: /var/run/cilium/state
+TCFilterPriority: 1
+ToFQDNsIdleConnectionGracePeriod: 0
+ToFQDNsMaxDeferredConnectionDeletes: 10000
+ToFQDNsMaxIPsPerHost: 1000
+ToFQDNsMinTTL: 0
+ToFQDNsPreCache: ""
+ToFQDNsProxyPort: 0
+TracePayloadlen: 128
+TracePayloadlenOverlay: 192
+UnsafeDaemonConfigOption:
+    AllowLocalhost: always
+    BPFSocketLBHostnsOnly: true
+    EnableHealthDatapath: false
+    EnableHostLegacyRouting: true
+    EnableIPIPDevices: false
+    EnableSocketLBPeer: true
+    EnableSocketLBPodConnectionTermination: true
+    EnableSocketLBTracing: true
+    LoadBalancerRSSv4:
+        IP: ""
+        Mask: null
+    LoadBalancerRSSv6:
+        IP: ""
+        Mask: null
+VLANBPFBypass: []
+VtepCidrMask: ""
+options:
+    Debug: Disabled
+    DebugLB: Disabled
+    DropNotification: Enabled
+    MonitorAggregationLevel: Medium
+    PolicyAuditMode: Disabled
+    PolicyTracing: Disabled
+    PolicyVerdictNotification: Enabled
+    SourceIPVerification: Enabled
+    TraceNotification: Enabled
+policy-enforcement: default
+

@@ -1,0 +1,3 @@
+Warning: resource 'ciliumclusterwideenvoyconfigs' is not namespace scoped in group 'cilium.io'
+
+no

@@ -1,0 +1,5 @@
+2026/12/08 09:43:24 Pod: source-cross already has an identity label value
+{"event":"STARTED","timestamp":"2026-12-08T09:43:24.984958439Z"}
+{"event":"T0","trial":1,"pod":"hydranet-mn-bench/source-cross","timestamp":"2026-12-08T09:43:40.012243784Z"}
+{"event":"T1","trial":1,"pod":"hydranet-mn-bench/source-cross","timestamp":"2026-12-08T09:43:40.037490932Z"}
+{"event":"ISOLATION_CALLS_COMPLETE","timestamp":"2026-12-08T09:43:40.037521932Z"}

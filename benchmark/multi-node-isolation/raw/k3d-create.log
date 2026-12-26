@@ -1,0 +1,22 @@
+[36mINFO[0m[0000] Prep: Network                                
+[36mINFO[0m[0000] Created network 'k3d-hydranet-mn'            
+[36mINFO[0m[0000] Created image volume k3d-hydranet-mn-images  
+[36mINFO[0m[0000] Starting new tools node...                   
+[36mINFO[0m[0000] Starting node 'k3d-hydranet-mn-tools'        
+[36mINFO[0m[0001] Creating node 'k3d-hydranet-mn-server-0'     
+[36mINFO[0m[0002] Creating node 'k3d-hydranet-mn-agent-0'      
+[36mINFO[0m[0004] Creating LoadBalancer 'k3d-hydranet-mn-serverlb' 
+[36mINFO[0m[0004] Using the k3d-tools node to gather environment information 
+[36mINFO[0m[0004] HostIP: using network gateway 172.29.0.1 address 
+[36mINFO[0m[0004] Starting cluster 'hydranet-mn'               
+[36mINFO[0m[0004] Starting servers...                          
+[36mINFO[0m[0005] Starting node 'k3d-hydranet-mn-server-0'     
+[36mINFO[0m[0016] Starting agents...                           
+[36mINFO[0m[0016] Starting node 'k3d-hydranet-mn-agent-0'      
+[36mINFO[0m[0026] Starting helpers...                          
+[36mINFO[0m[0026] Starting node 'k3d-hydranet-mn-serverlb'     
+[36mINFO[0m[0033] Injecting records for hostAliases (incl. host.k3d.internal) and for 3 network members into CoreDNS configmap... 
+[36mINFO[0m[0035] Cluster 'hydranet-mn' created successfully!  
+[36mINFO[0m[0035] You can now use it like this:                
+export KUBECONFIG=$(/tmp/hydranet-k3d-v5.9.0 kubeconfig write hydranet-mn)
+kubectl cluster-info

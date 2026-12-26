@@ -1,0 +1,789 @@
+time=2026-12-08T09:45:01.326983676Z level=info msg="Memory available for map entries (0.250% of 8265355264B): 20663388B"
+time=2026-12-08T09:45:01.327209178Z level=info msg="option bpf-ct-global-tcp-max set by dynamic sizing to 131072"
+time=2026-12-08T09:45:01.32738528Z level=info msg="option bpf-ct-global-any-max set by dynamic sizing to 65536"
+time=2026-12-08T09:45:01.32741018Z level=info msg="option bpf-nat-global-max set by dynamic sizing to 131072"
+time=2026-12-08T09:45:01.327688682Z level=info msg="option bpf-neigh-global-max set by dynamic sizing to 131072"
+time=2026-12-08T09:45:01.330570405Z level=info msg="  --agent-health-port='9879'"
+time=2026-12-08T09:45:01.330924208Z level=info msg="  --agent-health-require-k8s-connectivity='true'"
+time=2026-12-08T09:45:01.331099009Z level=info msg="  --agent-labels=''"
+time=2026-12-08T09:45:01.331328111Z level=info msg="  --agent-liveness-update-interval='1s'"
+time=2026-12-08T09:45:01.331348311Z level=info msg="  --agent-not-ready-taint-key='node.cilium.io/agent-not-ready'"
+time=2026-12-08T09:45:01.331387712Z level=info msg="  --alibabacloud-security-group-tags=''"
+time=2026-12-08T09:45:01.331412112Z level=info msg="  --alibabacloud-security-groups=''"
+time=2026-12-08T09:45:01.331439612Z level=info msg="  --alibabacloud-vswitch-tags=''"
+time=2026-12-08T09:45:01.33241882Z level=info msg="  --alibabacloud-vswitches=''"
+time=2026-12-08T09:45:01.33245492Z level=info msg="  --allocator-list-timeout='3m0s'"
+time=2026-12-08T09:45:01.332530621Z level=info msg="  --allow-icmp-frag-needed='true'"
+time=2026-12-08T09:45:01.332547921Z level=info msg="  --allow-localhost='auto'"
+time=2026-12-08T09:45:01.332559621Z level=info msg="  --allow-unsafe-policy-skb-usage='false'"
+time=2026-12-08T09:45:01.332615422Z level=info msg="  --annotate-k8s-node='false'"
+time=2026-12-08T09:45:01.332637822Z level=info msg="  --api-rate-limit=''"
+time=2026-12-08T09:45:01.332650422Z level=info msg="  --auto-create-cilium-node-resource='true'"
+time=2026-12-08T09:45:01.332660322Z level=info msg="  --auto-direct-node-routes='false'"
+time=2026-12-08T09:45:01.332723222Z level=info msg="  --azure-interface-name=''"
+time=2026-12-08T09:45:01.332740723Z level=info msg="  --bgp-router-id-allocation-ip-pool=''"
+time=2026-12-08T09:45:01.332752123Z level=info msg="  --bgp-router-id-allocation-mode='default'"
+time=2026-12-08T09:45:01.332918124Z level=info msg="  --boot-id-file='/proc/sys/kernel/random/boot_id'"
+time=2026-12-08T09:45:01.333000425Z level=info msg="  --bpf-auth-map-max='524288'"
+time=2026-12-08T09:45:01.333020025Z level=info msg="  --bpf-conntrack-accounting='false'"
+time=2026-12-08T09:45:01.333121826Z level=info msg="  --bpf-ct-global-any-max='262144'"
+time=2026-12-08T09:45:01.333147326Z level=info msg="  --bpf-ct-global-tcp-max='524288'"
+time=2026-12-08T09:45:01.333160826Z level=info msg="  --bpf-ct-timeout-regular-any='1m0s'"
+time=2026-12-08T09:45:01.334356636Z level=info msg="  --bpf-ct-timeout-regular-tcp='2h13m20s'"
+time=2026-12-08T09:45:01.334386236Z level=info msg="  --bpf-ct-timeout-regular-tcp-fin='10s'"
+time=2026-12-08T09:45:01.334397736Z level=info msg="  --bpf-ct-timeout-regular-tcp-syn='1m0s'"
+time=2026-12-08T09:45:01.334407836Z level=info msg="  --bpf-ct-timeout-service-any='1m0s'"
+time=2026-12-08T09:45:01.334418436Z level=info msg="  --bpf-ct-timeout-service-tcp='2h13m20s'"
+time=2026-12-08T09:45:01.334428536Z level=info msg="  --bpf-ct-timeout-service-tcp-grace='1m0s'"
+time=2026-12-08T09:45:01.334441536Z level=info msg="  --bpf-distributed-lru='false'"
+time=2026-12-08T09:45:01.334454636Z level=info msg="  --bpf-events-default-burst-limit='0'"
+time=2026-12-08T09:45:01.334466836Z level=info msg="  --bpf-events-default-rate-limit='0'"
+time=2026-12-08T09:45:01.334478537Z level=info msg="  --bpf-events-drop-enabled='true'"
+time=2026-12-08T09:45:01.334490037Z level=info msg="  --bpf-events-policy-verdict-enabled='true'"
+time=2026-12-08T09:45:01.334499937Z level=info msg="  --bpf-events-trace-enabled='true'"
+time=2026-12-08T09:45:01.334511737Z level=info msg="  --bpf-filter-priority='1'"
+time=2026-12-08T09:45:01.334528237Z level=info msg="  --bpf-fragments-map-max='8192'"
+time=2026-12-08T09:45:01.334539237Z level=info msg="  --bpf-lb-acceleration='disabled'"
+time=2026-12-08T09:45:01.334551737Z level=info msg="  --bpf-lb-affinity-map-max='0'"
+time=2026-12-08T09:45:01.334563337Z level=info msg="  --bpf-lb-algorithm='random'"
+time=2026-12-08T09:45:01.334573737Z level=info msg="  --bpf-lb-algorithm-annotation='false'"
+time=2026-12-08T09:45:01.334583337Z level=info msg="  --bpf-lb-dsr-dispatch='opt'"
+time=2026-12-08T09:45:01.334593637Z level=info msg="  --bpf-lb-enable-wildcard-entries='true'"
+time=2026-12-08T09:45:01.334602738Z level=info msg="  --bpf-lb-external-clusterip='false'"
+time=2026-12-08T09:45:01.334611938Z level=info msg="  --bpf-lb-ipip-sock-mark='false'"
+time=2026-12-08T09:45:01.334621738Z level=info msg="  --bpf-lb-maglev-hash-seed='JLfvgnHc2kaSUFaI'"
+time=2026-12-08T09:45:01.334632238Z level=info msg="  --bpf-lb-maglev-map-max='0'"
+time=2026-12-08T09:45:01.334642438Z level=info msg="  --bpf-lb-maglev-table-size='16381'"
+time=2026-12-08T09:45:01.334651838Z level=info msg="  --bpf-lb-map-max='65536'"
+time=2026-12-08T09:45:01.334661638Z level=info msg="  --bpf-lb-mode='snat'"
+time=2026-12-08T09:45:01.334670338Z level=info msg="  --bpf-lb-mode-annotation='false'"
+time=2026-12-08T09:45:01.334679538Z level=info msg="  --bpf-lb-nat46x64='false'"
+time=2026-12-08T09:45:01.334688838Z level=info msg="  --bpf-lb-rev-nat-map-max='0'"
+time=2026-12-08T09:45:01.334705038Z level=info msg="  --bpf-lb-rss-ipv4-src-cidr=''"
+time=2026-12-08T09:45:01.334716638Z level=info msg="  --bpf-lb-rss-ipv6-src-cidr=''"
+time=2026-12-08T09:45:01.334725339Z level=info msg="  --bpf-lb-service-backend-map-max='0'"
+time=2026-12-08T09:45:01.334733339Z level=info msg="  --bpf-lb-service-map-max='0'"
+time=2026-12-08T09:45:01.334741339Z level=info msg="  --bpf-lb-sock='false'"
+time=2026-12-08T09:45:01.334748939Z level=info msg="  --bpf-lb-sock-hostns-only='true'"
+time=2026-12-08T09:45:01.334757839Z level=info msg="  --bpf-lb-sock-terminate-pod-connections='true'"
+time=2026-12-08T09:45:01.334766439Z level=info msg="  --bpf-lb-source-range-all-types='false'"
+time=2026-12-08T09:45:01.334774939Z level=info msg="  --bpf-lb-source-range-map-max='0'"
+time=2026-12-08T09:45:01.334783439Z level=info msg="  --bpf-map-dynamic-size-ratio='0.0025'"
+time=2026-12-08T09:45:01.334794539Z level=info msg="  --bpf-map-event-buffers=''"
+time=2026-12-08T09:45:01.334803739Z level=info msg="  --bpf-nat-global-max='524288'"
+time=2026-12-08T09:45:01.334817339Z level=info msg="  --bpf-neigh-global-max='524288'"
+time=2026-12-08T09:45:01.334826539Z level=info msg="  --bpf-node-map-max='16384'"
+time=2026-12-08T09:45:01.334836439Z level=info msg="  --bpf-policy-map-full-reconciliation-interval='15m0s'"
+time=2026-12-08T09:45:01.334845939Z level=info msg="  --bpf-policy-map-max='16384'"
+time=2026-12-08T09:45:01.33485864Z level=info msg="  --bpf-policy-map-pressure-metrics-threshold='0.1'"
+time=2026-12-08T09:45:01.33486804Z level=info msg="  --bpf-policy-stats-map-max='65536'"
+time=2026-12-08T09:45:01.33487684Z level=info msg="  --bpf-root='/sys/fs/bpf'"
+time=2026-12-08T09:45:01.33488564Z level=info msg="  --bpf-sock-rev-map-max='0'"
+time=2026-12-08T09:45:01.335736147Z level=info msg="  --bypass-ip-availability-upon-restore='false'"
+time=2026-12-08T09:45:01.335760247Z level=info msg="  --certificates-directory='/var/run/cilium/certs'"
+time=2026-12-08T09:45:01.335773547Z level=info msg="  --cgroup-root='/run/cilium/cgroupv2'"
+time=2026-12-08T09:45:01.335783547Z level=info msg="  --cilium-endpoint-gc-interval='5m0s'"
+time=2026-12-08T09:45:01.335796747Z level=info msg="  --cluster-health-port='4240'"
+time=2026-12-08T09:45:01.335807547Z level=info msg="  --cluster-id='0'"
+time=2026-12-08T09:45:01.335894248Z level=info msg="  --cluster-name='default'"
+time=2026-12-08T09:45:01.335916748Z level=info msg="  --cluster-pool-ipv4-cidr='10.52.0.0/16'"
+time=2026-12-08T09:45:01.335927748Z level=info msg="  --cluster-pool-ipv4-mask-size='24'"
+time=2026-12-08T09:45:01.335938848Z level=info msg="  --clustermesh-cache-ttl='0s'"
+time=2026-12-08T09:45:01.335949448Z level=info msg="  --clustermesh-config='/var/lib/cilium/clustermesh/'"
+time=2026-12-08T09:45:01.335959448Z level=info msg="  --clustermesh-default-global-namespace='true'"
+time=2026-12-08T09:45:01.335972649Z level=info msg="  --clustermesh-enable-endpoint-sync='false'"
+time=2026-12-08T09:45:01.335982049Z level=info msg="  --clustermesh-enable-mcs-api='false'"
+time=2026-12-08T09:45:01.335990049Z level=info msg="  --clustermesh-mcs-api-install-crds='true'"
+time=2026-12-08T09:45:01.335999649Z level=info msg="  --clustermesh-service-v2='prefer-legacy'"
+time=2026-12-08T09:45:01.336009349Z level=info msg="  --clustermesh-sync-timeout='1m0s'"
+time=2026-12-08T09:45:01.336027649Z level=info msg="  --cmdref=''"
+time=2026-12-08T09:45:01.336039049Z level=info msg="  --cni-chaining-mode='none'"
+time=2026-12-08T09:45:01.336082149Z level=info msg="  --cni-chaining-target=''"
+time=2026-12-08T09:45:01.33609435Z level=info msg="  --cni-exclusive='true'"
+time=2026-12-08T09:45:01.33610365Z level=info msg="  --cni-external-routing='false'"
+time=2026-12-08T09:45:01.33611355Z level=info msg="  --cni-log-file='/var/run/cilium/cilium-cni.log'"
+time=2026-12-08T09:45:01.33612425Z level=info msg="  --config=''"
+time=2026-12-08T09:45:01.33613275Z level=info msg="  --config-dir='/tmp/cilium/config-map'"
+time=2026-12-08T09:45:01.33614365Z level=info msg="  --config-sources='[{\"kind\":\"config-map\",\"namespace\":\"kube-system\",\"name\":\"cilium-config\"}]'"
+time=2026-12-08T09:45:01.33615475Z level=info msg="  --config-sources-overrides='{\"allowConfigKeys\":[],\"denyConfigKeys\":[]}'"
+time=2026-12-08T09:45:01.33616705Z level=info msg="  --connectivity-probe-frequency-ratio='0.5'"
+time=2026-12-08T09:45:01.33617795Z level=info msg="  --conntrack-gc-interval='0s'"
+time=2026-12-08T09:45:01.33618695Z level=info msg="  --conntrack-gc-max-interval='0s'"
+time=2026-12-08T09:45:01.33619695Z level=info msg="  --container-ip-local-reserved-ports='auto'"
+time=2026-12-08T09:45:01.336267451Z level=info msg="  --controller-group-metrics=''"
+time=2026-12-08T09:45:01.336284451Z level=info msg="  --crd-wait-timeout='5m0s'"
+time=2026-12-08T09:45:01.336296951Z level=info msg="  --custom-cni-conf='false'"
+time=2026-12-08T09:45:01.336306551Z level=info msg="  --datapath-mode='veth'"
+time=2026-12-08T09:45:01.336315951Z level=info msg="  --datapath-plugins-state-dir='/var/run/cilium/plugins'"
+time=2026-12-08T09:45:01.336326051Z level=info msg="  --debug='false'"
+time=2026-12-08T09:45:01.336338051Z level=info msg="  --debug-verbose=''"
+time=2026-12-08T09:45:01.336373652Z level=info msg="  --default-lb-service-ipam='lbipam'"
+time=2026-12-08T09:45:01.336389152Z level=info msg="  --derive-masq-ip-addr-from-device=''"
+time=2026-12-08T09:45:01.336402152Z level=info msg="  --devices=''"
+time=2026-12-08T09:45:01.336415152Z level=info msg="  --direct-routing-device=''"
+time=2026-12-08T09:45:01.336426052Z level=info msg="  --direct-routing-skip-unreachable='false'"
+time=2026-12-08T09:45:01.336437052Z level=info msg="  --disable-endpoint-crd='false'"
+time=2026-12-08T09:45:01.336447752Z level=info msg="  --disable-envoy-version-check='false'"
+time=2026-12-08T09:45:01.336458052Z level=info msg="  --disable-external-ip-mitigation='false'"
+time=2026-12-08T09:45:01.336500353Z level=info msg="  --disable-iptables-feeder-rules=''"
+time=2026-12-08T09:45:01.336519253Z level=info msg="  --dns-max-ips-per-restored-rule='1000'"
+time=2026-12-08T09:45:01.336533753Z level=info msg="  --dns-policy-unload-on-shutdown='false'"
+time=2026-12-08T09:45:01.336545453Z level=info msg="  --dnsproxy-concurrency-limit='0'"
+time=2026-12-08T09:45:01.336556353Z level=info msg="  --dnsproxy-concurrency-processing-grace-period='0s'"
+time=2026-12-08T09:45:01.336566153Z level=info msg="  --dnsproxy-enable-transparent-mode='true'"
+time=2026-12-08T09:45:01.336576453Z level=info msg="  --dnsproxy-insecure-skip-transparent-mode-check='false'"
+time=2026-12-08T09:45:01.336586953Z level=info msg="  --dnsproxy-lock-count='131'"
+time=2026-12-08T09:45:01.336597254Z level=info msg="  --dnsproxy-lock-timeout='500ms'"
+time=2026-12-08T09:45:01.336606354Z level=info msg="  --dnsproxy-socket-linger-timeout='10'"
+time=2026-12-08T09:45:01.336616354Z level=info msg="  --dynamic-lifecycle-config='[]'"
+time=2026-12-08T09:45:01.336627254Z level=info msg="  --egress-gateway-policy-map-max='16384'"
+time=2026-12-08T09:45:01.336638054Z level=info msg="  --egress-gateway-reconciliation-trigger-interval='1s'"
+time=2026-12-08T09:45:01.336679654Z level=info msg="  --egress-masquerade-interfaces=''"
+time=2026-12-08T09:45:01.336695254Z level=info msg="  --enable-active-connection-tracking='false'"
+time=2026-12-08T09:45:01.336707454Z level=info msg="  --enable-auto-protect-node-port-range='true'"
+time=2026-12-08T09:45:01.336719255Z level=info msg="  --enable-bandwidth-manager='false'"
+time=2026-12-08T09:45:01.336729755Z level=info msg="  --enable-bbr='false'"
+time=2026-12-08T09:45:01.336739755Z level=info msg="  --enable-bbr-hostns-only='false'"
+time=2026-12-08T09:45:01.336749455Z level=info msg="  --enable-bgp-control-plane='false'"
+time=2026-12-08T09:45:01.336759055Z level=info msg="  --enable-bgp-control-plane-status-report='true'"
+time=2026-12-08T09:45:01.336769055Z level=info msg="  --enable-bgp-legacy-origin-attribute='false'"
+time=2026-12-08T09:45:01.336779155Z level=info msg="  --enable-bpf-clock-probe='false'"
+time=2026-12-08T09:45:01.336789155Z level=info msg="  --enable-bpf-masquerade='false'"
+time=2026-12-08T09:45:01.336798955Z level=info msg="  --enable-bpf-tproxy='false'"
+time=2026-12-08T09:45:01.336877456Z level=info msg="  --enable-cilium-api-server-access='*'"
+time=2026-12-08T09:45:01.336896556Z level=info msg="  --enable-cilium-clusterwide-network-policy='true'"
+time=2026-12-08T09:45:01.336908856Z level=info msg="  --enable-cilium-endpoint-slice='false'"
+time=2026-12-08T09:45:01.337286159Z level=info msg="  --enable-cilium-health-api-server-access='*'"
+time=2026-12-08T09:45:01.33735666Z level=info msg="  --enable-cilium-network-policy='true'"
+time=2026-12-08T09:45:01.33737396Z level=info msg="  --enable-ciliumnode-crd='true'"
+time=2026-12-08T09:45:01.33738666Z level=info msg="  --enable-datapath-plugins='false'"
+time=2026-12-08T09:45:01.33739706Z level=info msg="  --enable-drift-checker='true'"
+time=2026-12-08T09:45:01.33740706Z level=info msg="  --enable-dynamic-config='true'"
+time=2026-12-08T09:45:01.33741826Z level=info msg="  --enable-dynamic-lifecycle-manager='false'"
+time=2026-12-08T09:45:01.33742936Z level=info msg="  --enable-dynamic-source-lookup-nodeport='false'"
+time=2026-12-08T09:45:01.33744046Z level=info msg="  --enable-egress-gateway='false'"
+time=2026-12-08T09:45:01.33745156Z level=info msg="  --enable-encryption-strict-mode-egress='false'"
+time=2026-12-08T09:45:01.337462461Z level=info msg="  --enable-encryption-strict-mode-ingress='false'"
+time=2026-12-08T09:45:01.337472561Z level=info msg="  --enable-endpoint-health-checking='true'"
+time=2026-12-08T09:45:01.337483061Z level=info msg="  --enable-endpoint-lockdown-on-policy-overflow='false'"
+time=2026-12-08T09:45:01.337536961Z level=info msg="  --enable-endpoint-routes='false'"
+time=2026-12-08T09:45:01.337558561Z level=info msg="  --enable-envoy-config='true'"
+time=2026-12-08T09:45:01.337570161Z level=info msg="  --enable-extended-ip-protocols='false'"
+time=2026-12-08T09:45:01.337581161Z level=info msg="  --enable-gateway-api='false'"
+time=2026-12-08T09:45:01.337591862Z level=info msg="  --enable-gops='true'"
+time=2026-12-08T09:45:01.337649662Z level=info msg="  --enable-health-check-loadbalancer-ip='false'"
+time=2026-12-08T09:45:01.337662462Z level=info msg="  --enable-health-check-nodeport='true'"
+time=2026-12-08T09:45:01.337671362Z level=info msg="  --enable-health-checking='true'"
+time=2026-12-08T09:45:01.337684262Z level=info msg="  --enable-host-firewall='false'"
+time=2026-12-08T09:45:01.337815063Z level=info msg="  --enable-host-legacy-routing='false'"
+time=2026-12-08T09:45:01.337837264Z level=info msg="  --enable-hubble='true'"
+time=2026-12-08T09:45:01.337866064Z level=info msg="  --enable-hubble-open-metrics='false'"
+time=2026-12-08T09:45:01.337876364Z level=info msg="  --enable-icmp-rules='true'"
+time=2026-12-08T09:45:01.337941464Z level=info msg="  --enable-identity-mark='true'"
+time=2026-12-08T09:45:01.337961665Z level=info msg="  --enable-ingress-controller='false'"
+time=2026-12-08T09:45:01.337973365Z level=info msg="  --enable-ip-masq-agent='false'"
+time=2026-12-08T09:45:01.337984865Z level=info msg="  --enable-ipip-termination='false'"
+time=2026-12-08T09:45:01.337995765Z level=info msg="  --enable-ipsec='false'"
+time=2026-12-08T09:45:01.338006065Z level=info msg="  --enable-ipsec-key-watcher='true'"
+time=2026-12-08T09:45:01.338017065Z level=info msg="  --enable-ipsec-xfrm-state-caching='true'"
+time=2026-12-08T09:45:01.338028165Z level=info msg="  --enable-ipv4='true'"
+time=2026-12-08T09:45:01.338038265Z level=info msg="  --enable-ipv4-big-tcp='false'"
+time=2026-12-08T09:45:01.338113866Z level=info msg="  --enable-ipv4-fragment-tracking='true'"
+time=2026-12-08T09:45:01.338129766Z level=info msg="  --enable-ipv4-masquerade='true'"
+time=2026-12-08T09:45:01.338140766Z level=info msg="  --enable-ipv6='false'"
+time=2026-12-08T09:45:01.338150966Z level=info msg="  --enable-ipv6-big-tcp='false'"
+time=2026-12-08T09:45:01.338161766Z level=info msg="  --enable-ipv6-fragment-tracking='true'"
+time=2026-12-08T09:45:01.338171466Z level=info msg="  --enable-ipv6-masquerade='true'"
+time=2026-12-08T09:45:01.338180566Z level=info msg="  --enable-ipv6-ndp='false'"
+time=2026-12-08T09:45:01.338190166Z level=info msg="  --enable-k8s='true'"
+time=2026-12-08T09:45:01.338223567Z level=info msg="  --enable-k8s-api-discovery='false'"
+time=2026-12-08T09:45:01.338243367Z level=info msg="  --enable-k8s-cluster-network-policy='false'"
+time=2026-12-08T09:45:01.338256767Z level=info msg="  --enable-k8s-host-firewall-bypass='true'"
+time=2026-12-08T09:45:01.338268167Z level=info msg="  --enable-k8s-networkpolicy='true'"
+time=2026-12-08T09:45:01.338279767Z level=info msg="  --enable-l2-announcements='false'"
+time=2026-12-08T09:45:01.338289867Z level=info msg="  --enable-l2-neigh-discovery='false'"
+time=2026-12-08T09:45:01.338402068Z level=info msg="  --enable-l2-pod-announcements='false'"
+time=2026-12-08T09:45:01.338424068Z level=info msg="  --enable-l7-proxy='true'"
+time=2026-12-08T09:45:01.338435168Z level=info msg="  --enable-lb-ipam='true'"
+time=2026-12-08T09:45:01.338445068Z level=info msg="  --enable-local-node-route='true'"
+time=2026-12-08T09:45:01.338454568Z level=info msg="  --enable-local-redirect-policy='false'"
+time=2026-12-08T09:45:01.338465469Z level=info msg="  --enable-masquerade-to-route-source='false'"
+time=2026-12-08T09:45:01.338491469Z level=info msg="  --enable-metrics='true'"
+time=2026-12-08T09:45:01.338502469Z level=info msg="  --enable-mke='false'"
+time=2026-12-08T09:45:01.338512169Z level=info msg="  --enable-monitor='true'"
+time=2026-12-08T09:45:01.338522369Z level=info msg="  --enable-nat46x64-gateway='false'"
+time=2026-12-08T09:45:01.338532669Z level=info msg="  --enable-no-service-endpoints-routable='true'"
+time=2026-12-08T09:45:01.338543169Z level=info msg="  --enable-node-ipam='false'"
+time=2026-12-08T09:45:01.338551769Z level=info msg="  --enable-node-selector-labels='false'"
+time=2026-12-08T09:45:01.338559469Z level=info msg="  --enable-non-default-deny-policies='true'"
+time=2026-12-08T09:45:01.338567469Z level=info msg="  --enable-pmtu-discovery='false'"
+time=2026-12-08T09:45:01.338575269Z level=info msg="  --enable-policy='default'"
+time=2026-12-08T09:45:01.33858317Z level=info msg="  --enable-policy-secrets-sync='true'"
+time=2026-12-08T09:45:01.33860737Z level=info msg="  --enable-remote-node-masquerade='false'"
+time=2026-12-08T09:45:01.33861667Z level=info msg="  --enable-route-mtu-for-cni-chaining='false'"
+time=2026-12-08T09:45:01.33862527Z level=info msg="  --enable-sctp='false'"
+time=2026-12-08T09:45:01.33863417Z level=info msg="  --enable-service-topology='false'"
+time=2026-12-08T09:45:01.33864187Z level=info msg="  --enable-source-ip-verification='true'"
+time=2026-12-08T09:45:01.33865317Z level=info msg="  --enable-srv6='false'"
+time=2026-12-08T09:45:01.33866197Z level=info msg="  --enable-stale-cilium-endpoint-cleanup='true'"
+time=2026-12-08T09:45:01.33867147Z level=info msg="  --enable-standalone-dns-proxy='false'"
+time=2026-12-08T09:45:01.33868007Z level=info msg="  --enable-tcx='true'"
+time=2026-12-08T09:45:01.33868797Z level=info msg="  --enable-tracing='false'"
+time=2026-12-08T09:45:01.33869597Z level=info msg="  --enable-unreachable-routes='false'"
+time=2026-12-08T09:45:01.338723371Z level=info msg="  --enable-vtep='false'"
+time=2026-12-08T09:45:01.338733171Z level=info msg="  --enable-well-known-identities='false'"
+time=2026-12-08T09:45:01.338742671Z level=info msg="  --enable-wireguard='false'"
+time=2026-12-08T09:45:01.338752071Z level=info msg="  --enable-xdp-prefilter='false'"
+time=2026-12-08T09:45:01.338762271Z level=info msg="  --enable-xt-socket-fallback='true'"
+time=2026-12-08T09:45:01.338772571Z level=info msg="  --enable-ztunnel='false'"
+time=2026-12-08T09:45:01.338781671Z level=info msg="  --encrypt-node='false'"
+time=2026-12-08T09:45:01.338791371Z level=info msg="  --encryption-strict-egress-allow-remote-node-identities='false'"
+time=2026-12-08T09:45:01.338823471Z level=info msg="  --encryption-strict-egress-cidr=''"
+time=2026-12-08T09:45:01.338836372Z level=info msg="  --endpoint-bpf-prog-watchdog-interval='30s'"
+time=2026-12-08T09:45:01.338849072Z level=info msg="  --endpoint-gc-interval='5m0s'"
+time=2026-12-08T09:45:01.338858872Z level=info msg="  --endpoint-policy-update-timeout='10s'"
+time=2026-12-08T09:45:01.338869372Z level=info msg="  --endpoint-queue-size='25'"
+time=2026-12-08T09:45:01.338896172Z level=info msg="  --endpoint-regen-interval='2m0s'"
+time=2026-12-08T09:45:01.338909972Z level=info msg="  --eni-delete-on-termination='true'"
+time=2026-12-08T09:45:01.338919672Z level=info msg="  --eni-disable-prefix-delegation='false'"
+time=2026-12-08T09:45:01.338967773Z level=info msg="  --eni-exclude-interface-tags=''"
+time=2026-12-08T09:45:01.338983573Z level=info msg="  --eni-first-interface-index='0'"
+time=2026-12-08T09:45:01.339022573Z level=info msg="  --eni-security-group-tags=''"
+time=2026-12-08T09:45:01.339174374Z level=info msg="  --eni-security-groups=''"
+time=2026-12-08T09:45:01.339221875Z level=info msg="  --eni-subnet-ids=''"
+time=2026-12-08T09:45:01.339266375Z level=info msg="  --eni-subnet-tags=''"
+time=2026-12-08T09:45:01.339283875Z level=info msg="  --eni-use-primary-address='false'"
+time=2026-12-08T09:45:01.339296675Z level=info msg="  --envoy-access-log-buffer-size='4096'"
+time=2026-12-08T09:45:01.339307175Z level=info msg="  --envoy-access-log-enabled='true'"
+time=2026-12-08T09:45:01.339318575Z level=info msg="  --envoy-base-id='0'"
+time=2026-12-08T09:45:01.339328675Z level=info msg="  --envoy-config-retry-interval='15s'"
+time=2026-12-08T09:45:01.339339476Z level=info msg="  --envoy-config-timeout='2m0s'"
+time=2026-12-08T09:45:01.339354476Z level=info msg="  --envoy-default-log-level=''"
+time=2026-12-08T09:45:01.339368776Z level=info msg="  --envoy-http-upstream-linger-timeout='-1'"
+time=2026-12-08T09:45:01.339380076Z level=info msg="  --envoy-keep-cap-netbindservice='false'"
+time=2026-12-08T09:45:01.339396876Z level=info msg="  --envoy-log=''"
+time=2026-12-08T09:45:01.339407976Z level=info msg="  --envoy-node-locality-enabled='false'"
+time=2026-12-08T09:45:01.339418576Z level=info msg="  --envoy-policy-restore-timeout='3m0s'"
+time=2026-12-08T09:45:01.339428676Z level=info msg="  --envoy-secrets-namespace='cilium-secrets'"
+time=2026-12-08T09:45:01.339438776Z level=info msg="  --envoy-xds-mode='split'"
+time=2026-12-08T09:45:01.339479577Z level=info msg="  --exclude-local-address=''"
+time=2026-12-08T09:45:01.339525977Z level=info msg="  --exclude-node-label-patterns=''"
+time=2026-12-08T09:45:01.339539377Z level=info msg="  --external-envoy-proxy='true'"
+time=2026-12-08T09:45:01.339550877Z level=info msg="  --fib-table-id-annotation='false'"
+time=2026-12-08T09:45:01.339565577Z level=info msg="  --fixed-identity-mapping=''"
+time=2026-12-08T09:45:01.339577177Z level=info msg="  --force-device-detection='false'"
+time=2026-12-08T09:45:01.339588078Z level=info msg="  --fqdn-regex-compile-lru-size='1024'"
+time=2026-12-08T09:45:01.339601478Z level=info msg="  --gateway-api-secrets-namespace=''"
+time=2026-12-08T09:45:01.339612478Z level=info msg="  --gops-port='9890'"
+time=2026-12-08T09:45:01.339622378Z level=info msg="  --health-check-icmp-failure-threshold='3'"
+time=2026-12-08T09:45:01.339633078Z level=info msg="  --hive-log-threshold='100ms'"
+time=2026-12-08T09:45:01.339643578Z level=info msg="  --hive-start-timeout='5m0s'"
+time=2026-12-08T09:45:01.339653178Z level=info msg="  --hive-stop-timeout='1m0s'"
+time=2026-12-08T09:45:01.339663278Z level=info msg="  --http-idle-timeout='0'"
+time=2026-12-08T09:45:01.339673278Z level=info msg="  --http-max-grpc-timeout='0'"
+time=2026-12-08T09:45:01.339685978Z level=info msg="  --http-normalize-path='true'"
+time=2026-12-08T09:45:01.339698478Z level=info msg="  --http-request-timeout='3600'"
+time=2026-12-08T09:45:01.339709279Z level=info msg="  --http-retry-count='3'"
+time=2026-12-08T09:45:01.339719879Z level=info msg="  --http-retry-timeout='0'"
+time=2026-12-08T09:45:01.339729579Z level=info msg="  --http-stream-idle-timeout='300'"
+time=2026-12-08T09:45:01.339739779Z level=info msg="  --hubble-disable-tls='false'"
+time=2026-12-08T09:45:01.339750379Z level=info msg="  --hubble-drop-events='false'"
+time=2026-12-08T09:45:01.339760979Z level=info msg="  --hubble-drop-events-extended='false'"
+time=2026-12-08T09:45:01.339816079Z level=info msg="  --hubble-drop-events-interval='2m0s'"
+time=2026-12-08T09:45:01.33984018Z level=info msg="  --hubble-drop-events-rate-limit='1'"
+time=2026-12-08T09:45:01.33987878Z level=info msg="  --hubble-drop-events-reasons='auth_required,policy_denied'"
+time=2026-12-08T09:45:01.33990108Z level=info msg="  --hubble-dynamic-metrics-config-path=''"
+time=2026-12-08T09:45:01.33991698Z level=info msg="  --hubble-event-buffer-capacity='4095'"
+time=2026-12-08T09:45:01.33992878Z level=info msg="  --hubble-event-queue-size='0'"
+time=2026-12-08T09:45:01.33993938Z level=info msg="  --hubble-export-aggregation-interval='0s'"
+time=2026-12-08T09:45:01.339954481Z level=info msg="  --hubble-export-allowlist=''"
+time=2026-12-08T09:45:01.339968081Z level=info msg="  --hubble-export-denylist=''"
+time=2026-12-08T09:45:01.340010481Z level=info msg="  --hubble-export-fieldaggregate=''"
+time=2026-12-08T09:45:01.340074281Z level=info msg="  --hubble-export-fieldmask=''"
+time=2026-12-08T09:45:01.340092082Z level=info msg="  --hubble-export-file-compress='false'"
+time=2026-12-08T09:45:01.340293183Z level=info msg="  --hubble-export-file-max-backups='5'"
+time=2026-12-08T09:45:01.340316383Z level=info msg="  --hubble-export-file-max-size-mb='10'"
+time=2026-12-08T09:45:01.340333784Z level=info msg="  --hubble-export-file-path=''"
+time=2026-12-08T09:45:01.340347184Z level=info msg="  --hubble-flowlogs-config-path=''"
+time=2026-12-08T09:45:01.340358684Z level=info msg="  --hubble-listen-address=':4244'"
+time=2026-12-08T09:45:01.340370284Z level=info msg="  --hubble-lost-event-send-interval='1s'"
+time=2026-12-08T09:45:01.340382384Z level=info msg="  --hubble-metrics='dns,drop,flow,policy,tcp,icmp'"
+time=2026-12-08T09:45:01.340392784Z level=info msg="  --hubble-metrics-server=':9965'"
+time=2026-12-08T09:45:01.340405284Z level=info msg="  --hubble-metrics-server-enable-tls='false'"
+time=2026-12-08T09:45:01.340499885Z level=info msg="  --hubble-metrics-server-tls-cert-file=''"
+time=2026-12-08T09:45:01.340554685Z level=info msg="  --hubble-metrics-server-tls-client-ca-files=''"
+time=2026-12-08T09:45:01.340573085Z level=info msg="  --hubble-metrics-server-tls-key-file=''"
+time=2026-12-08T09:45:01.340606486Z level=info msg="  --hubble-monitor-events=''"
+time=2026-12-08T09:45:01.340620686Z level=info msg="  --hubble-network-policy-correlation-enabled='true'"
+time=2026-12-08T09:45:01.340634586Z level=info msg="  --hubble-prefer-ipv6='false'"
+time=2026-12-08T09:45:01.340645286Z level=info msg="  --hubble-redact-enabled='false'"
+time=2026-12-08T09:45:01.340722587Z level=info msg="  --hubble-redact-http-headers-allow=''"
+time=2026-12-08T09:45:01.340749887Z level=info msg="  --hubble-redact-http-headers-deny=''"
+time=2026-12-08T09:45:01.340763387Z level=info msg="  --hubble-redact-http-urlquery='false'"
+time=2026-12-08T09:45:01.340773887Z level=info msg="  --hubble-redact-http-userinfo='true'"
+time=2026-12-08T09:45:01.340783087Z level=info msg="  --hubble-skip-unknown-cgroup-ids='true'"
+time=2026-12-08T09:45:01.340792287Z level=info msg="  --hubble-socket-path='/var/run/cilium/hubble.sock'"
+time=2026-12-08T09:45:01.340801187Z level=info msg="  --hubble-tls-cert-file='/var/lib/cilium/tls/hubble/server.crt'"
+time=2026-12-08T09:45:01.340810187Z level=info msg="  --hubble-tls-client-ca-files='/var/lib/cilium/tls/hubble/client-ca.crt'"
+time=2026-12-08T09:45:01.340819987Z level=info msg="  --hubble-tls-key-file='/var/lib/cilium/tls/hubble/server.key'"
+time=2026-12-08T09:45:01.340829688Z level=info msg="  --identity-allocation-mode='crd'"
+time=2026-12-08T09:45:01.340840288Z level=info msg="  --identity-allocation-sync-interval='5m0s'"
+time=2026-12-08T09:45:01.340849888Z level=info msg="  --identity-allocation-timeout='2m0s'"
+time=2026-12-08T09:45:01.340859388Z level=info msg="  --identity-change-grace-period='5s'"
+time=2026-12-08T09:45:01.340867588Z level=info msg="  --identity-gc-interval='15m0s'"
+time=2026-12-08T09:45:01.340875388Z level=info msg="  --identity-heartbeat-timeout='30m0s'"
+time=2026-12-08T09:45:01.340884088Z level=info msg="  --identity-management-mode='agent'"
+time=2026-12-08T09:45:01.340898788Z level=info msg="  --identity-max-jitter='30s'"
+time=2026-12-08T09:45:01.340907888Z level=info msg="  --identity-restore-grace-period='30s'"
+time=2026-12-08T09:45:01.340930688Z level=info msg="  --ignore-flags-drift-checker=''"
+time=2026-12-08T09:45:01.340946188Z level=info msg="  --ingress-secrets-namespace=''"
+time=2026-12-08T09:45:01.340957489Z level=info msg="  --install-iptables-rules='true'"
+time=2026-12-08T09:45:01.340966889Z level=info msg="  --install-no-conntrack-iptables-rules='false'"
+time=2026-12-08T09:45:01.340977489Z level=info msg="  --install-uplink-routes-for-delegated-ipam='false'"
+time=2026-12-08T09:45:01.340987989Z level=info msg="  --ip-masq-agent-config-path='/etc/config/ip-masq-agent'"
+time=2026-12-08T09:45:01.340998089Z level=info msg="  --ip-tracing-option-type='0'"
+time=2026-12-08T09:45:01.341007789Z level=info msg="  --ipam='cluster-pool'"
+time=2026-12-08T09:45:01.341016889Z level=info msg="  --ipam-cilium-node-update-rate='15s'"
+time=2026-12-08T09:45:01.341026689Z level=info msg="  --ipam-default-ip-pool='default'"
+time=2026-12-08T09:45:01.341038089Z level=info msg="  --ipam-max-allocate='0'"
+time=2026-12-08T09:45:01.34109379Z level=info msg="  --ipam-min-allocate='0'"
+time=2026-12-08T09:45:01.34111139Z level=info msg="  --ipam-multi-pool-pre-allocation=''"
+time=2026-12-08T09:45:01.34112309Z level=info msg="  --ipam-pre-allocate='0'"
+time=2026-12-08T09:45:01.34115379Z level=info msg="  --ipam-static-ip-tags=''"
+time=2026-12-08T09:45:01.34117389Z level=info msg="  --ipsec-key-file=''"
+time=2026-12-08T09:45:01.34118669Z level=info msg="  --ipsec-key-rotation-duration='5m0s'"
+time=2026-12-08T09:45:01.341198291Z level=info msg="  --iptables-lock-timeout='5s'"
+time=2026-12-08T09:45:01.341208791Z level=info msg="  --iptables-random-fully='false'"
+time=2026-12-08T09:45:01.341221891Z level=info msg="  --ipv4-native-routing-cidr=''"
+time=2026-12-08T09:45:01.341233791Z level=info msg="  --ipv4-node='auto'"
+time=2026-12-08T09:45:01.341261391Z level=info msg="  --ipv4-pod-subnets=''"
+time=2026-12-08T09:45:01.341274191Z level=info msg="  --ipv4-range='auto'"
+time=2026-12-08T09:45:01.341284991Z level=info msg="  --ipv4-service-loopback-address='169.254.42.1'"
+time=2026-12-08T09:45:01.341296191Z level=info msg="  --ipv4-service-range='auto'"
+time=2026-12-08T09:45:01.341306591Z level=info msg="  --ipv6-cluster-alloc-cidr='f00d::/64'"
+time=2026-12-08T09:45:01.341319791Z level=info msg="  --ipv6-mcast-device=''"
+time=2026-12-08T09:45:01.341331792Z level=info msg="  --ipv6-native-routing-cidr=''"
+time=2026-12-08T09:45:01.341342592Z level=info msg="  --ipv6-node='auto'"
+time=2026-12-08T09:45:01.341365692Z level=info msg="  --ipv6-pod-subnets=''"
+time=2026-12-08T09:45:01.341378592Z level=info msg="  --ipv6-range='auto'"
+time=2026-12-08T09:45:01.341389092Z level=info msg="  --ipv6-service-loopback-address='fe80::1'"
+time=2026-12-08T09:45:01.341398892Z level=info msg="  --ipv6-service-range='auto'"
+time=2026-12-08T09:45:01.341423892Z level=info msg="  --k8s-api-server-urls=''"
+time=2026-12-08T09:45:01.341437492Z level=info msg="  --k8s-client-burst='20'"
+time=2026-12-08T09:45:01.341448793Z level=info msg="  --k8s-client-connection-keep-alive='30s'"
+time=2026-12-08T09:45:01.341461993Z level=info msg="  --k8s-client-connection-timeout='30s'"
+time=2026-12-08T09:45:01.341474893Z level=info msg="  --k8s-client-qps='10'"
+time=2026-12-08T09:45:01.341485693Z level=info msg="  --k8s-heartbeat-timeout='30s'"
+time=2026-12-08T09:45:01.341498393Z level=info msg="  --k8s-kubeconfig-path=''"
+time=2026-12-08T09:45:01.341510693Z level=info msg="  --k8s-namespace='kube-system'"
+time=2026-12-08T09:45:01.341544393Z level=info msg="  --k8s-require-ipv4-pod-cidr='false'"
+time=2026-12-08T09:45:01.341556193Z level=info msg="  --k8s-require-ipv6-pod-cidr='false'"
+time=2026-12-08T09:45:01.341569693Z level=info msg="  --k8s-service-proxy-name=''"
+time=2026-12-08T09:45:01.341583294Z level=info msg="  --k8s-sync-timeout='3m0s'"
+time=2026-12-08T09:45:01.341596394Z level=info msg="  --keep-config='false'"
+time=2026-12-08T09:45:01.341606094Z level=info msg="  --kube-proxy-replacement='true'"
+time=2026-12-08T09:45:01.341619094Z level=info msg="  --kube-proxy-replacement-healthz-bind-address=''"
+time=2026-12-08T09:45:01.341632094Z level=info msg="  --kvstore=''"
+time=2026-12-08T09:45:01.341642094Z level=info msg="  --kvstore-lease-ttl='15m0s'"
+time=2026-12-08T09:45:01.341652394Z level=info msg="  --kvstore-max-consecutive-quorum-errors='2'"
+time=2026-12-08T09:45:01.341683694Z level=info msg="  --kvstore-opt=''"
+time=2026-12-08T09:45:01.341698495Z level=info msg="  --l2-announcements-lease-duration='15s'"
+time=2026-12-08T09:45:01.341708795Z level=info msg="  --l2-announcements-renew-deadline='5s'"
+time=2026-12-08T09:45:01.341718695Z level=info msg="  --l2-announcements-retry-period='2s'"
+time=2026-12-08T09:45:01.341731795Z level=info msg="  --l2-pod-announcements-interface-pattern=''"
+time=2026-12-08T09:45:01.341744595Z level=info msg="  --label-prefix-file=''"
+time=2026-12-08T09:45:01.341769095Z level=info msg="  --labels=''"
+time=2026-12-08T09:45:01.341783195Z level=info msg="  --lb-init-wait-timeout='1m0s'"
+time=2026-12-08T09:45:01.341794495Z level=info msg="  --lb-pressure-metrics-interval='5m0s'"
+time=2026-12-08T09:45:01.341804795Z level=info msg="  --lb-reflector-wait-time='500ms'"
+time=2026-12-08T09:45:01.341814895Z level=info msg="  --lb-retry-backoff-max='1m0s'"
+time=2026-12-08T09:45:01.341826296Z level=info msg="  --lb-retry-backoff-min='1s'"
+time=2026-12-08T09:45:01.341837596Z level=info msg="  --lb-sock-terminate-all-protos='false'"
+time=2026-12-08T09:45:01.341850696Z level=info msg="  --lb-state-file=''"
+time=2026-12-08T09:45:01.341860196Z level=info msg="  --lb-state-file-interval='1s'"
+time=2026-12-08T09:45:01.341868996Z level=info msg="  --lib-dir='/var/lib/cilium'"
+time=2026-12-08T09:45:01.341878796Z level=info msg="  --local-max-addr-scope='254'"
+time=2026-12-08T09:45:01.341890596Z level=info msg="  --local-router-ipv4=''"
+time=2026-12-08T09:45:01.341902296Z level=info msg="  --local-router-ipv6=''"
+time=2026-12-08T09:45:01.341926196Z level=info msg="  --log-driver=''"
+time=2026-12-08T09:45:01.341941496Z level=info msg="  --log-opt=''"
+time=2026-12-08T09:45:01.341952397Z level=info msg="  --log-system-load='false'"
+time=2026-12-08T09:45:01.341977797Z level=info msg="  --lrp-address-matcher-cidrs=''"
+time=2026-12-08T09:45:01.341989397Z level=info msg="  --max-connected-clusters='255'"
+time=2026-12-08T09:45:01.342000197Z level=info msg="  --max-controller-interval='0'"
+time=2026-12-08T09:45:01.342011497Z level=info msg="  --max-internal-timer-delay='0s'"
+time=2026-12-08T09:45:01.342020997Z level=info msg="  --mesh-auth-enabled='false'"
+time=2026-12-08T09:45:01.342029797Z level=info msg="  --mesh-auth-gc-interval='5m0s'"
+time=2026-12-08T09:45:01.342040397Z level=info msg="  --mesh-auth-mutual-connect-timeout='5s'"
+time=2026-12-08T09:45:01.342145698Z level=info msg="  --mesh-auth-mutual-listener-port='0'"
+time=2026-12-08T09:45:01.342158498Z level=info msg="  --mesh-auth-queue-size='1024'"
+time=2026-12-08T09:45:01.342168898Z level=info msg="  --mesh-auth-rotated-identities-queue-size='1024'"
+time=2026-12-08T09:45:01.342179898Z level=info msg="  --mesh-auth-signal-backoff-duration='1s'"
+time=2026-12-08T09:45:01.342190098Z level=info msg="  --mesh-auth-spiffe-trust-domain='spiffe.cilium'"
+time=2026-12-08T09:45:01.342203499Z level=info msg="  --mesh-auth-spire-admin-socket=''"
+time=2026-12-08T09:45:01.342230499Z level=info msg="  --metrics=''"
+time=2026-12-08T09:45:01.342242499Z level=info msg="  --metrics-sampling-interval='5m'"
+time=2026-12-08T09:45:01.342254799Z level=info msg="  --mke-cgroup-mount=''"
+time=2026-12-08T09:45:01.342264399Z level=info msg="  --monitor-aggregation='medium'"
+time=2026-12-08T09:45:01.342273699Z level=info msg="  --monitor-aggregation-flags='all'"
+time=2026-12-08T09:45:01.342285599Z level=info msg="  --monitor-aggregation-interval='5s'"
+time=2026-12-08T09:45:01.342297299Z level=info msg="  --monitor-queue-size='0'"
+time=2026-12-08T09:45:01.342307599Z level=info msg="  --mtu='0'"
+time=2026-12-08T09:45:01.3423172Z level=info msg="  --multicast-enabled='false'"
+time=2026-12-08T09:45:01.3423266Z level=info msg="  --nat-map-stats-entries='32'"
+time=2026-12-08T09:45:01.3423357Z level=info msg="  --nat-map-stats-interval='30s'"
+time=2026-12-08T09:45:01.3423455Z level=info msg="  --node-encryption-opt-out-labels='node-role.kubernetes.io/control-plane'"
+time=2026-12-08T09:45:01.3423706Z level=info msg="  --node-labels=''"
+time=2026-12-08T09:45:01.3423821Z level=info msg="  --node-port-acceleration='disabled'"
+time=2026-12-08T09:45:01.3423919Z level=info msg="  --node-port-bind-protection='true'"
+time=2026-12-08T09:45:01.3424125Z level=info msg="  --node-port-range='30000,32767'"
+time=2026-12-08T09:45:01.3424259Z level=info msg="  --nodeport-addresses=''"
+time=2026-12-08T09:45:01.3424347Z level=info msg="  --nodes-gc-interval='5m0s'"
+time=2026-12-08T09:45:01.342444301Z level=info msg="  --only-masquerade-default-pool='false'"
+time=2026-12-08T09:45:01.342453001Z level=info msg="  --operator-api-serve-addr='127.0.0.1:9234'"
+time=2026-12-08T09:45:01.342461501Z level=info msg="  --operator-prometheus-serve-addr=':9963'"
+time=2026-12-08T09:45:01.342470401Z level=info msg="  --packetization-layer-pmtud-mode='blackhole'"
+time=2026-12-08T09:45:01.342479801Z level=info msg="  --policy-accounting='true'"
+time=2026-12-08T09:45:01.342488701Z level=info msg="  --policy-audit-mode='false'"
+time=2026-12-08T09:45:01.342499201Z level=info msg="  --policy-cidr-match-mode=''"
+time=2026-12-08T09:45:01.342509001Z level=info msg="  --policy-default-local-cluster='true'"
+time=2026-12-08T09:45:01.342518301Z level=info msg="  --policy-deny-response='none'"
+time=2026-12-08T09:45:01.342528401Z level=info msg="  --policy-queue-size='100'"
+time=2026-12-08T09:45:01.342537401Z level=info msg="  --policy-secrets-namespace='cilium-secrets'"
+time=2026-12-08T09:45:01.342547201Z level=info msg="  --policy-secrets-only-from-secrets-namespace='true'"
+time=2026-12-08T09:45:01.342557201Z level=info msg="  --policy-trigger-interval='1s'"
+time=2026-12-08T09:45:01.342566702Z level=info msg="  --pprof='false'"
+time=2026-12-08T09:45:01.342575802Z level=info msg="  --pprof-address='localhost'"
+time=2026-12-08T09:45:01.342587902Z level=info msg="  --pprof-block-profile-rate='0'"
+time=2026-12-08T09:45:01.342597902Z level=info msg="  --pprof-mutex-profile-fraction='0'"
+time=2026-12-08T09:45:01.342607902Z level=info msg="  --pprof-port='6060'"
+time=2026-12-08T09:45:01.342616402Z level=info msg="  --preallocate-bpf-maps='false'"
+time=2026-12-08T09:45:01.342626002Z level=info msg="  --prefer-ipv6='false'"
+time=2026-12-08T09:45:01.342636202Z level=info msg="  --prepend-iptables-chains='true'"
+time=2026-12-08T09:45:01.342646102Z level=info msg="  --procfs='/host/proc'"
+time=2026-12-08T09:45:01.342658702Z level=info msg="  --prometheus-serve-addr=''"
+time=2026-12-08T09:45:01.342670202Z level=info msg="  --proxy-admin-port='0'"
+time=2026-12-08T09:45:01.342680002Z level=info msg="  --proxy-cluster-max-connections='1024'"
+time=2026-12-08T09:45:01.342689302Z level=info msg="  --proxy-cluster-max-pending-requests='1024'"
+time=2026-12-08T09:45:01.342698003Z level=info msg="  --proxy-cluster-max-requests='1024'"
+time=2026-12-08T09:45:01.342706903Z level=info msg="  --proxy-connect-timeout='2'"
+time=2026-12-08T09:45:01.342716703Z level=info msg="  --proxy-gid='1337'"
+time=2026-12-08T09:45:01.342724403Z level=info msg="  --proxy-idle-timeout-seconds='60'"
+time=2026-12-08T09:45:01.342736903Z level=info msg="  --proxy-initial-fetch-timeout='30'"
+time=2026-12-08T09:45:01.342745903Z level=info msg="  --proxy-max-active-downstream-connections='50000'"
+time=2026-12-08T09:45:01.342755303Z level=info msg="  --proxy-max-concurrent-retries='128'"
+time=2026-12-08T09:45:01.342764903Z level=info msg="  --proxy-max-connection-duration-seconds='0'"
+time=2026-12-08T09:45:01.342774203Z level=info msg="  --proxy-max-requests-per-connection='0'"
+time=2026-12-08T09:45:01.342784803Z level=info msg="  --proxy-portrange-max='20000'"
+time=2026-12-08T09:45:01.342794103Z level=info msg="  --proxy-portrange-min='10000'"
+time=2026-12-08T09:45:01.342808303Z level=info msg="  --proxy-prometheus-port='0'"
+time=2026-12-08T09:45:01.342818304Z level=info msg="  --proxy-use-original-source-address='true'"
+time=2026-12-08T09:45:01.342827804Z level=info msg="  --proxy-xff-num-trusted-hops-egress='0'"
+time=2026-12-08T09:45:01.342837904Z level=info msg="  --proxy-xff-num-trusted-hops-ingress='0'"
+time=2026-12-08T09:45:01.342850104Z level=info msg="  --read-cni-conf=''"
+time=2026-12-08T09:45:01.342859404Z level=info msg="  --remove-cilium-node-taints='true'"
+time=2026-12-08T09:45:01.342869104Z level=info msg="  --restore='true'"
+time=2026-12-08T09:45:01.342878504Z level=info msg="  --restored-proxy-ports-age-limit='15'"
+time=2026-12-08T09:45:01.342888304Z level=info msg="  --route-metric='0'"
+time=2026-12-08T09:45:01.342896904Z level=info msg="  --routing-mode='tunnel'"
+time=2026-12-08T09:45:01.342906004Z level=info msg="  --service-no-backend-response='reject'"
+time=2026-12-08T09:45:01.342914404Z level=info msg="  --set-cilium-is-up-condition='true'"
+time=2026-12-08T09:45:01.342924604Z level=info msg="  --set-cilium-node-taints='true'"
+time=2026-12-08T09:45:01.342934604Z level=info msg="  --shell-sock-path='/var/run/cilium/shell.sock'"
+time=2026-12-08T09:45:01.342945705Z level=info msg="  --socket-path='/var/run/cilium/cilium.sock'"
+time=2026-12-08T09:45:01.342955705Z level=info msg="  --srv6-encap-mode='reduced'"
+time=2026-12-08T09:45:01.342968405Z level=info msg="  --standalone-dns-proxy-server-port='10095'"
+time=2026-12-08T09:45:01.342978605Z level=info msg="  --state-dir='/var/run/cilium'"
+time=2026-12-08T09:45:01.342994105Z level=info msg="  --static-cnp-path=''"
+time=2026-12-08T09:45:01.343006705Z level=info msg="  --status-collector-failure-threshold='1m0s'"
+time=2026-12-08T09:45:01.343017405Z level=info msg="  --status-collector-interval='5s'"
+time=2026-12-08T09:45:01.343027405Z level=info msg="  --status-collector-probe-check-timeout='5m0s'"
+time=2026-12-08T09:45:01.343038205Z level=info msg="  --status-collector-stackdump-path='/run/cilium/state/agent.stack.gz'"
+time=2026-12-08T09:45:01.343082506Z level=info msg="  --status-collector-warning-threshold='15s'"
+time=2026-12-08T09:45:01.343099606Z level=info msg="  --subnet-topology=''"
+time=2026-12-08T09:45:01.343110306Z level=info msg="  --synchronize-k8s-nodes='true'"
+time=2026-12-08T09:45:01.343120006Z level=info msg="  --tofqdns-dns-reject-response-code='refused'"
+time=2026-12-08T09:45:01.343131006Z level=info msg="  --tofqdns-enable-dns-compression='true'"
+time=2026-12-08T09:45:01.343141706Z level=info msg="  --tofqdns-endpoint-max-ip-per-hostname='1000'"
+time=2026-12-08T09:45:01.343152306Z level=info msg="  --tofqdns-idle-connection-grace-period='0s'"
+time=2026-12-08T09:45:01.343161606Z level=info msg="  --tofqdns-max-deferred-connection-deletes='10000'"
+time=2026-12-08T09:45:01.343172906Z level=info msg="  --tofqdns-min-ttl='0'"
+time=2026-12-08T09:45:01.343188907Z level=info msg="  --tofqdns-pre-cache=''"
+time=2026-12-08T09:45:01.343200507Z level=info msg="  --tofqdns-preallocate-identities='true'"
+time=2026-12-08T09:45:01.343211407Z level=info msg="  --tofqdns-proxy-port='0'"
+time=2026-12-08T09:45:01.343221207Z level=info msg="  --tofqdns-proxy-response-max-delay='100ms'"
+time=2026-12-08T09:45:01.343232607Z level=info msg="  --trace-payloadlen='128'"
+time=2026-12-08T09:45:01.343243007Z level=info msg="  --trace-payloadlen-overlay='192'"
+time=2026-12-08T09:45:01.343253907Z level=info msg="  --trace-sock='true'"
+time=2026-12-08T09:45:01.343264707Z level=info msg="  --tunnel-port='0'"
+time=2026-12-08T09:45:01.343274307Z level=info msg="  --tunnel-protocol='vxlan'"
+time=2026-12-08T09:45:01.343284107Z level=info msg="  --tunnel-source-port-range='0-0'"
+time=2026-12-08T09:45:01.343294607Z level=info msg="  --underlay-protocol='auto'"
+time=2026-12-08T09:45:01.343304307Z level=info msg="  --unmanaged-pod-watcher-interval='15s'"
+time=2026-12-08T09:45:01.343314808Z level=info msg="  --use-cilium-internal-ip-for-ipsec='false'"
+time=2026-12-08T09:45:01.343325308Z level=info msg="  --use-full-tls-context='false'"
+time=2026-12-08T09:45:01.343336708Z level=info msg="  --version='false'"
+time=2026-12-08T09:45:01.343367508Z level=info msg="  --vlan-bpf-bypass=''"
+time=2026-12-08T09:45:01.343383608Z level=info msg="  --vtep-cidr=''"
+time=2026-12-08T09:45:01.343396408Z level=info msg="  --vtep-endpoint=''"
+time=2026-12-08T09:45:01.343411508Z level=info msg="  --vtep-mac=''"
+time=2026-12-08T09:45:01.343423708Z level=info msg="  --vtep-mask=''"
+time=2026-12-08T09:45:01.343435908Z level=info msg="  --vtep-sync-interval='1m0s'"
+time=2026-12-08T09:45:01.343447609Z level=info msg="  --wireguard-persistent-keepalive='0s'"
+time=2026-12-08T09:45:01.343458709Z level=info msg="  --wireguard-track-all-ips-fallback='false'"
+time=2026-12-08T09:45:01.343470209Z level=info msg="  --write-cni-conf-when-ready='/host/etc/cni/net.d/05-cilium.conflist'"
+time=2026-12-08T09:45:01.343483409Z level=info msg="  --ztunnel-endpoint-event-channel-buffer-size='1'"
+time=2026-12-08T09:45:01.343498309Z level=info msg="     _ _ _"
+time=2026-12-08T09:45:01.343506409Z level=info msg=" ___|_| |_|_ _ _____"
+time=2026-12-08T09:45:01.343514009Z level=info msg="|  _| | | | | |     |"
+time=2026-12-08T09:45:01.343522409Z level=info msg=|___|_|_|_|___|_|_|_|
+time=2026-12-08T09:45:01.343532809Z level=info msg="Cilium 1.20.5 15012141 2026-11-16T23:56:02Z go version go1.26.11 linux/amd64"
+time=2026-12-08T09:45:01.385570047Z level=info msg="Detected mounted BPF filesystem" bpffsRoot=/sys/fs/bpf
+time=2026-12-08T09:45:01.38837217Z level=info msg="Mounted cgroupv2 filesystem" location=/run/cilium/cgroupv2
+time=2026-12-08T09:45:01.389248477Z level=info msg="Parsing base label prefixes from default label list"
+time=2026-12-08T09:45:01.389595879Z level=info msg="Parsing node label prefixes from user inputs" prefix=[]
+time=2026-12-08T09:45:01.390843389Z level=info msg="Parsing additional label prefixes from user inputs" prefix=[]
+time=2026-12-08T09:45:01.39087799Z level=info msg="Final label prefixes to be used for identity evaluation:"
+time=2026-12-08T09:45:01.39090529Z level=info msg=" - reserved:.*"
+time=2026-12-08T09:45:01.39091629Z level=info msg=" - :io\\.kubernetes\\.pod\\.namespace"
+time=2026-12-08T09:45:01.39092399Z level=info msg=" - :io\\.cilium\\.k8s\\.namespace\\.labels"
+time=2026-12-08T09:45:01.39093119Z level=info msg=" - :app\\.kubernetes\\.io"
+time=2026-12-08T09:45:01.39093869Z level=info msg=" - :io\\.cilium\\.k8s\\.policy\\.cluster"
+time=2026-12-08T09:45:01.39094599Z level=info msg=" - :io\\.cilium\\.k8s\\.policy\\.serviceaccount"
+time=2026-12-08T09:45:01.39095439Z level=info msg=" - !:io\\.kubernetes"
+time=2026-12-08T09:45:01.39096179Z level=info msg=" - !:kubernetes\\.io"
+time=2026-12-08T09:45:01.39096909Z level=info msg=" - !:statefulset\\.kubernetes\\.io/pod-name"
+time=2026-12-08T09:45:01.39097669Z level=info msg=" - !:apps\\.kubernetes\\.io/pod-index"
+time=2026-12-08T09:45:01.391012091Z level=info msg=" - !:batch\\.kubernetes\\.io/job-completion-index"
+time=2026-12-08T09:45:01.391021791Z level=info msg=" - !:batch\\.kubernetes\\.io/controller-uid"
+time=2026-12-08T09:45:01.391030191Z level=info msg=" - !:.*beta\\.kubernetes\\.io"
+time=2026-12-08T09:45:01.391037591Z level=info msg=" - !:k8s\\.io"
+time=2026-12-08T09:45:01.391085591Z level=info msg=" - !:pod-template-generation"
+time=2026-12-08T09:45:01.391095991Z level=info msg=" - !:pod-template-hash"
+time=2026-12-08T09:45:01.391103691Z level=info msg=" - !:controller-revision-hash"
+time=2026-12-08T09:45:01.391112092Z level=info msg=" - !:controller-uid"
+time=2026-12-08T09:45:01.391119592Z level=info msg=" - !:annotation.*"
+time=2026-12-08T09:45:01.391127392Z level=info msg=" - !:etcd_node"
+time=2026-12-08T09:45:01.391134292Z level=info msg=" - !:topology\\.kubernetes\\.io"
+time=2026-12-08T09:45:01.391141992Z level=info msg="Final node label prefixes to be used for identity evaluation:"
+time=2026-12-08T09:45:01.519494523Z level=info msg="Memory available for map entries (0.250% of 8265355264B): 20663388B" module=agent.controlplane
+time=2026-12-08T09:45:01.519542523Z level=info msg="Option set by dynamic sizing" module=agent.controlplane option=bpf-sock-rev-map-max value=65536
+time=2026-12-08T09:45:01.530579612Z level=info msg="Underlay protocol ipv4 automatically selected" module=agent.datapath.datapath-tunnel-config
+time=2026-12-08T09:45:02.014303398Z level=info msg=Invoked duration=467.122353ms function="metrics.init.func1 (pkg/metrics/cell.go:49)"
+time=2026-12-08T09:45:02.467809342Z level=info msg="Probed kernel support for BIG TCP for UDP tunnels" module=agent.datapath.bigtcp state=false
+time=2026-12-08T09:45:02.470735465Z level=info msg="Datapath connector ready" module=agent.datapath.connector datapathMode=veth
+time=2026-12-08T09:45:02.471581972Z level=info msg="Datapath plugins are disabled." module=agent.datapath.datapath-plugins
+time=2026-12-08T09:45:02.476001208Z level=info msg="Failed to setup socket load-balancing tracing with Hubble. See the kubeproxy-free guide for more details." module=agent.controlplane.cgroup-manager error="no valid cgroup path provider found"
+time=2026-12-08T09:45:02.487607801Z level=info msg="Spire Delegate API Client is disabled as no socket path is configured" module=agent.controlplane.auth.spire-delegate
+time=2026-12-08T09:45:02.488093505Z level=info msg="Mutual authentication handler is disabled as no port is configured" module=agent.controlplane.auth
+time=2026-12-08T09:45:02.488421207Z level=info msg="Authentication processing is disabled" module=agent.controlplane.auth
+time=2026-12-08T09:45:02.515827428Z level=info msg="The Hubble static exporter is disabled" module=agent.controlplane.hubble.hubble-exporters
+time=2026-12-08T09:45:02.516407332Z level=info msg="The Hubble dynamic exporter is disabled" module=agent.controlplane.hubble.hubble-exporters
+time=2026-12-08T09:45:02.516888236Z level=info msg="The Hubble packet drop events emitter is disabled" module=agent.controlplane.hubble.hubble-dropeventemitter
+time=2026-12-08T09:45:02.518144246Z level=info msg="Certloader TLS watcher disabled" module=agent.controlplane.hubble.hubble-metrics config=certloader-server-tls
+time=2026-12-08T09:45:02.51857035Z level=info msg="Starting Hubble Metrics static flow processor" module=agent.controlplane.hubble.hubble-metrics metricConfig="dns drop flow policy tcp icmp"
+time=2026-12-08T09:45:02.519154454Z level=info msg="Configured metrics plugin" module=agent.controlplane.hubble.hubble-metrics name=dns status=""
+time=2026-12-08T09:45:02.519239255Z level=info msg="Configured metrics plugin" module=agent.controlplane.hubble.hubble-metrics name=drop status=""
+time=2026-12-08T09:45:02.519454757Z level=info msg="Configured metrics plugin" module=agent.controlplane.hubble.hubble-metrics name=flow status=""
+time=2026-12-08T09:45:02.519482757Z level=info msg="Configured metrics plugin" module=agent.controlplane.hubble.hubble-metrics name=policy status=""
+time=2026-12-08T09:45:02.519501657Z level=info msg="Configured metrics plugin" module=agent.controlplane.hubble.hubble-metrics name=tcp status=""
+time=2026-12-08T09:45:02.519521157Z level=info msg="Configured metrics plugin" module=agent.controlplane.hubble.hubble-metrics name=icmp status=""
+time=2026-12-08T09:45:02.671557379Z level=info msg=Invoked duration=605.402464ms function="cmd.configureAPIServer (cmd/cells.go:399)"
+time=2026-12-08T09:45:03.358614399Z level=info msg="Determined final XDP mode" module=agent.datapath.datapath-xdp-config accelarationMode=disabled mode=disabled
+time=2026-12-08T09:45:03.469412789Z level=info msg="Starting hive"
+time=2026-12-08T09:45:03.469899293Z level=info msg="Started gops server" module=agent.infra.gops address=127.0.0.1:9890
+time=2026-12-08T09:45:03.490091055Z level=info msg="Establishing connection to apiserver" module=agent.infra.k8s-client ipAddr=https://172.29.0.3:6443
+time=2026-12-08T09:45:03.543402383Z level=info msg="Connected to apiserver" module=agent.infra.k8s-client
+time=2026-12-08T09:45:03.557229494Z level=info msg="Waiting until all Cilium CRDs are available" module=agent.infra.k8s-synced-crdsync
+time=2026-12-08T09:45:03.708816712Z level=info msg="All Cilium CRDs have been found and are available" module=agent.infra.k8s-synced-crdsync
+time=2026-12-08T09:45:03.886010636Z level=info msg="Local boot ID" module=agent.controlplane.local-node-sync bootID=49914982-2389-4c61-824e-d4d753ca2dca
+time=2026-12-08T09:45:03.888721057Z level=info msg="Start hook executed" function="node.NewLocalNodeStore.func1 (pkg/node/local_node_store.go:98) (agent.controlplane.local-node-store)" duration=321.425482ms
+time=2026-12-08T09:45:03.891217477Z level=info msg="Job started" module=jobs job="sync-local-node (node.NewLocalNodeStore.func1.1 (pkg/node/local_node_store.go:118))"
+time=2026-12-08T09:45:03.897451028Z level=info msg="Serving cilium node monitor v1.2 API at unix:///var/run/cilium/monitor1_2.sock" module=agent.datapath.monitor-agent
+time=2026-12-08T09:45:03.902930872Z level=info msg="No identity checkpoint file found, skipping restoration" module=agent.controlplane.identity.identity file-path=/var/run/cilium/state/local_allocator_state.json
+time=2026-12-08T09:45:03.90773601Z level=info msg="Removed map pin, recreating and re-pinning map" bpfMapPath=cilium_ipcache_v2 bpfMapName=cilium_ipcache_v2
+time=2026-12-08T09:45:04.230227001Z level=info msg="Devices changed" module=agent.datapath.devices-controller devices=[eth0]
+time=2026-12-08T09:45:04.230414703Z level=info msg="Start hook executed" function="*linux.devicesController.Start (agent.datapath.devices-controller)" duration=310.073892ms
+time=2026-12-08T09:45:04.238918571Z level=info msg="Job started" module=jobs job="backgroundSync (manager.(*manager).backgroundSync)"
+time=2026-12-08T09:45:04.246540532Z level=info msg="Fallback node addresses updated" module=agent.datapath.node-address addresses="172.29.0.3 (primary), ::1 (primary)" device=*
+time=2026-12-08T09:45:04.246779534Z level=info msg="Node addresses updated" module=agent.datapath.node-address addresses="172.29.0.3 (primary, nodeport)" device=eth0
+time=2026-12-08T09:45:04.246985136Z level=info msg="Node addresses updated" module=agent.datapath.node-address addresses="10.52.1.120 (primary), fe80::58ca:2aff:fe6b:a52f" device=cilium_host
+time=2026-12-08T09:45:04.24875645Z level=info msg="Node addresses updated" module=agent.datapath.node-address addresses="172.29.0.3 (primary), ::1 (primary)" device=*
+time=2026-12-08T09:45:04.275593566Z level=info msg="Job started" module=jobs job="node-address-update (tables.(*nodeAddressController).register.func1.1 (.../datapath/tables/node_address.go:248))"
+time=2026-12-08T09:45:04.315323885Z level=info msg="Generating CNI configuration file with mode" module=agent.infra.cni-config mode=none
+time=2026-12-08T09:45:04.578939703Z level=info msg="Start hook executed" function="*iptables.manager.Start (agent.datapath.iptables)" duration=228.561237ms
+time=2026-12-08T09:45:04.584621248Z level=info msg="Envoy: Starting access log server listening" module=agent.controlplane.envoy-proxy address=/var/run/cilium/envoy/sockets/access_log.sock
+time=2026-12-08T09:45:04.585738757Z level=info msg="Envoy: Waiting for endpoint restorer before serving xDS resources..." module=agent.controlplane.envoy-proxy
+time=2026-12-08T09:45:04.58602506Z level=info msg="Envoy: Waiting for endpoint restoration before serving xDS resources..." module=agent.controlplane.envoy-proxy
+time=2026-12-08T09:45:04.586873066Z level=info msg="Job started" module=jobs job="proxy-ports-checkpoint (proxyports.(*ProxyPorts).StoreProxyPorts)"
+time=2026-12-08T09:45:04.613161478Z level=info msg="Job started" module=jobs job="mtu-updater (mtu.(*MTUManager).Updater)"
+time=2026-12-08T09:45:04.636722667Z level=info msg="Datapath signal listener running" module=agent.controlplane.signal
+time=2026-12-08T09:45:04.636955669Z level=info msg="BPF host routing requires enable-bpf-masquerade. Falling back to legacy host routing (enable-host-legacy-routing=true)." module=agent.controlplane.kube-proxy-replacement-init
+time=2026-12-08T09:45:04.636976169Z level=info msg="kube-proxy replacement starting with the following config" module=agent.controlplane.kube-proxy-replacement-init kprConfiguration="{KubeProxyReplacement:true EnableSocketLB:true}"
+time=2026-12-08T09:45:04.637802676Z level=info msg="k8s mode: Allowing localhost to reach local endpoints" module=agent.controlplane.daemonconfig
+time=2026-12-08T09:45:04.64455023Z level=info msg="Restored node IDs from the BPF map" module=agent.datapath count=4
+time=2026-12-08T09:45:04.645319436Z level=info msg="Removing stale endpoint interfaces" module=agent.controlplane.endpoint-restore
+time=2026-12-08T09:45:04.646545846Z level=info msg="Reading old endpoints..." module=agent.controlplane.endpoint-restore
+time=2026-12-08T09:45:04.650581778Z level=info msg="Initializing daemon" module=agent.controlplane.daemon
+time=2026-12-08T09:45:04.650630679Z level=info msg="Creating or updating CiliumNode resource" module=agent.controlplane.nodediscovery node=k3d-hydranet-mn-server-0
+time=2026-12-08T09:45:04.652410193Z level=info msg="Starting connection tracking garbage collector" module=agent.datapath.maps.ct-nat-map-gc
+time=2026-12-08T09:45:04.666575707Z level=info msg="Reusing previous / configured DNS proxy port" module=agent.controlplane.fqdn.dns-proxy port=36975
+time=2026-12-08T09:45:04.667431414Z level=info msg="Adding new proxy port rules" module=agent.controlplane.l7-proxy id=cilium-dns-egress name=cilium-dns-egress proxyPort=36975
+time=2026-12-08T09:45:04.701547088Z level=info msg="Retrieved node information from cilium node" module=agent.controlplane.local-node-sync nodeName=k3d-hydranet-mn-server-0
+time=2026-12-08T09:45:04.701614688Z level=info msg="Received own node information from API server" module=agent.controlplane.local-node-sync nodeName=k3d-hydranet-mn-server-0 labels="map[beta.kubernetes.io/arch:amd64 beta.kubernetes.io/instance-type:k3s beta.kubernetes.io/os:linux hydranet.io/role:control-plane kubernetes.io/arch:amd64 kubernetes.io/hostname:k3d-hydranet-mn-server-0 kubernetes.io/os:linux node-role.kubernetes.io/control-plane:true node.kubernetes.io/instance-type:k3s]" ipv4=172.29.0.3 ipv6="" v4Prefix=10.52.1.0/24 v6Prefix=<nil> k8sNodeIP=172.29.0.3
+time=2026-12-08T09:45:04.70178569Z level=info msg="Direct routing device detected" module=agent.controlplane.daemon direct-routing-device=eth0
+time=2026-12-08T09:45:04.70182459Z level=info msg="Enabling k8s event listener" module=agent.controlplane.k8s-watcher
+time=2026-12-08T09:45:04.708211241Z level=info msg="Initializing node addressing" module=agent.controlplane.ipam
+time=2026-12-08T09:45:04.708662845Z level=info msg="Initializing IPAM" module=agent.controlplane.ipam mode=cluster-pool v4Prefix=10.52.1.0/24 v6Prefix=<nil>
+time=2026-12-08T09:45:04.708847046Z level=info msg="Restoring endpoints..." module=agent.controlplane.endpoint-restore
+time=2026-12-08T09:45:04.715892903Z level=info msg="Waiting until all pre-existing resources have been received" module=agent.controlplane.k8s-watcher
+time=2026-12-08T09:45:04.719676833Z level=info msg="Node updated" module=agent.controlplane.node-manager clusterName=default nodeName=k3d-hydranet-mn-agent-0 spi=0
+time=2026-12-08T09:45:04.73413705Z level=info msg="Endpoints restored" module=agent.controlplane.endpoint-restore restored=5 failed=0
+time=2026-12-08T09:45:04.735002956Z level=info msg="Restored router address from node_config" module=agent.controlplane.agent-infra-endpoints ipv4=10.52.1.120 ipv6="" file=/var/run/cilium/state/globals/node_config.h
+time=2026-12-08T09:45:04.73794058Z level=info msg="Node updated" module=agent.controlplane.node-manager clusterName=default nodeName=k3d-hydranet-mn-server-0 spi=0
+time=2026-12-08T09:45:04.739506593Z level=info msg="Creating or updating CiliumNode resource" module=agent.controlplane.nodediscovery node=k3d-hydranet-mn-server-0
+time=2026-12-08T09:45:04.738238282Z level=info msg="Adding local node to cluster" module=agent.controlplane.nodediscovery node=k3d-hydranet-mn-server-0
+time=2026-12-08T09:45:04.771156247Z level=info msg="Initializing identity allocator" module=agent.controlplane.identity.identity
+time=2026-12-08T09:45:04.772362257Z level=info msg="Allocating identities between range" module=agent.controlplane.identity.identity min=256 max=65535 clusterID=0
+time=2026-12-08T09:45:04.772921861Z level=info msg="Validating configured node address ranges" module=agent.controlplane.daemon
+time=2026-12-08T09:45:04.772960861Z level=info msg="Daemon initialization completed" module=agent.controlplane.daemon
+time=2026-12-08T09:45:04.772980862Z level=info msg="Start hook executed" function="cmd.daemonLegacyInitialization.func1 (cmd/daemon_main.go:1285) (agent.controlplane.daemon)" duration=122.397584ms
+time=2026-12-08T09:45:04.779705116Z level=info msg="Serving cilium API at unix:///var/run/cilium/cilium.sock" module=agent.infra.cilium-api-server
+time=2026-12-08T09:45:04.810971667Z level=info msg="Configuring Hubble server" module=agent.controlplane.hubble maxFlows=4095 eventQueueSize=2048
+time=2026-12-08T09:45:04.831166929Z level=info msg="Fallback node addresses updated" module=agent.datapath.node-address addresses="172.29.0.3 (primary), ::1 (primary)" device=*
+time=2026-12-08T09:45:04.839430695Z level=info msg="Starting Hubble metrics server" module=agent.controlplane.hubble.hubble-metrics address=:9965 tls=false
+time=2026-12-08T09:45:04.861501673Z level=info msg="Beginning to read perf buffer" module=agent.datapath.monitor-agent startTime=2026-12-08T09:45:04.861Z
+time=2026-12-08T09:45:04.875503385Z level=info msg="Starting local Hubble server" module=agent.controlplane.hubble address=unix:///var/run/cilium/hubble.sock
+time=2026-12-08T09:45:04.878653011Z level=info msg="Shell listening" module=agent.infra.shell socket=/var/run/cilium/shell.sock
+time=2026-12-08T09:45:04.878995713Z level=info msg="Starting healthz status API server" module=agent.infra.agent-healthz address=127.0.0.1:9879
+time=2026-12-08T09:45:04.883128447Z level=info msg="Creating BPF socket destroyer" module=agent.controlplane.loadbalancer-reconciler.socket-termination
+time=2026-12-08T09:45:04.906979938Z level=info msg="Job started" module=jobs job="nat-stats (stats.(*Stats).countNat)"
+time=2026-12-08T09:45:04.935558968Z level=info msg="Job started" module=jobs job="reconcile (reconciler.Register[...].func3 (.../statedb/reconciler/builder.go:93))"
+time=2026-12-08T09:45:04.945469847Z level=info msg="Job started" module=jobs job="refresh (reconciler.Register[...].func4 (.../statedb/reconciler/builder.go:95))"
+time=2026-12-08T09:45:04.968101129Z level=info msg="Starting Hubble server" module=agent.controlplane.hubble address=:4244 tls=true
+time=2026-12-08T09:45:04.990933713Z level=info msg="Setting IPv6" module=agent.datapath.loader device=cilium_vxlan gso_max_size=65536 gro_max_size=65536
+time=2026-12-08T09:45:05.089026101Z level=info msg="Setting IPv4" module=agent.datapath.loader device=cilium_vxlan gso_max_size=65536 gro_max_size=65536
+time=2026-12-08T09:45:05.30570394Z level=info msg="Imported CiliumNetworkPolicy" module=agent.controlplane.policy-k8s-watcher ciliumNetworkPolicyName=hydranet-isolation k8sApiVersion="" k8sNamespace=""
+time=2026-12-08T09:45:05.363579663Z level=info msg="All policy resources synchronized!" module=agent.controlplane.policy-k8s-watcher
+time=2026-12-08T09:45:05.506036819Z level=info msg="Start hook executed" function="datapath.initDatapath.func1 (pkg/datapath/cells.go:175) (agent.datapath)" duration=663.479999ms
+time=2026-12-08T09:45:05.507732319Z level=info msg="Started hive" duration=2.037886227s
+time=2026-12-08T09:45:05.543543233Z level=info msg="Fallback node addresses updated" module=agent.datapath.node-address addresses="172.29.0.3 (primary), ::1 (primary)" device=*
+time=2026-12-08T09:45:05.86670866Z level=info msg="/healthz returning unhealthy" module=agent.infra.agent-healthz state=Warning error="Not all probes executed at least once"
+time=2026-12-08T09:45:05.9707149Z level=info msg="Waiting for envoy resources initializers" module=agent.controlplane.ciliumenvoyconfig pendingInitializers=[CECController]
+time=2026-12-08T09:45:06.974191493Z level=info msg="Waiting for envoy resources initializers" module=agent.controlplane.ciliumenvoyconfig pendingInitializers=[CECController]
+time=2026-12-08T09:45:07.865336441Z level=info msg="/healthz returning unhealthy" module=agent.infra.agent-healthz state=Warning error="Not all probes executed at least once"
+time=2026-12-08T09:45:07.975116284Z level=info msg="Waiting for envoy resources initializers" module=agent.controlplane.ciliumenvoyconfig pendingInitializers=[CECController]
+time=2026-12-08T09:45:08.260888996Z level=info msg="Regenerating restored endpoints" module=agent.controlplane.endpoint-restore restored=5
+time=2026-12-08T09:45:08.267134498Z level=info msg="New endpoint" containerID=cc163bab88 k8sPodName=hydranet-envoy-test/hydranet-tcp-echo-594769f8f6-pwv55 identity=38289 endpointID=1403 ipv6="" ipv4=10.52.1.230 ciliumEndpointName=hydranet-envoy-test/hydranet-tcp-echo-594769f8f6-pwv55 containerInterface=eth0 subsys=endpoint
+time=2026-12-08T09:45:08.267327298Z level=info msg="New endpoint" ciliumEndpointName=kube-system/local-path-provisioner-5f855fd5cb-6rvbg k8sPodName=kube-system/local-path-provisioner-5f855fd5cb-6rvbg endpointID=116 ipv6="" containerInterface=eth0 identity=16187 ipv4=10.52.1.169 containerID=b8dc8779e9 subsys=endpoint
+time=2026-12-08T09:45:08.267445998Z level=info msg="New endpoint" ipv6="" containerID=bd99e62fb6 ciliumEndpointName=kube-system/coredns-d58955f79-h4cvq containerInterface=eth0 ipv4=10.52.1.50 k8sPodName=kube-system/coredns-d58955f79-h4cvq endpointID=3370 identity=20429 subsys=endpoint
+time=2026-12-08T09:45:08.267557498Z level=info msg="New endpoint" ipv4="" ciliumEndpointName=/ ipv6="" containerInterface="" endpointID=2751 containerID="" k8sPodName=/ identity=1 subsys=endpoint
+time=2026-12-08T09:45:08.275540302Z level=info msg="New endpoint" ipv6="" containerID=c737dac721 identity=42876 endpointID=1939 containerInterface=eth0 ciliumEndpointName=kube-system/metrics-server-74889fb6f9-8v2jt k8sPodName=kube-system/metrics-server-74889fb6f9-8v2jt ipv4=10.52.1.125 subsys=endpoint
+time=2026-12-08T09:45:08.278161803Z level=info msg="Processing queued deletion requests" module=agent.controlplane.endpoint-api lenEndpoints=0
+time=2026-12-08T09:45:08.285429605Z level=info msg="Fence waiting" module=agent.controlplane.endpoint-api name=cni-deletion-queue remaining=1
+time=2026-12-08T09:45:08.286222706Z level=info msg="Fence done" module=agent.controlplane.endpoint-api name=cni-deletion-queue remaining=1 duration=810.501µs
+time=2026-12-08T09:45:08.286245806Z level=info msg="Scheduling restored endpoint regeneration" module=agent.controlplane.endpoint-restore endpointID=1939
+time=2026-12-08T09:45:08.286398406Z level=info msg="Scheduling restored endpoint regeneration" module=agent.controlplane.endpoint-restore endpointID=2751
+time=2026-12-08T09:45:08.286412106Z level=info msg="Scheduling restored endpoint regeneration" module=agent.controlplane.endpoint-restore endpointID=3370
+time=2026-12-08T09:45:08.316216918Z level=info msg="Scheduling restored endpoint regeneration" module=agent.controlplane.endpoint-restore endpointID=116
+time=2026-12-08T09:45:08.316271418Z level=info msg="Scheduling restored endpoint regeneration" module=agent.controlplane.endpoint-restore endpointID=1403
+time=2026-12-08T09:45:08.289769207Z level=info msg="Fence waiting" module=agent.controlplane.endpoint-regeneration name=clustermesh remaining=5
+time=2026-12-08T09:45:08.316324018Z level=info msg="Fence done" module=agent.controlplane.endpoint-regeneration name=clustermesh remaining=5 duration=26.563311ms
+time=2026-12-08T09:45:08.316353818Z level=info msg="Fence waiting" module=agent.controlplane.endpoint-regeneration name=loadbalancer remaining=4
+time=2026-12-08T09:45:08.316377518Z level=info msg="Fence done" module=agent.controlplane.endpoint-regeneration name=loadbalancer remaining=4 duration=35.5µs
+time=2026-12-08T09:45:08.316396618Z level=info msg="Fence waiting" module=agent.controlplane.endpoint-regeneration name=ciliumenvoyconfig remaining=3
+time=2026-12-08T09:45:08.303287512Z level=info msg="Initializing labels on existing host endpoint" module=agent.controlplane.agent-infra-endpoints
+time=2026-12-08T09:45:08.311470416Z level=info msg="Creating ingress endpoint" module=agent.controlplane.agent-infra-endpoints
+time=2026-12-08T09:45:08.328983223Z level=info msg="New endpoint" containerID="" ciliumEndpointName=/ containerInterface="" endpointID=1416 k8sPodName=/ ipv6="" ipv4=10.52.1.172 subsys=endpoint
+time=2026-12-08T09:45:08.336239725Z level=info msg="Resolving identity labels (blocking)" containerID="" ciliumEndpointName=/ containerInterface="" endpointID=1416 k8sPodName=/ ipv6="" ipv4=10.52.1.172 subsys=endpoint identityLabels=reserved:ingress
+time=2026-12-08T09:45:08.336331225Z level=info msg="Identity of endpoint changed" containerID="" ciliumEndpointName=/ containerInterface="" endpointID=1416 k8sPodName=/ ipv6="" ipv4=10.52.1.172 subsys=endpoint new-identity=8 old-identity="no identity" identityLabels="map[ingress:{Key:ingress Value: Source:reserved cidr:<nil>}]"
+time=2026-12-08T09:45:08.311536816Z level=info msg="Launching Cilium health daemon" module=agent.controlplane.cilium-health
+time=2026-12-08T09:45:08.359263934Z level=info msg="Launching Cilium health endpoint" module=agent.controlplane.cilium-health
+time=2026-12-08T09:45:08.359940335Z level=info msg="Cleaning up Cilium health endpoint" module=agent.controlplane.cilium-health
+time=2026-12-08T09:45:08.375596441Z level=info msg="Fence done" module=agent.controlplane.endpoint-regeneration name=ciliumenvoyconfig remaining=3 duration=59.200423ms
+time=2026-12-08T09:45:08.375644441Z level=info msg="Fence waiting" module=agent.controlplane.endpoint-regeneration name=kvstore-ipcache remaining=2
+time=2026-12-08T09:45:08.375657441Z level=info msg="Fence done" module=agent.controlplane.endpoint-regeneration name=kvstore-ipcache remaining=2 duration=23.7µs
+time=2026-12-08T09:45:08.375670141Z level=info msg="Fence waiting" module=agent.controlplane.endpoint-regeneration name=kvstore-nodes remaining=1
+time=2026-12-08T09:45:08.375680741Z level=info msg="Fence done" module=agent.controlplane.endpoint-regeneration name=kvstore-nodes remaining=1 duration=14.8µs
+time=2026-12-08T09:45:08.375830341Z level=info msg="Job started" module=jobs job="reconcile (reconciler.Register[...].func3 (.../statedb/reconciler/builder.go:93))"
+time=2026-12-08T09:45:08.380815043Z level=info msg="Adding new proxy port rules" module=agent.controlplane.l7-proxy id=/hydranet-envoy/hydranet-redirect name=/hydranet-envoy/hydranet-redirect proxyPort=12483
+time=2026-12-08T09:45:08.389823546Z level=info msg="Job started" module=jobs job="refresh (reconciler.Register[...].func4 (.../statedb/reconciler/builder.go:95))"
+time=2026-12-08T09:45:08.533453602Z level=info msg="Fallback node addresses updated" module=agent.datapath.node-address addresses="172.29.0.3 (primary), ::1 (primary)" device=*
+time=2026-12-08T09:45:08.536493304Z level=info msg="Recomputing policy for all identities" module=agent.controlplane.identity-policy-computer
+time=2026-12-08T09:45:08.536612004Z level=info msg="Triggering full policy recalculation and regeneration of all endpoints" module=agent.controlplane.policy reason="Envoy Listeners changed"
+time=2026-12-08T09:45:08.537443204Z level=info msg="Envoy: Starting xDS gRPC server listening" module=agent.controlplane.envoy-proxy address=/var/run/cilium/envoy/sockets/xds.sock
+time=2026-12-08T09:45:08.545678807Z level=info msg="starting xDS stream processing" module=agent.controlplane.envoy-proxy xdsStreamID=1 xdsTypeURL=type.googleapis.com/envoy.config.cluster.v3.Cluster
+time=2026-12-08T09:45:08.547656708Z level=info msg="Received first request in a new xDS stream" module=agent.controlplane.envoy-proxy xdsStreamID=1 xdsClientNode=host~127.0.0.1~no-id~localdomain version=2 xdsTypeURL=type.googleapis.com/envoy.config.cluster.v3.Cluster xdsNonce=""
+time=2026-12-08T09:45:08.547700808Z level=info msg="xDS was restarted" module=agent.controlplane.envoy-proxy xdsStreamID=1 xdsClientNode=host~127.0.0.1~no-id~localdomain version=2 xdsTypeURL=type.googleapis.com/envoy.config.cluster.v3.Cluster xdsNonce="" previous=2
+time=2026-12-08T09:45:08.792433504Z level=info msg="starting xDS stream processing" module=agent.controlplane.envoy-proxy xdsStreamID=2 xdsTypeURL=type.googleapis.com/envoy.config.endpoint.v3.ClusterLoadAssignment
+time=2026-12-08T09:45:08.796164905Z level=info msg="HandleResourceVersionAck: first ACK received" module=agent.controlplane.envoy-proxy xdsClientNode=127.0.0.1 xdsTypeURL=type.googleapis.com/envoy.config.cluster.v3.Cluster xdsAckedVersion=3
+time=2026-12-08T09:45:08.802604608Z level=info msg="Received first request in a new xDS stream" module=agent.controlplane.envoy-proxy xdsStreamID=2 xdsClientNode=host~127.0.0.1~no-id~localdomain version="" xdsTypeURL=type.googleapis.com/envoy.config.endpoint.v3.ClusterLoadAssignment xdsNonce=""
+time=2026-12-08T09:45:08.929299123Z level=info msg="HandleResourceVersionAck: first ACK received" module=agent.controlplane.envoy-proxy xdsClientNode=127.0.0.1 xdsTypeURL=type.googleapis.com/envoy.config.endpoint.v3.ClusterLoadAssignment xdsAckedVersion=2
+time=2026-12-08T09:45:09.501917235Z level=info msg="New endpoint" ipv6="" containerID="" ipv4=10.52.1.37 ciliumEndpointName=/ endpointID=158 k8sPodName=/ containerInterface="" subsys=endpoint
+time=2026-12-08T09:45:09.502128538Z level=info msg="Resolving identity labels (blocking)" ipv6="" containerID="" ipv4=10.52.1.37 ciliumEndpointName=/ endpointID=158 k8sPodName=/ containerInterface="" subsys=endpoint identityLabels=reserved:health
+time=2026-12-08T09:45:09.502237839Z level=info msg="Identity of endpoint changed" ipv6="" containerID="" ipv4=10.52.1.37 ciliumEndpointName=/ endpointID=158 k8sPodName=/ containerInterface="" subsys=endpoint new-identity=4 old-identity="no identity" identityLabels="map[health:{Key:health Value: Source:reserved cidr:<nil>}]"
+time=2026-12-08T09:45:09.833310615Z level=info msg="Fallback node addresses updated" module=agent.datapath.node-address addresses="172.29.0.3 (primary), ::1 (primary)" device=*
+time=2026-12-08T09:45:11.642769415Z level=info msg="Updated link for program" module=agent.datapath.loader name=cil_sock4_connect pin=/sys/fs/bpf/cilium/socketlb/links/cgroup/cil_sock4_connect
+time=2026-12-08T09:45:11.654143235Z level=info msg="Updated link for program" module=agent.datapath.loader name=cil_sock4_sendmsg pin=/sys/fs/bpf/cilium/socketlb/links/cgroup/cil_sock4_sendmsg
+time=2026-12-08T09:45:11.65556275Z level=info msg="Updated link for program" module=agent.datapath.loader name=cil_sock4_post_bind pin=/sys/fs/bpf/cilium/socketlb/links/cgroup/cil_sock4_post_bind
+time=2026-12-08T09:45:11.655731751Z level=info msg="Updated link for program" module=agent.datapath.loader name=cil_sock6_connect pin=/sys/fs/bpf/cilium/socketlb/links/cgroup/cil_sock6_connect
+time=2026-12-08T09:45:11.655798652Z level=info msg="Updated link for program" module=agent.datapath.loader name=cil_sock6_sendmsg pin=/sys/fs/bpf/cilium/socketlb/links/cgroup/cil_sock6_sendmsg
+time=2026-12-08T09:45:11.655863253Z level=info msg="Updated link for program" module=agent.datapath.loader name=cil_sock6_recvmsg pin=/sys/fs/bpf/cilium/socketlb/links/cgroup/cil_sock6_recvmsg
+time=2026-12-08T09:45:11.655923653Z level=info msg="Updated link for program" module=agent.datapath.loader name=cil_sock6_getpeername pin=/sys/fs/bpf/cilium/socketlb/links/cgroup/cil_sock6_getpeername
+time=2026-12-08T09:45:11.655980154Z level=info msg="Updated link for program" module=agent.datapath.loader name=cil_sock4_recvmsg pin=/sys/fs/bpf/cilium/socketlb/links/cgroup/cil_sock4_recvmsg
+time=2026-12-08T09:45:11.656038755Z level=info msg="Updated link for program" module=agent.datapath.loader name=cil_sock4_getpeername pin=/sys/fs/bpf/cilium/socketlb/links/cgroup/cil_sock4_getpeername
+time=2026-12-08T09:45:11.670490606Z level=info msg="Updated link for program" module=agent.datapath.loader name=cil_sock6_post_bind pin=/sys/fs/bpf/cilium/socketlb/links/cgroup/cil_sock6_post_bind
+time=2026-12-08T09:45:11.670657608Z level=info msg="Updated link for program" module=agent.datapath.loader name=cil_sock_release pin=/sys/fs/bpf/cilium/socketlb/links/cgroup/cil_sock_release
+time=2026-12-08T09:45:17.355287892Z level=info msg="starting xDS stream processing" module=agent.controlplane.envoy-proxy xdsStreamID=3 xdsTypeURL=type.googleapis.com/envoy.config.listener.v3.Listener
+time=2026-12-08T09:45:17.356366715Z level=info msg="Received first request in a new xDS stream" module=agent.controlplane.envoy-proxy xdsStreamID=3 xdsClientNode=host~127.0.0.1~no-id~localdomain version=2 xdsTypeURL=type.googleapis.com/envoy.config.listener.v3.Listener xdsNonce=""
+time=2026-12-08T09:45:17.356682621Z level=info msg="WaitForFirstAck: first ACK has already been received, no need to wait" module=agent.controlplane.envoy-proxy xdsClientNode=127.0.0.1 xdsTypeURL=type.googleapis.com/envoy.config.cluster.v3.Cluster
+time=2026-12-08T09:45:17.356902426Z level=info msg="xDS was restarted" module=agent.controlplane.envoy-proxy xdsStreamID=3 xdsClientNode=host~127.0.0.1~no-id~localdomain version=2 xdsTypeURL=type.googleapis.com/envoy.config.listener.v3.Listener xdsNonce="" previous=2
+time=2026-12-08T09:45:17.530910504Z level=info msg="starting xDS stream processing" module=agent.controlplane.envoy-proxy xdsStreamID=4 xdsTypeURL=type.googleapis.com/cilium.NetworkPolicy
+time=2026-12-08T09:45:17.532649241Z level=info msg="HandleResourceVersionAck: first ACK received" module=agent.controlplane.envoy-proxy xdsClientNode=127.0.0.1 xdsTypeURL=type.googleapis.com/envoy.config.listener.v3.Listener xdsAckedVersion=3
+time=2026-12-08T09:45:17.541872136Z level=info msg="Received first request in a new xDS stream" module=agent.controlplane.envoy-proxy xdsStreamID=4 xdsClientNode=host~127.0.0.1~no-id~localdomain version="" xdsTypeURL=type.googleapis.com/cilium.NetworkPolicy xdsNonce=""
+time=2026-12-08T09:45:17.62157812Z level=info msg="HandleResourceVersionAck: first ACK received" module=agent.controlplane.envoy-proxy xdsClientNode=127.0.0.1 xdsTypeURL=type.googleapis.com/cilium.NetworkPolicy xdsAckedVersion=7
+time=2026-12-08T09:45:40.790345109Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/devices/cilium_vxlan/links/cil_from_overlay progName=cil_from_overlay
+time=2026-12-08T09:45:40.792020817Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/devices/cilium_vxlan/links/cil_to_overlay progName=cil_to_overlay
+time=2026-12-08T09:46:23.734404142Z level=info msg="Compiled new BPF template" module=agent.datapath.loader file-path=/var/run/cilium/state/templates/90174203cd62538c633d47da1f78732bd798532d47a7be04f80fb2cc8be8cbfc/bpf_host.o BPFCompilationTime=42.925685944s
+time=2026-12-08T09:46:24.586570514Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/devices/cilium_host/links/cil_to_host progName=cil_to_host
+time=2026-12-08T09:46:24.587036315Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/devices/cilium_host/links/cil_from_host progName=cil_from_host
+time=2026-12-08T09:46:25.108775629Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/devices/cilium_net/links/cil_to_host progName=cil_to_host
+time=2026-12-08T09:46:25.745010275Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/devices/eth0/links/cil_from_netdev progName=cil_from_netdev
+time=2026-12-08T09:46:25.745884478Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/devices/eth0/links/cil_to_netdev progName=cil_to_netdev
+time=2026-12-08T09:46:25.753193199Z level=info msg="Reloaded endpoint BPF program" ipv4="" ciliumEndpointName=/ ipv6="" containerInterface="" endpointID=2751 containerID="" k8sPodName=/ identity=1 subsys=endpoint
+time=2026-12-08T09:46:25.7535277Z level=info msg="Serving cilium health API at unix:///var/run/cilium/health.sock" module=agent.controlplane.cilium-health subsys=cilium-health-api-server
+time=2026-12-08T09:46:25.755533806Z level=info msg="Restored endpoint" ipv4="" ciliumEndpointName=/ ipv6="" containerInterface="" endpointID=2751 containerID="" k8sPodName=/ identity=1 subsys=endpoint ipAddrs="[ipv4  ipv6 ]"
+time=2026-12-08T09:46:27.316387535Z level=info msg="Compiled new BPF template" module=agent.datapath.loader file-path=/var/run/cilium/state/templates/a9b2edde2284b5bdbce2fc8f2470e948e7826dc2a6b2a67a629b832f2dd684d7/bpf_lxc.o BPFCompilationTime=46.492394065s
+time=2026-12-08T09:46:28.021888682Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/endpoints/1939/links/cil_from_container progName=cil_from_container
+time=2026-12-08T09:46:28.022462284Z level=info msg="Reloaded endpoint BPF program" ipv6="" containerID=c737dac721 identity=42876 endpointID=1939 containerInterface=eth0 ciliumEndpointName=kube-system/metrics-server-74889fb6f9-8v2jt k8sPodName=kube-system/metrics-server-74889fb6f9-8v2jt ipv4=10.52.1.125 subsys=endpoint
+time=2026-12-08T09:46:28.023977388Z level=info msg="Restored endpoint" ipv6="" containerID=c737dac721 identity=42876 endpointID=1939 containerInterface=eth0 ciliumEndpointName=kube-system/metrics-server-74889fb6f9-8v2jt k8sPodName=kube-system/metrics-server-74889fb6f9-8v2jt ipv4=10.52.1.125 subsys=endpoint ipAddrs="[ipv4 10.52.1.125 ipv6 ]"
+time=2026-12-08T09:46:28.034358818Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/endpoints/116/links/cil_from_container progName=cil_from_container
+time=2026-12-08T09:46:28.03508442Z level=info msg="Reloaded endpoint BPF program" ciliumEndpointName=kube-system/local-path-provisioner-5f855fd5cb-6rvbg k8sPodName=kube-system/local-path-provisioner-5f855fd5cb-6rvbg endpointID=116 ipv6="" containerInterface=eth0 identity=16187 ipv4=10.52.1.169 containerID=b8dc8779e9 subsys=endpoint
+time=2026-12-08T09:46:28.07646544Z level=info msg="Restored endpoint" ciliumEndpointName=kube-system/local-path-provisioner-5f855fd5cb-6rvbg k8sPodName=kube-system/local-path-provisioner-5f855fd5cb-6rvbg endpointID=116 ipv6="" containerInterface=eth0 identity=16187 ipv4=10.52.1.169 containerID=b8dc8779e9 subsys=endpoint ipAddrs="[ipv4 10.52.1.169 ipv6 ]"
+time=2026-12-08T09:46:29.144429502Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/endpoints/1403/links/cil_from_container progName=cil_from_container
+time=2026-12-08T09:46:29.146186404Z level=info msg="Reloaded endpoint BPF program" containerID=cc163bab88 k8sPodName=hydranet-envoy-test/hydranet-tcp-echo-594769f8f6-pwv55 identity=38289 endpointID=1403 ipv6="" ipv4=10.52.1.230 ciliumEndpointName=hydranet-envoy-test/hydranet-tcp-echo-594769f8f6-pwv55 containerInterface=eth0 subsys=endpoint
+time=2026-12-08T09:46:29.15361991Z level=info msg="Restored endpoint" containerID=cc163bab88 k8sPodName=hydranet-envoy-test/hydranet-tcp-echo-594769f8f6-pwv55 identity=38289 endpointID=1403 ipv6="" ipv4=10.52.1.230 ciliumEndpointName=hydranet-envoy-test/hydranet-tcp-echo-594769f8f6-pwv55 containerInterface=eth0 subsys=endpoint ipAddrs="[ipv4 10.52.1.230 ipv6 ]"
+time=2026-12-08T09:46:29.189156843Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/endpoints/3370/links/cil_from_container progName=cil_from_container
+time=2026-12-08T09:46:29.190401644Z level=info msg="Reloaded endpoint BPF program" ipv6="" containerID=bd99e62fb6 ciliumEndpointName=kube-system/coredns-d58955f79-h4cvq containerInterface=eth0 ipv4=10.52.1.50 k8sPodName=kube-system/coredns-d58955f79-h4cvq endpointID=3370 identity=20429 subsys=endpoint
+time=2026-12-08T09:46:29.192612946Z level=info msg="Restored endpoint" ipv6="" containerID=bd99e62fb6 ciliumEndpointName=kube-system/coredns-d58955f79-h4cvq containerInterface=eth0 ipv4=10.52.1.50 k8sPodName=kube-system/coredns-d58955f79-h4cvq endpointID=3370 identity=20429 subsys=endpoint ipAddrs="[ipv4 10.52.1.50 ipv6 ]"
+time=2026-12-08T09:46:29.192677546Z level=info msg="Finished regenerating restored endpoints" module=agent.controlplane.endpoint-restore regenerated=5 failed=0 total=5
+time=2026-12-08T09:46:29.193717947Z level=info msg="Removed stale bpf map" module=agent.datapath.map-sweeper file-path=/sys/fs/bpf/tc/globals/cilium_l2_responder_v6
+time=2026-12-08T09:46:29.193866947Z level=info msg="Removed stale bpf map" module=agent.datapath.map-sweeper file-path=/sys/fs/bpf/tc/globals/cilium_lb4_maglev
+time=2026-12-08T09:46:29.194350448Z level=info msg="Job started" module=jobs job="ep-bpf-prog-watchdog (watchdog.registerEndpointBPFProgWatchdog.func1.1 (.../endpoint/watchdog/ep-bpfprog-watchdog.go:81))"
+time=2026-12-08T09:46:29.195826349Z level=info msg="Job started" module=jobs job="dns-garbage-collector-job (namemanager.(*manager).doGC)"
+time=2026-12-08T09:46:29.197787851Z level=info msg="Endpoint garbage collection is ineffective, ignoring endpoint" containerID="" ciliumEndpointName=/ containerInterface="" endpointID=1416 k8sPodName=/ identity=8 ipv6="" ipv4=10.52.1.172 subsys=endpoint url=https://github.com/cilium/cilium/pull/14541 helpMessage="For more information, see the linked URL. Pass endpoint-gc-interval=\"0\" to disable"
+time=2026-12-08T09:46:29.201410554Z level=info msg="Starting GC of connection tracking" module=agent.datapath.maps.ct-nat-map-gc first=true
+time=2026-12-08T09:46:29.222327273Z level=info msg="Conntrack garbage collector interval recalculated" module=agent.datapath.maps.ct-nat-map-gc expectedPrevInterval=5m0s actualPrevInterval=0s newInterval=7m30s deleteRatio=0.00342559814453125 adjustedDeleteRatio=0.00342559814453125
+time=2026-12-08T09:46:29.222497973Z level=info msg="initial gc of ct and nat maps completed" module=agent.datapath.maps.ct-nat-map-gc duration=24.170622ms
+time=2026-12-08T09:46:29.222587674Z level=info msg="Initial scan of connection tracking completed, starting ctmap pressure metrics controller" module=agent.datapath.maps.ct-nat-map-gc
+time=2026-12-08T09:46:29.801773304Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/devices/cilium_host/links/cil_to_host progName=cil_to_host
+time=2026-12-08T09:46:29.803610606Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/devices/cilium_host/links/cil_from_host progName=cil_from_host
+time=2026-12-08T09:46:29.888164283Z level=info msg="Program attached to device using tcx" module=agent.datapath.loader progName=cil_from_container device=lxc_health
+time=2026-12-08T09:46:29.889295884Z level=info msg="Reloaded endpoint BPF program" identity=4 ipv6="" containerID="" ipv4=10.52.1.37 ciliumEndpointName=/ endpointID=158 k8sPodName=/ containerInterface="" subsys=endpoint
+time=2026-12-08T09:46:30.53929838Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/devices/cilium_net/links/cil_to_host progName=cil_to_host
+time=2026-12-08T09:46:30.820302937Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/endpoints/116/links/cil_from_container progName=cil_from_container
+time=2026-12-08T09:46:30.823968041Z level=info msg="Reloaded endpoint BPF program" ciliumEndpointName=kube-system/local-path-provisioner-5f855fd5cb-6rvbg k8sPodName=kube-system/local-path-provisioner-5f855fd5cb-6rvbg endpointID=116 ipv6="" containerInterface=eth0 identity=16187 ipv4=10.52.1.169 containerID=b8dc8779e9 subsys=endpoint
+time=2026-12-08T09:46:31.078932674Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/devices/eth0/links/cil_from_netdev progName=cil_from_netdev
+time=2026-12-08T09:46:31.079317675Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/devices/eth0/links/cil_to_netdev progName=cil_to_netdev
+time=2026-12-08T09:46:31.082739978Z level=info msg="Reloaded endpoint BPF program" ipv4="" ciliumEndpointName=/ ipv6="" containerInterface="" endpointID=2751 containerID="" k8sPodName=/ identity=1 subsys=endpoint
+time=2026-12-08T09:47:43.080097682Z level=info msg="Imported CiliumNetworkPolicy" module=agent.controlplane.policy-k8s-watcher ciliumNetworkPolicyName=hydranet-isolation k8sApiVersion="" k8sNamespace=""

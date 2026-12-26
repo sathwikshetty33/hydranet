@@ -1,0 +1,111 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: benchmark-isolator
+  namespace: hydranet-mn-bench
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: hydranet-mn-benchmark
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list", "patch"]
+- apiGroups: ["cilium.io"]
+  resources: ["ciliumclusterwidenetworkpolicies"]
+  verbs: ["get", "create", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: hydranet-mn-benchmark
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: hydranet-mn-benchmark
+subjects:
+- kind: ServiceAccount
+  name: benchmark-isolator
+  namespace: hydranet-mn-bench
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: probe
+  namespace: hydranet-mn-bench
+data:
+  probe.py: |
+    import datetime,json,socket,time,uuid,os
+    dest=os.environ['DEST']; port=8080
+    while True:
+      start=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='microseconds')
+      ident=str(uuid.uuid4()); sport=None; result='error'; error=None
+      try:
+        with socket.socket() as s:
+          s.settimeout(.8); s.connect((dest,port)); sport=s.getsockname()[1]
+          b=(ident+'\\n').encode(); s.sendall(b); result='echo' if s.recv(512)==b else 'bad_echo'
+      except Exception as e: error=repr(e)
+      print(json.dumps({'ts':start,'id':ident,'sport':sport,'dest':dest,'result':result,'error':error}),flush=True)
+      time.sleep(.25)
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: source-cross-3
+  namespace: hydranet-mn-bench
+  labels:
+    hydranet.io/pod-id: 5dc4dcda-9265-428b-a8b1-37251e642aad
+    app: benchmark-source
+spec:
+  nodeName: k3d-hydranet-mn-agent-0
+  automountServiceAccountToken: false
+  containers:
+  - name: probe
+    image: python:3.13-alpine
+    command: ["python", "-u", "/app/probe.py"]
+    env:
+    - name: DEST
+      value: 10.52.1.230
+    volumeMounts:
+    - name: script
+      mountPath: /app
+      readOnly: true
+    resources:
+      requests: {cpu: 10m, memory: 16Mi}
+      limits: {cpu: 100m, memory: 48Mi}
+  volumes:
+  - name: script
+    configMap: {name: probe}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: isolator-cross-3
+  namespace: hydranet-mn-bench
+spec:
+  nodeName: k3d-hydranet-mn-agent-0
+  serviceAccountName: benchmark-isolator
+  containers:
+  - name: isolate
+    image: python:3.13-alpine
+    command: ["/opt/hydranet-bench/isolate", "-pod", "hydranet-mn-bench/source-cross-3", "-start-delay", "12s", "-hold"]
+    env:
+    - name: NODENAME
+      valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+    stdin: true
+    volumeMounts:
+    - name: binary
+      mountPath: /opt/hydranet-bench
+      readOnly: true
+    - name: tls
+      mountPath: /etc/hydranet/tls
+      readOnly: true
+    resources:
+      requests: {cpu: 25m, memory: 48Mi}
+      limits: {cpu: 250m, memory: 128Mi}
+  volumes:
+  - name: binary
+    hostPath: {path: /opt/hydranet-bench, type: Directory}
+  - name: tls
+    secret: {secretName: helper-tls}

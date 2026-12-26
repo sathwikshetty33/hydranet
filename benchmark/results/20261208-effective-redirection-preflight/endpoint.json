@@ -1,0 +1,236 @@
+[
+  {
+    "id": 1874,
+    "spec": {
+      "label-configuration": {},
+      "options": {
+        "Debug": "Disabled",
+        "DebugLB": "Disabled",
+        "DebugPolicy": "Disabled",
+        "DropNotification": "Enabled",
+        "MonitorAggregationLevel": "Medium",
+        "PolicyAuditMode": "Disabled",
+        "PolicyVerdictNotification": "Enabled",
+        "SourceIPVerification": "Enabled",
+        "TraceNotification": "Enabled"
+      }
+    },
+    "status": {
+      "controllers": [
+        {
+          "configuration": {
+            "error-retry": true,
+            "error-retry-base": "2s",
+            "interval": "1s"
+          },
+          "name": "endpoint-1874-regeneration-recovery",
+          "status": {
+            "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+            "last-success-timestamp": "0001-01-01T00:00:00.000Z"
+          },
+          "uuid": "cb0c0d9f-957e-43e8-8ef3-844a14f13611"
+        },
+        {
+          "configuration": {
+            "error-retry": true,
+            "interval": "5m0s"
+          },
+          "name": "resolve-identity-1874",
+          "status": {
+            "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+            "last-success-timestamp": "2026-12-08T06:46:29.811Z",
+            "success-count": 1
+          },
+          "uuid": "a7ba73ec-1551-43ee-be6b-f6d2dfc2784c"
+        },
+        {
+          "configuration": {
+            "error-retry": true
+          },
+          "name": "resolve-labels-hydranet-redirect-no-address-test/source",
+          "status": {
+            "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+            "last-success-timestamp": "2026-12-08T06:46:29.801Z",
+            "success-count": 1
+          },
+          "uuid": "b827db18-4712-49e1-b228-ce45dcd82bb6"
+        },
+        {
+          "configuration": {
+            "error-retry": true,
+            "interval": "15m0s"
+          },
+          "name": "sync-policymap-1874",
+          "status": {
+            "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+            "last-success-timestamp": "2026-12-08T06:46:30.256Z",
+            "success-count": 1
+          },
+          "uuid": "3f0cd7d7-8dd7-435a-a0d9-d0755d88b56c"
+        },
+        {
+          "configuration": {
+            "error-retry": true,
+            "interval": "10s"
+          },
+          "name": "sync-to-k8s-ciliumendpoint (1874)",
+          "status": {
+            "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+            "last-success-timestamp": "2026-12-08T06:48:39.839Z",
+            "success-count": 15
+          },
+          "uuid": "bccaed66-58d1-4334-b850-58e73a77dc4b"
+        }
+      ],
+      "external-identifiers": {
+        "cni-attachment-id": "962e9cf40b70754359383f462c849bc6a81c6a1c56c20a50b9927652173eb0f9:eth0"
+      },
+      "health": {
+        "bpf": "OK",
+        "connected": true,
+        "overallHealth": "OK",
+        "policy": "OK"
+      },
+      "identity": {
+        "id": 46111,
+        "labels": [
+          "k8s:app=redirect-no-address-source",
+          "k8s:hydranet.io/experiment=redirect-no-address-test",
+          "k8s:hydranet.io/pod-id=redirect-no-address-client",
+          "k8s:io.cilium.k8s.namespace.labels.hydranet.io/experiment=redirect-no-address-test",
+          "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-redirect-no-address-test",
+          "k8s:io.cilium.k8s.policy.cluster=default",
+          "k8s:io.cilium.k8s.policy.serviceaccount=default",
+          "k8s:io.kubernetes.pod.namespace=hydranet-redirect-no-address-test"
+        ]
+      },
+      "labels": {
+        "realized": {},
+        "security-relevant": [
+          "k8s:app=redirect-no-address-source",
+          "k8s:hydranet.io/experiment=redirect-no-address-test",
+          "k8s:hydranet.io/pod-id=redirect-no-address-client",
+          "k8s:io.cilium.k8s.namespace.labels.hydranet.io/experiment=redirect-no-address-test",
+          "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-redirect-no-address-test",
+          "k8s:io.cilium.k8s.policy.cluster=default",
+          "k8s:io.cilium.k8s.policy.serviceaccount=default",
+          "k8s:io.kubernetes.pod.namespace=hydranet-redirect-no-address-test"
+        ]
+      },
+      "log": [
+        {
+          "code": "OK",
+          "message": "Successfully regenerated endpoint program (Reason: PeriodicRegeneration)",
+          "state": "ready",
+          "timestamp": "2026-12-08T06:47:49Z"
+        }
+      ],
+      "networking": {
+        "addressing": [
+          {
+            "ipv4": "10.42.0.77",
+            "ipv4-pool-name": "default"
+          }
+        ],
+        "container-interface-name": "eth0",
+        "host-mac": "96:5c:ea:70:0b:24",
+        "interface-index": 27,
+        "interface-name": "lxc75915c8bc769",
+        "mac": "3e:85:41:5d:79:7d"
+      },
+      "policy": {
+        "proxy-policy-revision": 4,
+        "proxy-statistics": [
+          {
+            "allocated-proxy-port": 19085,
+            "location": "egress",
+            "port": 8080,
+            "protocol": "crd",
+            "statistics": {
+              "requests": {},
+              "responses": {}
+            }
+          }
+        ],
+        "realized": {
+          "allowed-egress-identities": null,
+          "allowed-ingress-identities": [
+            0,
+            11,
+            12,
+            13,
+            14
+          ],
+          "build": 4,
+          "denied-egress-identities": null,
+          "denied-ingress-identities": null,
+          "id": 46111,
+          "l4": {
+            "egress": [
+              {
+                "derived-from-rules": [
+                  [
+                    "k8s:io.cilium.k8s.policy.derived-from=CiliumClusterwideNetworkPolicy",
+                    "k8s:io.cilium.k8s.policy.name=hydranet-envoy-no-address-test",
+                    "k8s:io.cilium.k8s.policy.uid=a192220a-2478-4962-826e-903b42334499"
+                  ]
+                ],
+                "rule": "{\"tier\":200,\"port\":8080,\"protocol\":\"TCP\",\"l7-rules\":[{\"\\u0026LabelSelector{MatchLabels:map[string]string{},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":126,\"listener\":\"/hydranet-envoy-no-address-test/hydranet-redirect-no-address-test\"}}]}"
+              }
+            ],
+            "ingress": []
+          },
+          "policy-enabled": "egress",
+          "policy-revision": 4
+        },
+        "spec": {
+          "allowed-egress-identities": null,
+          "allowed-ingress-identities": [
+            0,
+            11,
+            12,
+            13,
+            14
+          ],
+          "build": 4,
+          "denied-egress-identities": null,
+          "denied-ingress-identities": null,
+          "id": 46111,
+          "l4": {
+            "egress": [
+              {
+                "derived-from-rules": [
+                  [
+                    "k8s:io.cilium.k8s.policy.derived-from=CiliumClusterwideNetworkPolicy",
+                    "k8s:io.cilium.k8s.policy.name=hydranet-envoy-no-address-test",
+                    "k8s:io.cilium.k8s.policy.uid=a192220a-2478-4962-826e-903b42334499"
+                  ]
+                ],
+                "rule": "{\"tier\":200,\"port\":8080,\"protocol\":\"TCP\",\"l7-rules\":[{\"\\u0026LabelSelector{MatchLabels:map[string]string{},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":126,\"listener\":\"/hydranet-envoy-no-address-test/hydranet-redirect-no-address-test\"}}]}"
+              }
+            ],
+            "ingress": []
+          },
+          "policy-enabled": "egress",
+          "policy-revision": 4
+        }
+      },
+      "realized": {
+        "label-configuration": {},
+        "options": {
+          "Debug": "Disabled",
+          "DebugLB": "Disabled",
+          "DebugPolicy": "Disabled",
+          "DropNotification": "Enabled",
+          "MonitorAggregationLevel": "Medium",
+          "PolicyAuditMode": "Disabled",
+          "PolicyVerdictNotification": "Enabled",
+          "SourceIPVerification": "Enabled",
+          "TraceNotification": "Enabled"
+        }
+      },
+      "state": "ready"
+    }
+  }
+]
+

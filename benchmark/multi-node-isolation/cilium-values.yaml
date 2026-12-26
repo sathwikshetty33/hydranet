@@ -1,0 +1,52 @@
+ipam:
+  mode: cluster-pool
+  operator:
+    clusterPoolIPv4PodCIDRList:
+      - 10.52.0.0/16
+    clusterPoolIPv4MaskSize: 24
+
+kubeProxyReplacement: true
+socketLB:
+  hostNamespaceOnly: true
+routingMode: tunnel
+tunnelProtocol: vxlan
+
+enableIPv4Masquerade: true
+enableIPv6: false
+
+envoy:
+  enabled: true
+
+envoyConfig:
+  enabled: true
+
+hubble:
+  enabled: true
+  tls:
+    enabled: true
+    auto:
+      enabled: true
+      method: helm
+  relay:
+    enabled: true
+    tls:
+      server:
+        enabled: true
+        mtls: true
+        extraDnsNames:
+          - hubble-relay
+          - hubble-relay.kube-system.svc
+          - hubble-relay.kube-system.svc.cluster.local
+  ui:
+    enabled: false
+  metrics:
+    enabled:
+      - dns
+      - drop
+      - flow
+      - policy
+      - tcp
+      - icmp
+
+operator:
+  replicas: 1

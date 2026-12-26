@@ -1,0 +1,39 @@
+apiVersion: cilium.io/v2
+kind: CiliumEndpoint
+metadata:
+  creationTimestamp: "2026-12-08T15:33:33Z"
+  generation: 1
+  labels:
+    bench-role: target
+    bench-trial: conc5-01-1
+    hydranet.io/pod-id: 3d4c7066-8984-4939-8ca6-dcdf508ca261
+  name: src-041-3b11e
+  namespace: hydranet-mn-perf
+  ownerReferences:
+  - apiVersion: v1
+    kind: Pod
+    name: src-041-3b11e
+    uid: f7f9f0e4-f9b0-4adb-8176-9b1644bfc06c
+  resourceVersion: "24632"
+  uid: 47398ccc-ef81-4fd9-a5bf-e02fd48854d6
+status:
+  encryption: {}
+  external-identifiers:
+    cni-attachment-id: b3eb339b68cde0e5db9144d53db58c85222787460c9301fbe368adfc63318a1c:eth0
+  id: 3299
+  identity:
+    id: 17131
+    labels:
+    - k8s:bench-role=target
+    - k8s:bench-trial=conc5-01-1
+    - k8s:hydranet.io/pod-id=3d4c7066-8984-4939-8ca6-dcdf508ca261
+    - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-mn-perf
+    - k8s:io.cilium.k8s.policy.cluster=default
+    - k8s:io.cilium.k8s.policy.serviceaccount=default
+    - k8s:io.kubernetes.pod.namespace=hydranet-mn-perf
+  networking:
+    addressing:
+    - ipv4: 10.52.1.240
+    node: 172.29.0.3
+  service-account: default
+  state: ready

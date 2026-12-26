@@ -1,0 +1,39 @@
+{
+  "scenario": "B-cross-node-direct-pod-ip",
+  "trial": 1,
+  "t0_utc": "2026-12-08T09:51:42.507620980Z",
+  "t1_utc": "2026-12-08T09:51:42.532746868Z",
+  "t2_source_import_utc": "2026-12-08T09:51:42.528619588Z",
+  "t2_other_node_import_utc": "2026-12-08T09:51:42.536260836Z",
+  "t3_source_bpf_reload_utc": "2026-12-08T09:51:43.253447152Z",
+  "t4_first_hubble_to_proxy_syn_utc": "2026-12-08T09:51:43.481334474Z",
+  "t4_source_port": 47670,
+  "t4_hubble_node": "k3d-hydranet-mn-agent-0",
+  "t5_receiver_accepted_utc": "2026-12-08T09:51:43.496197563Z",
+  "t5_receiver_closed_utc": "2026-12-08T09:51:43.511901368Z",
+  "t5_receiver_source_port": 47670,
+  "t5_payload_sha256": "f3b8859aaac38d5883746541b514ca48f5f2b8e1ebc393fbcf3b7e442c630884",
+  "durations_ms": {
+    "api_ack": 25.125888,
+    "source_policy_import": 20.998608,
+    "other_node_policy_import": 28.639856,
+    "policy_import_skew": 7.641248,
+    "source_bpf_reload": 745.826172,
+    "first_redirection": 973.713494,
+    "receiver_accept_witness": 988.576583,
+    "receiver_close_witness": 1004.280388
+  },
+  "probe_summary_from_t0": {
+    "count": 64,
+    "echo": 33,
+    "timeout_or_error": 31,
+    "configured_interval_ms": 250,
+    "median_actual_interval_ms_all_captured": 273.998,
+    "p90_actual_interval_ms_all_captured": 1054.846
+  },
+  "limitations": [
+    "Only one timed isolation trial was captured.",
+    "T5 timestamps are receiver log acceptance/close witnesses, not Envoy listener accept timestamps.",
+    "Probe errors/timeouts prevent treating this as a successful reliability benchmark."
+  ]
+}

@@ -1,0 +1,80 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hydranet-redirect-diagnosis
+  labels:
+    hydranet.io/experiment: redirect-diagnosis
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-receiver-code
+  namespace: hydranet-redirect-diagnosis
+data:
+  receiver.py: |
+    import socket
+    s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+    s.bind(('0.0.0.0',8080)); s.listen(32)
+    print('APP-DIRECT listening on 0.0.0.0:8080',flush=True)
+    while True:
+      c,peer=s.accept()
+      data=c.recv(4096)
+      print(f'APP-DIRECT peer={peer!r} payload={data!r}',flush=True)
+      c.sendall(b'APP-DIRECT:'+data)
+      c.close()
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-receiver
+  namespace: hydranet-redirect-diagnosis
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: redirect-diagnosis-receiver}
+  template:
+    metadata:
+      labels:
+        app: redirect-diagnosis-receiver
+        hydranet.io/experiment: redirect-diagnosis
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: receiver
+        image: python:3.13-alpine
+        imagePullPolicy: IfNotPresent
+        command: [python, -u, /app/receiver.py]
+        ports: [{name: tcp-8080, containerPort: 8080, protocol: TCP}]
+        resources:
+          requests: {cpu: 5m, memory: 16Mi}
+          limits: {cpu: 100m, memory: 48Mi}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities: {drop: [ALL]}
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 65532
+        volumeMounts: [{name: code, mountPath: /app, readOnly: true}]
+      volumes:
+      - name: code
+        configMap: {name: app-receiver-code}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: source
+  namespace: hydranet-redirect-diagnosis
+  labels:
+    app: redirect-diagnosis-source
+    hydranet.io/pod-id: redirect-diagnosis-client
+    hydranet.io/experiment: redirect-diagnosis
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - name: source
+    image: python:3.13-alpine
+    imagePullPolicy: IfNotPresent
+    command: [python, -u, -c, "import time; time.sleep(864000)"]
+    resources:
+      requests: {cpu: 5m, memory: 16Mi}
+      limits: {cpu: 100m, memory: 48Mi}

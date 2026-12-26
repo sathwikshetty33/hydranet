@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: control-b
+  namespace: hydranet-live-wiring
+  labels:
+    app: hydranet-live-control
+    hydranet.io/pod-id: benchmark-control-not-selected
+spec:
+  nodeName: k3d-hydranet-mn-server-0
+  containers:
+  - name: probe
+    image: python:3.13-alpine
+    command: ["python", "-u", "/app/probe.py"]
+    volumeMounts: [{name: script, mountPath: /app, readOnly: true}]
+    resources: {requests: {cpu: 10m, memory: 16Mi}, limits: {cpu: 100m, memory: 48Mi}}
+  volumes: [{name: script, configMap: {name: probe}}]

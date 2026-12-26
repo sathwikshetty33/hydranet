@@ -1,0 +1,60 @@
+const (
+	fieldProxyRedirectID = "id"
+
+	// portReuseDelay is the delay until a port is being reused
+	portReuseDelay = 5 * time.Minute
+
+	// The filename for the allocated proxy ports. This is periodically
+	scopedLog.Debug("AckProxyPort: acked proxy port", logfields.ProxyPort, pp.ProxyPort)
+	return nil
+}
+
+// releaseProxyPort() decreases the use count and frees the port if no users remain
+// Must be called with mutex held!
+func (p *ProxyPorts) releaseProxyPort(name string, portReuseWait time.Duration) error {
+	pp := p.proxyPorts[name]
+	if pp == nil {
+		return fmt.Errorf("failed to find proxy port %s", name)
+	}
+
+	if pp.nRedirects <= 0 {
+		nRedirects := pp.nRedirects
+		pp.nRedirects = 0
+		return fmt.Errorf("failed to release proxy port with has non-positive reference count: %d", nRedirects)
+	}
+
+	pp.nRedirects--
+
+	// Static proxy port is not released, dynamic proxy ports are released after a delay if
+	// still on last reference count
+	if !pp.isStatic && pp.nRedirects == 0 && pp.releaseCancel == nil {
+		ctx, cancel := context.WithCancel(context.Background())
+		pp.releaseCancel = cancel
+
+		go func() {
+			select {
+			case <-time.After(portReuseWait):
+				p.mutex.Lock()
+				defer p.mutex.Unlock()
+
+				if pp.nRedirects == 0 {
+					pp.releaseCancel = nil
+					p.logger.Debug("Delayed release of proxy port",
+						fieldProxyRedirectID, name,
+						logfields.ProxyPort, pp.ProxyPort,
+					)
+					p.reset(pp)
+
+					// Leave the datapath rules behind on the hope that they get reused
+					// later.  This becomes possible when we are able to keep the proxy
+					// listeners configured also when there are no redirects.
+				}
+			case <-ctx.Done():
+			}
+		}()
+	}
+
+	return nil
+}
+
+// HasProxyType returns 'true' if 'pp' is configured and has the given proxy type.

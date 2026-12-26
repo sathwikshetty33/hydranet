@@ -1,0 +1,11 @@
+NAMESPACE     NAME                                      READY   STATUS              RESTARTS   AGE     IP           NODE                       NOMINATED NODE   READINESS GATES
+kube-system   cilium-envoy-g9wfn                        1/1     Running             0          2m16s   172.29.0.3   k3d-hydranet-mn-server-0   <none>           <none>
+kube-system   cilium-envoy-pp6dh                        1/1     Running             0          2m17s   172.29.0.2   k3d-hydranet-mn-agent-0    <none>           <none>
+kube-system   cilium-operator-6c987dd86c-mz8rq          1/1     Running             0          2m17s   172.29.0.3   k3d-hydranet-mn-server-0   <none>           <none>
+kube-system   cilium-w9fbg                              1/1     Running             0          2m17s   172.29.0.3   k3d-hydranet-mn-server-0   <none>           <none>
+kube-system   cilium-xsmh6                              1/1     Running             0          2m16s   172.29.0.2   k3d-hydranet-mn-agent-0    <none>           <none>
+kube-system   coredns-577d995dff-qw2km                  0/1     ContainerCreating   0          2m36s   <none>       k3d-hydranet-mn-agent-0    <none>           <none>
+kube-system   helm-install-gateway-api-crd-mgstd        0/1     ContainerCreating   0          2m36s   <none>       k3d-hydranet-mn-agent-0    <none>           <none>
+kube-system   hubble-relay-66867f6cb8-g8v9r             0/1     ContainerCreating   0          2m17s   <none>       k3d-hydranet-mn-agent-0    <none>           <none>
+kube-system   local-path-provisioner-56c6584955-g5kns   0/1     ContainerCreating   0          2m36s   <none>       k3d-hydranet-mn-agent-0    <none>           <none>
+kube-system   metrics-server-778c4649b4-sj95c           0/1     ContainerCreating   0          2m36s   <none>       k3d-hydranet-mn-agent-0    <none>           <none>

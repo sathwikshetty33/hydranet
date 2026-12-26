@@ -1,0 +1,149 @@
+[
+  {
+    "pod": "target-01",
+    "samples": 25,
+    "echo": 25,
+    "errors": 0,
+    "median_actual_interval_ms": 397.379
+  },
+  {
+    "pod": "target-02",
+    "samples": 24,
+    "echo": 24,
+    "errors": 0,
+    "median_actual_interval_ms": 403.579
+  },
+  {
+    "pod": "target-03",
+    "samples": 24,
+    "echo": 24,
+    "errors": 0,
+    "median_actual_interval_ms": 398.136
+  },
+  {
+    "pod": "target-04",
+    "samples": 25,
+    "echo": 25,
+    "errors": 0,
+    "median_actual_interval_ms": 400.458
+  },
+  {
+    "pod": "target-05",
+    "samples": 25,
+    "echo": 25,
+    "errors": 0,
+    "median_actual_interval_ms": 401.143
+  },
+  {
+    "pod": "target-06",
+    "samples": 24,
+    "echo": 24,
+    "errors": 0,
+    "median_actual_interval_ms": 402.469
+  },
+  {
+    "pod": "target-07",
+    "samples": 25,
+    "echo": 25,
+    "errors": 0,
+    "median_actual_interval_ms": 400.352
+  },
+  {
+    "pod": "target-08",
+    "samples": 24,
+    "echo": 24,
+    "errors": 0,
+    "median_actual_interval_ms": 403.871
+  },
+  {
+    "pod": "target-09",
+    "samples": 24,
+    "echo": 24,
+    "errors": 0,
+    "median_actual_interval_ms": 401.823
+  },
+  {
+    "pod": "target-10",
+    "samples": 24,
+    "echo": 24,
+    "errors": 0,
+    "median_actual_interval_ms": 403.718
+  },
+  {
+    "pod": "target-11",
+    "samples": 24,
+    "echo": 24,
+    "errors": 0,
+    "median_actual_interval_ms": 408.09
+  },
+  {
+    "pod": "target-12",
+    "samples": 25,
+    "echo": 25,
+    "errors": 0,
+    "median_actual_interval_ms": 400.651
+  },
+  {
+    "pod": "target-13",
+    "samples": 24,
+    "echo": 24,
+    "errors": 0,
+    "median_actual_interval_ms": 405.714
+  },
+  {
+    "pod": "target-14",
+    "samples": 25,
+    "echo": 25,
+    "errors": 0,
+    "median_actual_interval_ms": 395.96
+  },
+  {
+    "pod": "target-15",
+    "samples": 25,
+    "echo": 25,
+    "errors": 0,
+    "median_actual_interval_ms": 401.114
+  },
+  {
+    "pod": "target-16",
+    "samples": 25,
+    "echo": 25,
+    "errors": 0,
+    "median_actual_interval_ms": 403.522
+  },
+  {
+    "pod": "target-17",
+    "samples": 24,
+    "echo": 24,
+    "errors": 0,
+    "median_actual_interval_ms": 406.586
+  },
+  {
+    "pod": "target-18",
+    "samples": 24,
+    "echo": 24,
+    "errors": 0,
+    "median_actual_interval_ms": 401.827
+  },
+  {
+    "pod": "target-19",
+    "samples": 25,
+    "echo": 25,
+    "errors": 0,
+    "median_actual_interval_ms": 384.427
+  },
+  {
+    "pod": "target-20",
+    "samples": 25,
+    "echo": 25,
+    "errors": 0,
+    "median_actual_interval_ms": 398.214
+  },
+  {
+    "pod": "control",
+    "samples": 24,
+    "echo": 24,
+    "errors": 0,
+    "median_actual_interval_ms": 402.5
+  }
+]

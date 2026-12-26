@@ -1,0 +1,51 @@
+Images space usage:
+
+REPOSITORY                 TAG            IMAGE ID       CREATED        SIZE      SHARED SIZE   UNIQUE SIZE   CONTAINERS
+<none>                     <none>         0af43b0d3d06   7 hours ago    124MB     8.97MB        114.7MB       0
+<none>                     <none>         8448009b75f7   8 hours ago    124MB     10.19MB       113.4MB       0
+<none>                     <none>         cf935733cade   30 hours ago   115MB     10.19MB       104.5MB       0
+<none>                     <none>         0490750532fc   30 hours ago   402MB     319.7MB       81.84MB       2
+hydranet-benchmark         local          03dc965a0d85   7 days ago     22.4MB    8.97MB        13.46MB       0
+<none>                     <none>         be1cf54d5914   7 days ago     514MB     306.3MB       207.8MB       0
+hydranet-agent             benchmark      dd76a48aaefe   7 days ago     37MB      10.19MB       26.77MB       0
+<none>                     <none>         7cfee9533515   7 days ago     1.02GB    525.7MB       497.9MB       0
+<none>                     <none>         9b90fa3c5565   7 days ago     22.4MB    8.97MB        13.46MB       0
+<none>                     <none>         5beb06216a02   7 days ago     514MB     306.3MB       207.8MB       0
+<none>                     <none>         46936849fc7b   7 days ago     37MB      10.19MB       26.77MB       0
+<none>                     <none>         5fc919f3374e   7 days ago     1.02GB    525.7MB       497.9MB       0
+hydranet-agent             demo           c809a4eda4c6   3 weeks ago    30.5MB    10.19MB       20.34MB       0
+<none>                     <none>         61ec732363d8   3 weeks ago    780MB     421.8MB       358.1MB       0
+<none>                     <none>         794011be4d50   3 weeks ago    30.5MB    10.19MB       20.33MB       0
+<none>                     <none>         df1308c83947   3 weeks ago    754MB     421.8MB       331.9MB       0
+golang                     1.27-alpine    eb61c3873c97   3 weeks ago    382MB     306.3MB       75.53MB       0
+alpine                     3.22           49340b346798   4 weeks ago    12.9MB    8.97MB        3.883MB       0
+rancher/k3s                v1.37.2-k3s1   21ea6e0fac4e   4 weeks ago    379MB     0B            378.7MB       2
+ghcr.io/k3d-io/k3d-tools   5.9.0          c57abce697e6   6 months ago   35MB      0B            34.96MB       0
+ghcr.io/k3d-io/k3d-proxy   5.9.0          7be40abfeb6a   6 months ago   106MB     0B            106MB         1
+busybox                    1.36           73aaf090f3d8   3 years ago    6.76MB    0B            6.761MB       0
+
+Containers space usage:
+
+CONTAINER ID   IMAGE                            COMMAND                  LOCAL VOLUMES   SIZE      CREATED        STATUS                       NAMES
+67b9987ea6f1   ghcr.io/k3d-io/k3d-proxy:5.9.0   "/bin/sh -c nginx-pr…"   1               41kB      4 hours ago    Exited (137) 6 minutes ago   k3d-hydranet-mn-serverlb
+9a785a5f301c   rancher/k3s:v1.37.2-k3s1         "/bin/k3d-entrypoint…"   5               164MB     4 hours ago    Exited (143) 6 minutes ago   k3d-hydranet-mn-agent-0
+0082a7da776f   rancher/k3s:v1.37.2-k3s1         "/bin/k3d-entrypoint…"   5               92.5MB    4 hours ago    Exited (143) 6 minutes ago   k3d-hydranet-mn-server-0
+b0a96183bcca   0490750532fc                     "/bin/sh -c 'go mod …"   0               585MB     7 hours ago    Exited (0) 7 hours ago       friendly_euler
+b3e6468bcc95   0490750532fc                     "/bin/sh -c 'go mod …"   0               585MB     30 hours ago   Exited (0) 30 hours ago      flamboyant_kapitsa
+
+Local Volumes space usage:
+
+VOLUME NAME                                                        LINKS     SIZE
+500b6ee64f25a32343575ed355bdc0a08f5af15b4409ab5ca680979615497f32   1         1.495GB
+5a2bf37c07e2266916b0ea90aaf77302b1a6e7c36e7748902e8d15916e216f40   1         0B
+cb6fc20e35116c98c5c72a9e7169c50d8550a11e3782b059179b09be057a9f36   1         492.5kB
+0625330d3914d6a442ca477dcd0416aad20a26aad144d82fc55f196dc4b38792   1         33.23kB
+5e0588828203d91db31c1e1fe87dedf5e78d6699181d330435907ecc0ba01ece   1         8.748kB
+63694e402daf8ec23df3b761441bb23f6ac760b864c8785ad03b8349c20ba566   1         1.737GB
+8c256a09dcbe370bb6c7c2c21990b55542631bfa442782af13c808ba16d0587d   1         16.93kB
+k3d-hydranet-mn-images                                             3         0B
+2cf342b66858a2893ba935ee57508fbd9b362663bc369d7fef290a7ff0196312   1         329.4kB
+
+Build cache usage: 0B
+
+CACHE ID   CACHE TYPE   SIZE      CREATED   LAST USED   USAGE     SHARED

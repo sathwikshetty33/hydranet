@@ -1,0 +1,13 @@
+Listening for events on 2 CPUs with 64x4096 of shared memory
+Press Ctrl-C to quit
+CPU 01: [pre-xlate-fwd] cgroup_id: 12333 sock_cookie: 8372, dst [10.43.209.119]:8080 tcp 
+time=2026-12-08T06:48:57.362610613Z level=info msg="Initializing dissection cache..."
+Policy verdict log: flow 0x4103334a local EP ID 1874, remote ID 30148, proto 6, egress, action redirect, auth: disabled, match L4-Only, 10.42.0.77:54674 -> 10.42.0.167:8080 tcp SYN
+-> proxy port 19085 flow 0x4103334a , identity 46111->unknown state new ifindex 0 orig-ip 0.0.0.0: 10.42.0.77:54674 -> 10.42.0.167:8080 tcp SYN
+-> endpoint 1874 flow 0x44dd4e95 , identity 30148->46111 state reply ifindex lxc75915c8bc769 orig-ip 10.42.0.167: 10.42.0.167:8080 -> 10.42.0.77:54674 tcp SYN, ACK
+-> proxy port 19085 flow 0x4103334a , identity 46111->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.42.0.77:54674 -> 10.42.0.167:8080 tcp ACK
+-> proxy port 19085 flow 0x4103334a , identity 46111->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.42.0.77:54674 -> 10.42.0.167:8080 tcp ACK
+-> endpoint 1874 flow 0x44dd4e95 , identity 30148->46111 state reply ifindex lxc75915c8bc769 orig-ip 10.42.0.167: 10.42.0.167:8080 -> 10.42.0.77:54674 tcp ACK
+-> proxy port 19085 flow 0x4103334a , identity 46111->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.42.0.77:54674 -> 10.42.0.167:8080 tcp ACK, FIN
+-> endpoint 1874 flow 0x44dd4e95 , identity 30148->46111 state reply ifindex lxc75915c8bc769 orig-ip 10.42.0.167: 10.42.0.167:8080 -> 10.42.0.77:54674 tcp ACK, FIN
+-> proxy port 19085 flow 0x4103334a , identity 46111->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.42.0.77:54674 -> 10.42.0.167:8080 tcp ACK

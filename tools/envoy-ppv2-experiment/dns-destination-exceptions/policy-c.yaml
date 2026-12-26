@@ -1,0 +1,33 @@
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: hydranet-dns-experiment-c
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:io.kubernetes.pod.namespace: hydranet-dns-experiment
+      k8s:app: dns-experiment-client
+      k8s:hydranet.io/pod-id: dns-experiment-client
+  egress:
+  - toEndpoints:
+    - matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: NotIn
+        values: [kube-system]
+    toPorts:
+    - ports:
+      - {port: "53", protocol: TCP}
+      - {port: "8080", protocol: TCP}
+      - {port: "5432", protocol: TCP}
+      listener:
+        envoyConfig: {kind: CiliumClusterwideEnvoyConfig, name: hydranet-envoy}
+        name: hydranet-redirect
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: kube-system
+        k8s:k8s-app: kube-dns
+    toPorts:
+    - ports:
+      - {port: "53", protocol: TCP}
+      - {port: "53", protocol: UDP}
+  - toEntities: [world]

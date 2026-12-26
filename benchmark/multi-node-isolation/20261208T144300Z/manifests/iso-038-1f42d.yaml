@@ -1,0 +1,48 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: iso-038-1f42d
+  namespace: hydranet-mn-perf
+  labels:
+    bench-role: isolator
+    bench-trial: conc2-09-2
+spec:
+  nodeName: k3d-hydranet-mn-agent-0
+  restartPolicy: Never
+  containers:
+  - name: isolate
+    image: python:3.13-alpine
+    command:
+    - /opt/hydranet-multinode-bench/live-start
+    env:
+    - name: NODENAME
+      value: hydranet-bench-no-workload-node
+    - name: TARGET_NAMESPACE
+      value: hydranet-mn-perf
+    - name: TARGET_POD
+      value: src-038-1f42d
+    - name: START_AT
+      value: '2026-12-08T15:32:29.154454Z'
+    volumeMounts:
+    - name: binary
+      mountPath: /opt/hydranet-multinode-bench
+      readOnly: true
+    - name: tls
+      mountPath: /etc/hydranet/tls
+      readOnly: true
+    resources:
+      requests:
+        cpu: 10m
+        memory: 16Mi
+      limits:
+        cpu: 100m
+        memory: 64Mi
+  serviceAccountName: hydranet-bench
+  volumes:
+  - name: binary
+    hostPath:
+      path: /opt/hydranet-multinode-bench
+      type: Directory
+  - name: tls
+    secret:
+      secretName: webhook-tls

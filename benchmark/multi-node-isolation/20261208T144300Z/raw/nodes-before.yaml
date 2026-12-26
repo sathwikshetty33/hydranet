@@ -1,0 +1,290 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      alpha.kubernetes.io/provided-node-ip: 172.29.0.4
+      k3s.io/hostname: k3d-hydranet-mn-agent-0
+      k3s.io/internal-ip: 172.29.0.4
+      k3s.io/node-args: '["agent","--node-label","hydranet.io/role=worker"]'
+      k3s.io/node-config-hash: 5JNIEJ7FWEEJBV6SUNRP6RPAK7XQAU3BV5F7K6ZQ3Z5IRYJAAXVA====
+      k3s.io/node-env: '{"K3S_KUBECONFIG_OUTPUT":"/output/kubeconfig.yaml","K3S_TOKEN":"********","K3S_URL":"https://k3d-hydranet-mn-server-0:6443"}'
+      node.alpha.kubernetes.io/ttl: "0"
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2026-12-08T09:08:03Z"
+    finalizers:
+    - wrangler.cattle.io/node
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/instance-type: k3s
+      beta.kubernetes.io/os: linux
+      hydranet.io/role: worker
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: k3d-hydranet-mn-agent-0
+      kubernetes.io/os: linux
+      node.kubernetes.io/instance-type: k3s
+    name: k3d-hydranet-mn-agent-0
+    resourceVersion: "18124"
+    uid: 4bca8735-6a2d-4124-a985-b49133271513
+  spec:
+    podCIDR: 10.52.0.0/24
+    podCIDRs:
+    - 10.52.0.0/24
+    providerID: k3s://k3d-hydranet-mn-agent-0
+  status:
+    addresses:
+    - address: 172.29.0.4
+      type: InternalIP
+    - address: k3d-hydranet-mn-agent-0
+      type: Hostname
+    allocatable:
+      cpu: "2"
+      ephemeral-storage: "28580583812"
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 1677721Ki
+      pods: "110"
+    capacity:
+      cpu: "2"
+      ephemeral-storage: "30084825088"
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 1677721Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2026-12-08T09:10:08Z"
+      lastTransitionTime: "2026-12-08T09:10:08Z"
+      message: Cilium is running on this node
+      reason: CiliumIsUp
+      status: "False"
+      type: NetworkUnavailable
+    - lastHeartbeatTime: "2026-12-08T14:32:54Z"
+      lastTransitionTime: "2026-12-08T09:08:03Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2026-12-08T14:32:54Z"
+      lastTransitionTime: "2026-12-08T13:03:27Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2026-12-08T14:32:54Z"
+      lastTransitionTime: "2026-12-08T09:08:03Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2026-12-08T14:32:54Z"
+      lastTransitionTime: "2026-12-08T09:10:16Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    declaredFeatures:
+    - ExtendWebSocketsToKubelet
+    - InPlacePodLevelResourcesVerticalScaling
+    - InPlacePodVerticalScalingInitContainers
+    - RestartAllContainersOnContainerExits
+    features:
+      supplementalGroupsPolicy: true
+    images:
+    - names:
+      - quay.io/cilium/cilium@sha256:aa72499f075ad729947ea91b026218aceba24f1a8e4534bf36b8368c7c561526
+      sizeBytes: 256388327
+    - names:
+      - quay.io/cilium/cilium-envoy@sha256:bdef13043ebaa7b9dcd8e3a86be41080bb5369e017cd759a12daf89e2b8fafe7
+      sizeBytes: 86043588
+    - names:
+      - quay.io/cilium/operator-generic@sha256:c6e7de6665aa9701db86c4fe46828a75a0d167afe084a9ffb5bce34b2c4fa8c4
+      sizeBytes: 37084481
+    - names:
+      - docker.io/rancher/mirrored-metrics-server@sha256:d9862115e7c7881280d3d75ca26bda8ffc0fc213315979575bf23ce9826205c0
+      - docker.io/rancher/mirrored-metrics-server:v0.9.0
+      sizeBytes: 23258428
+    - names:
+      - docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+      - docker.io/library/python:3.13-alpine
+      sizeBytes: 16987736
+    - names:
+      - docker.io/rancher/mirrored-pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4
+      - docker.io/rancher/mirrored-pause:3.10.2
+      sizeBytes: 320805
+    nodeInfo:
+      architecture: amd64
+      bootID: ffe63eba-ad17-4016-b7af-da738ba97c6b
+      containerRuntimeVersion: containerd://2.3.7-k3s1
+      kernelVersion: 7.0.0-1020-azure
+      kubeProxyVersion: ""
+      kubeletVersion: v1.37.2+k3s1
+      machineID: ""
+      operatingSystem: linux
+      osImage: K3s v1.37.2+k3s1
+      runningInUserNamespace: false
+      systemUUID: 6e1ef8ec-810a-443e-bd3c-442ca5dc0f0b
+    runtimeHandlers:
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: ""
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: runc
+    - features:
+        recursiveReadOnlyMounts: false
+        userNamespaces: false
+      name: runhcs-wcow-process
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      alpha.kubernetes.io/provided-node-ip: 172.29.0.3
+      k3s.io/hostname: k3d-hydranet-mn-server-0
+      k3s.io/internal-ip: 172.29.0.3
+      k3s.io/node-args: '["server","--disable","traefik","--disable","servicelb","--disable-network-policy","--disable-kube-proxy","--cluster-cidr","10.52.0.0/16","--service-cidr","10.53.0.0/16","--flannel-backend","none","--node-label","hydranet.io/role=control-plane","--tls-san","127.0.0.1","--tls-san","k3d-hydranet-mn-serverlb"]'
+      k3s.io/node-config-hash: NBNNW7AE2CDZMDB3237OZXURO5LT6PE4UVKUBBSB6JPVRSFUMWTQ====
+      k3s.io/node-env: '{"K3S_KUBECONFIG_OUTPUT":"/output/kubeconfig.yaml","K3S_TOKEN":"********"}'
+      node.alpha.kubernetes.io/ttl: "0"
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2026-12-08T09:07:55Z"
+    finalizers:
+    - wrangler.cattle.io/node
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/instance-type: k3s
+      beta.kubernetes.io/os: linux
+      hydranet.io/role: control-plane
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: k3d-hydranet-mn-server-0
+      kubernetes.io/os: linux
+      node-role.kubernetes.io/control-plane: "true"
+      node.kubernetes.io/instance-type: k3s
+    name: k3d-hydranet-mn-server-0
+    resourceVersion: "18002"
+    uid: 7246293b-63f0-4628-89dc-b9edc5564b23
+  spec:
+    podCIDR: 10.52.1.0/24
+    podCIDRs:
+    - 10.52.1.0/24
+    providerID: k3s://k3d-hydranet-mn-server-0
+  status:
+    addresses:
+    - address: 172.29.0.3
+      type: InternalIP
+    - address: k3d-hydranet-mn-server-0
+      type: Hostname
+    allocatable:
+      cpu: "2"
+      ephemeral-storage: "28580583812"
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 2306867Ki
+      pods: "110"
+    capacity:
+      cpu: "2"
+      ephemeral-storage: "30084825088"
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 2306867Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2026-12-08T09:10:32Z"
+      lastTransitionTime: "2026-12-08T09:10:32Z"
+      message: Cilium is running on this node
+      reason: CiliumIsUp
+      status: "False"
+      type: NetworkUnavailable
+    - lastHeartbeatTime: "2026-12-08T14:30:51Z"
+      lastTransitionTime: "2026-12-08T09:07:55Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2026-12-08T14:30:51Z"
+      lastTransitionTime: "2026-12-08T09:07:55Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2026-12-08T14:30:51Z"
+      lastTransitionTime: "2026-12-08T09:07:55Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2026-12-08T14:30:51Z"
+      lastTransitionTime: "2026-12-08T09:10:39Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    declaredFeatures:
+    - ExtendWebSocketsToKubelet
+    - InPlacePodLevelResourcesVerticalScaling
+    - InPlacePodVerticalScalingInitContainers
+    - RestartAllContainersOnContainerExits
+    features:
+      supplementalGroupsPolicy: true
+    images:
+    - names:
+      - quay.io/cilium/cilium@sha256:aa72499f075ad729947ea91b026218aceba24f1a8e4534bf36b8368c7c561526
+      sizeBytes: 256388327
+    - names:
+      - quay.io/cilium/cilium-envoy@sha256:bdef13043ebaa7b9dcd8e3a86be41080bb5369e017cd759a12daf89e2b8fafe7
+      sizeBytes: 86043588
+    - names:
+      - quay.io/cilium/hubble-relay@sha256:d0b3f5b944adc4a79f82ac51bcdc2d723b734c2c97872d8551626ad48b3c5538
+      sizeBytes: 24398964
+    - names:
+      - docker.io/rancher/mirrored-coredns-coredns@sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286
+      - docker.io/rancher/mirrored-coredns-coredns:1.14.7
+      sizeBytes: 24261571
+    - names:
+      - docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+      - docker.io/library/python:3.13-alpine
+      sizeBytes: 16987736
+    - names:
+      - docker.io/rancher/local-path-provisioner@sha256:e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f
+      - docker.io/rancher/local-path-provisioner:v0.0.37
+      sizeBytes: 15066012
+    - names:
+      - docker.io/rancher/mirrored-pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4
+      - docker.io/rancher/mirrored-pause:3.10.2
+      sizeBytes: 320805
+    nodeInfo:
+      architecture: amd64
+      bootID: ffe63eba-ad17-4016-b7af-da738ba97c6b
+      containerRuntimeVersion: containerd://2.3.7-k3s1
+      kernelVersion: 7.0.0-1020-azure
+      kubeProxyVersion: ""
+      kubeletVersion: v1.37.2+k3s1
+      machineID: ""
+      operatingSystem: linux
+      osImage: K3s v1.37.2+k3s1
+      runningInUserNamespace: false
+      systemUUID: 6e1ef8ec-810a-443e-bd3c-442ca5dc0f0b
+    runtimeHandlers:
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: ""
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: runc
+    - features:
+        recursiveReadOnlyMounts: false
+        userNamespaces: false
+      name: runhcs-wcow-process
+kind: List
+metadata:
+  resourceVersion: ""

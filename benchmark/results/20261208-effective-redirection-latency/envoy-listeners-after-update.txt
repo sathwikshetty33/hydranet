@@ -1,0 +1,4 @@
+envoy-prometheus-metrics-listener::0.0.0.0:9964
+envoy-health-listener::127.0.0.1:9878
+/hydranet-envoy/hydranet-redirect::127.0.0.1:11304
+

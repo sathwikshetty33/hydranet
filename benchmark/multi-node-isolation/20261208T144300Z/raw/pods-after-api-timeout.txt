@@ -1,0 +1,5 @@
+NAME                    READY   STATUS      RESTARTS   AGE     IP            NODE                       NOMINATED NODE   READINESS GATES
+control-server          1/1     Running     0          54m     10.52.1.59    k3d-hydranet-mn-server-0   <none>           <none>
+control-worker          1/1     Running     0          54m     10.52.0.53    k3d-hydranet-mn-agent-0    <none>           <none>
+hydranet-start-policy   0/1     Completed   0          58m     10.52.1.171   k3d-hydranet-mn-server-0   <none>           <none>
+src-041-3b11e           1/1     Running     0          2m33s   10.52.1.240   k3d-hydranet-mn-server-0   <none>           <none>

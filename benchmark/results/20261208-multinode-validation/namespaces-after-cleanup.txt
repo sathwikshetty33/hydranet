@@ -1,0 +1,3 @@
+Error from server (NotFound): namespaces "hydranet-live-wiring" not found
+Error from server (NotFound): namespaces "hydranet-envoy-test" not found
+Error from server (NotFound): namespaces "hydranet-multinode-test" not found

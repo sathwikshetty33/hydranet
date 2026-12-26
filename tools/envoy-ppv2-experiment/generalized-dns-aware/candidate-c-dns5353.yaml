@@ -1,0 +1,21 @@
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: hydranet-generalized-dns-c-dns5353
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:io.kubernetes.pod.namespace: hydranet-generalized-dns-test
+      k8s:hydranet.io/pod-id: generalized-dns-source
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: hydranet-generalized-dns-test
+        k8s:app: dns5353
+    toPorts:
+    - ports:
+      - {port: "5353", protocol: UDP}
+      - {port: "5353", protocol: TCP}
+      rules:
+        dns:
+        - matchName: nonstandard.test
