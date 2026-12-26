@@ -44,6 +44,8 @@ type Settings struct {
 	ServerVersion string                   `json:"server_version"` // default 16.4
 	Tables        map[string]sqldata.Table `json:"tables"`
 	Queries       []sqldata.Query          `json:"queries"` // answers to exact queries
+	// Writable accepts changes of the tables. They last until the connection ends.
+	Writable bool `json:"writable"`
 }
 
 type Handler struct {
@@ -63,6 +65,7 @@ func New(raw json.RawMessage) (protocolhandler.StreamHandler, error) {
 	if err != nil {
 		return nil, fmt.Errorf("postgres settings: %w", err)
 	}
+	data.Writable = s.Writable
 	return &Handler{settings: s, data: data}, nil
 }
 
@@ -71,7 +74,7 @@ func (h *Handler) Protocol() string { return "postgres" }
 func (h *Handler) Handle(_ context.Context, session protocolhandler.StreamSession) error {
 	c := &conn{
 		handler: h, session: session, reader: bufio.NewReader(session.Conn), writer: bufio.NewWriter(session.Conn),
-		status: 'I', statements: make(map[string]statement), portals: make(map[string]portal),
+		data: h.data, status: 'I', statements: make(map[string]statement), portals: make(map[string]portal),
 	}
 	ok, err := c.login()
 	if ok && err == nil {
@@ -114,7 +117,9 @@ type conn struct {
 	reader     *bufio.Reader
 	writer     *bufio.Writer
 	sql        sqldata.Session
-	status     byte // transaction: I idle, T open, E failed
+	data       *sqldata.Data // replaced by every change
+	before     *sqldata.Data // for ROLLBACK, nil outside of a transaction
+	status     byte          // transaction: I idle, T open, E failed
 	statements map[string]statement
 	portals    map[string]portal
 	prepared   int  // bytes
@@ -291,7 +296,7 @@ func (c *conn) extended(kind byte, body []byte) {
 		if first[0] == 'S' {
 			c.send('t', parameterTypes(described.query))
 		}
-		if result, _ := c.result(described); len(result.Columns) > 0 {
+		if result, _, _ := c.result(described); len(result.Columns) > 0 {
 			c.describe(result, described)
 		} else {
 			c.send('n', nil) // no columns
@@ -325,35 +330,45 @@ type result struct {
 	status byte // transaction status afterwards, 0: unchanged
 }
 
-// result finds the answer to a query without logging it.
-func (c *conn) result(p portal) (result, error) {
+// result finds the answer to a query and the data afterwards, without a change of c.
+func (c *conn) result(p portal) (result, *sqldata.Data, error) {
 	query := p.query
 	word, _, _ := strings.Cut(sqldata.Normalize(query), " ")
 	switch word {
 	case "":
-		return result{}, nil
+		return result{}, nil, nil
 	case "begin", "start":
-		return result{tag: "BEGIN", status: 'T'}, nil
+		return result{tag: "BEGIN", status: 'T'}, nil, nil
 	case "commit", "end":
-		return result{tag: "COMMIT", status: 'I'}, nil
+		return result{tag: "COMMIT", status: 'I'}, nil, nil
 	case "savepoint", "release":
-		return result{tag: strings.ToUpper(word)}, nil
+		return result{tag: strings.ToUpper(word)}, nil, nil
 	case "rollback", "abort":
 		if strings.Contains(sqldata.Normalize(query), " to ") { // a savepoint
-			return result{tag: "ROLLBACK", status: 'T'}, nil
+			return result{tag: "ROLLBACK", status: 'T'}, nil, nil
 		}
-		return result{tag: "ROLLBACK", status: 'I'}, nil
+		return result{tag: "ROLLBACK", status: 'I'}, nil, nil
 	case "set", "reset", "discard", "deallocate":
-		return result{tag: strings.ToUpper(word)}, nil
+		return result{tag: strings.ToUpper(word)}, nil, nil
 	}
-	table, err := c.handler.data.Answer(query, p.parameters, c.sql)
-	return result{Table: table, tag: fmt.Sprintf("SELECT %d", len(table.Rows))}, err
+	data := c.data.Clone()
+	answer, err := data.Answer(query, p.parameters, c.sql)
+	tag := strings.ToUpper(answer.Action)
+	switch answer.Action {
+	case "select":
+		tag = fmt.Sprintf("SELECT %d", len(answer.Rows))
+	case "insert":
+		tag = fmt.Sprintf("INSERT 0 %d", answer.Affected)
+	case "update", "delete":
+		tag = fmt.Sprintf("%s %d", tag, answer.Affected)
+	}
+	return result{Table: answer.Table, tag: tag}, data, err
 }
 
 // lookup finds the answer to a query and logs it, or sends an error.
 func (c *conn) lookup(p portal) (result, bool) {
-	r, err := c.result(p)
-	redacted := c.handler.data.Redact(p.query)
+	r, data, err := c.result(p)
+	redacted := c.data.Redact(p.query)
 	if c.status == 'E' && r.tag != "ROLLBACK" && r.tag != "COMMIT" {
 		c.session.Observed(redacted, "error")
 		c.statementError("25P02", "current transaction is aborted, commands ignored until end of transaction block")
@@ -366,6 +381,12 @@ func (c *conn) lookup(p portal) (result, bool) {
 			c.statementError("42P01", fmt.Sprintf("relation %q does not exist", refused.Object))
 		case refused.Kind == sqldata.NoColumn:
 			c.statementError("42703", fmt.Sprintf("column %q does not exist", refused.Object))
+		case refused.Kind == sqldata.Exists:
+			c.statementError("42P07", fmt.Sprintf("relation %q already exists", refused.Object))
+		case refused.Kind == sqldata.BadValue:
+			c.statementError("22P02", fmt.Sprintf("invalid input syntax for type %s: %q", typeNames[refused.Type], refused.Object))
+		case refused.Kind == sqldata.Full:
+			c.statementError("53100", "could not extend file: No space left on device")
 		case refused.Object != "":
 			c.statementError("42501", "permission denied for table "+refused.Object)
 		default:
@@ -374,6 +395,20 @@ func (c *conn) lookup(p portal) (result, bool) {
 		return r, false
 	}
 	c.session.Observed(redacted, "ok")
+	if c.status == 'E' && r.tag == "COMMIT" {
+		r.tag = "ROLLBACK"
+	}
+	switch {
+	case r.status == 'T' && c.status == 'I':
+		c.before = c.data
+	case r.status == 'I':
+		if r.tag == "ROLLBACK" && c.before != nil {
+			c.data = c.before
+		}
+		c.before = nil
+	case data != nil:
+		c.data = data
+	}
 	if r.status != 0 {
 		c.status = r.status
 	}

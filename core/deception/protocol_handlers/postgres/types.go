@@ -17,6 +17,10 @@ var columnTypes = map[sqldata.Type]struct{ oid, size int }{
 
 var epoch = time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)
 
+var typeNames = map[sqldata.Type]string{
+	sqldata.Int: "integer", sqldata.Numeric: "numeric", sqldata.Timestamp: "timestamp", sqldata.Bool: "boolean",
+}
+
 // inBinary writes a value in the binary format, which some drivers ask for. Profiles only
 // hold values that fit their type.
 func inBinary(t sqldata.Type, value string) []byte {

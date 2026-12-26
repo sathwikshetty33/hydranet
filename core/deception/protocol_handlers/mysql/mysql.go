@@ -13,6 +13,7 @@ import (
 	"fmt"
 	"io"
 	"math"
+	"regexp"
 	"strconv"
 	"strings"
 	"time"
@@ -49,6 +50,8 @@ type Settings struct {
 	ServerVersion string                   `json:"server_version"` // default a MariaDB 11.4
 	Tables        map[string]sqldata.Table `json:"tables"`
 	Queries       []sqldata.Query          `json:"queries"` // answers to exact queries
+	// Writable accepts changes of the tables. They last until the connection ends.
+	Writable bool `json:"writable"`
 }
 
 type Handler struct {
@@ -68,15 +71,18 @@ func New(raw json.RawMessage) (protocolhandler.StreamHandler, error) {
 	if err != nil {
 		return nil, fmt.Errorf("mysql settings: %w", err)
 	}
+	data.Writable = s.Writable
 	return &Handler{settings: s, data: data}, nil
 }
+
+var autocommit = regexp.MustCompile(`(?i)autocommit\s*=\s*(\w+)`)
 
 func (h *Handler) Protocol() string { return "mysql" }
 
 func (h *Handler) Handle(_ context.Context, session protocolhandler.StreamSession) error {
 	c := &conn{
 		handler: h, session: session, reader: bufio.NewReader(session.Conn), writer: bufio.NewWriter(session.Conn),
-		status: statusAutocommit, statements: make(map[uint32]string),
+		data: h.data, committed: h.data, status: statusAutocommit, statements: make(map[uint32]string),
 		sql: sqldata.Session{Database: h.settings.Database, Version: h.settings.ServerVersion},
 	}
 	ok, err := c.login()
@@ -100,6 +106,8 @@ type conn struct {
 	sequence   byte
 	status     int
 	sql        sqldata.Session
+	data       *sqldata.Data // replaced by every change
+	committed  *sqldata.Data // for ROLLBACK
 	statements map[uint32]string
 	prepared   int // bytes
 	lastID     uint32
@@ -290,14 +298,30 @@ func (c *conn) query(query string, parameters []*string, binaryRows bool) {
 		return
 	}
 	switch words[0] {
-	case "set", "begin", "start", "commit", "rollback":
+	case "set", "begin", "start", "commit", "rollback", "savepoint", "release":
 		switch words[0] {
 		case "begin", "start":
+			c.committed = c.data
 			c.status |= statusInTransaction
-		case "commit", "rollback":
+		case "commit":
+			c.committed = c.data
 			c.status &^= statusInTransaction
+		case "rollback":
+			if !strings.Contains(strings.Join(words, " "), " to ") { // a savepoint
+				c.data = c.committed
+				c.status &^= statusInTransaction
+			}
+		case "set":
+			if m := autocommit.FindStringSubmatch(query); m != nil {
+				if on := m[1] == "1" || strings.EqualFold(m[1], "on"); on {
+					c.committed = c.data
+					c.status |= statusAutocommit
+				} else {
+					c.status &^= statusAutocommit
+				}
+			}
 		}
-		c.session.Observed(c.handler.data.Redact(query), "ok")
+		c.session.Observed(c.data.Redact(query), "ok")
 		c.ok()
 		return
 	case "use":
@@ -306,6 +330,10 @@ func (c *conn) query(query string, parameters []*string, binaryRows bool) {
 	}
 	table, ok := c.answer(query, parameters)
 	if !ok {
+		return
+	}
+	if len(table.Columns) == 0 {
+		c.done(table.Affected, table.LastID)
 		return
 	}
 	c.send(lenencInt(len(table.Columns)))
@@ -336,10 +364,15 @@ func (c *conn) query(query string, parameters []*string, binaryRows bool) {
 }
 
 // answer finds the rows of a query and logs it, or sends an error.
-func (c *conn) answer(query string, parameters []*string) (sqldata.Table, bool) {
-	table, err := c.handler.data.Answer(query, parameters, c.sql)
-	redacted := c.handler.data.Redact(query)
-	if err == nil && len(table.Columns) > 0 {
+func (c *conn) answer(query string, parameters []*string) (sqldata.Result, bool) {
+	data := c.data.Clone()
+	table, err := data.Answer(query, parameters, c.sql)
+	redacted := c.data.Redact(query)
+	if err == nil && (len(table.Columns) > 0 || table.Action != "select") {
+		c.data = data
+		if c.status == statusAutocommit { // and no open transaction
+			c.committed = data
+		}
 		c.session.Observed(redacted, "ok")
 		return table, true
 	}
@@ -355,6 +388,12 @@ func (c *conn) answer(query string, parameters []*string) (sqldata.Table, bool) 
 		c.fail(1146, "42S02", fmt.Sprintf("Table '%s' doesn't exist", name))
 	case refused.Kind == sqldata.NoColumn:
 		c.fail(1054, "42S22", fmt.Sprintf("Unknown column '%s' in 'SELECT'", refused.Object))
+	case refused.Kind == sqldata.Exists:
+		c.fail(1050, "42S01", fmt.Sprintf("Table '%s' already exists", refused.Object))
+	case refused.Kind == sqldata.BadValue:
+		c.fail(1366, "22007", fmt.Sprintf("Incorrect value: '%s'", refused.Object))
+	case refused.Kind == sqldata.Full:
+		c.fail(1114, "HY000", "The table is full")
 	case refused.Object != "":
 		database, table, ok := strings.Cut(refused.Object, ".")
 		if !ok {
@@ -370,7 +409,7 @@ func (c *conn) answer(query string, parameters []*string) (sqldata.Table, bool) 
 
 // parameters counts the ? outside of strings.
 func (c *conn) parameters(query string) int {
-	return min(strings.Count(strings.ReplaceAll(c.handler.data.Redact(query), "'?'", ""), "?"), 1<<16-1)
+	return min(strings.Count(strings.ReplaceAll(c.data.Redact(query), "'?'", ""), "?"), 1<<16-1)
 }
 
 func (c *conn) prepare(query string) {
@@ -383,7 +422,7 @@ func (c *conn) prepare(query string) {
 	parameters := c.parameters(query)
 	packet := binary.LittleEndian.AppendUint32([]byte{0}, c.lastID)
 	var columns []sqldata.Column
-	if table, err := c.handler.data.Answer(query, nil, c.sql); err == nil {
+	if table, err := c.data.Clone().Answer(query, nil, c.sql); err == nil {
 		columns = table.Columns
 	}
 	packet = binary.LittleEndian.AppendUint16(packet, uint16(len(columns)))
@@ -417,7 +456,13 @@ func (c *conn) column(column sqldata.Column) []byte {
 	return append(p, columnTypes[column.Type], 0, 0, decimals, 0, 0)
 }
 
-func (c *conn) ok() { c.send([]byte{0, 0, 0, byte(c.status), 0, 0, 0}) }
+func (c *conn) ok() { c.done(0, 0) }
+
+// done says that a statement without rows succeeded.
+func (c *conn) done(affected, lastID int) {
+	packet := append(append([]byte{0}, lenencInt(affected)...), lenencInt(lastID)...)
+	c.send(append(packet, byte(c.status), 0, 0, 0))
+}
 
 func (c *conn) eof() { c.send([]byte{0xfe, 0, 0, byte(c.status), 0}) }
 

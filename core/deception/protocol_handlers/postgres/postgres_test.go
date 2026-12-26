@@ -105,6 +105,25 @@ func TestSavepoint(t *testing.T) {
 	}
 }
 
+func TestChangesLastForTheSession(t *testing.T) {
+	const settings = `{"writable": true, "tables": {"t": {"columns": ["id int", "a"], "rows": [["1", "x"]]}}}`
+	in := login
+	for _, q := range []string{"INSERT INTO t (a) VALUES ('first')", "BEGIN", "DELETE FROM t", "ROLLBACK", "SELECT a FROM t WHERE id = 2"} {
+		in += message('Q', q+"\x00")
+	}
+	in += message('P', "\x00INSERT INTO t (a) VALUES ('second') RETURNING id\x00\x00\x00") + message('B', "\x00\x00\x00\x00\x00\x00\x00\x00") +
+		message('D', "P\x00") + message('E', "\x00\x00\x00\x00\x00") + message('S') + message('Q', "SELECT count(*) FROM t\x00")
+	kinds, text, _ := talk(t, settings, in+bye)
+	if kinds != "RRZI"+"CZI"+"CZT"+"CZT"+"CZI"+"TDCZI"+"12TDCZI"+"TDCZI" {
+		t.Error(kinds)
+	}
+	for _, want := range []string{"INSERT 0 1\x00", "DELETE 2\x00", "\x00\x05first", "\x00\x00\x00\x013"} { // three rows, so Describe did not insert
+		if !strings.Contains(text, want) {
+			t.Errorf("no %q in %q", want, text)
+		}
+	}
+}
+
 func TestExtendedQueries(t *testing.T) {
 	sync := message('S')
 	run := func(query string) string {

@@ -12,6 +12,7 @@ func data(t testing.TB, dialect Dialect) *Data {
 	d, err := New(dialect, []Query{{"SELECT  special;", Table{texts("x"), [][]string{{"1"}}}}}, map[string]Table{
 		"users":  {[]Column{{"id", Int}, {"email", Text}}, [][]string{{"1", "ann@example.com"}, {"2", "bob@example.com"}, {"3", "it's"}}},
 		"orders": {texts("id"), nil},
+		"posts":  {[]Column{{"author", Int}, {"title", Text}}, [][]string{{"1", "a"}, {"1", "b"}}},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -37,18 +38,18 @@ func TestAnswer(t *testing.T) {
 		{Postgres, "select count(*) from users", "count|3"},
 		{Postgres, "SELECT version(), current_user, 1, 'a' AS b", "version,current_user,?column?,b|PostgreSQL 9 on x86_64-pc-linux-musl, compiled by gcc, 64-bit,app,1,a"},
 		{Postgres, "select pg_catalog.version()", "version|PostgreSQL 9 on x86_64-pc-linux-musl, compiled by gcc, 64-bit"},
-		{Postgres, "select table_name from information_schema.tables where table_schema = 'public'", "table_name|orders|users"},
+		{Postgres, "select table_name from information_schema.tables where table_schema = 'public'", "table_name|orders|posts|users"},
 		{Postgres, "select datname from pg_database", "datname|postgres|shop"},
 		{Postgres, "select column_name from information_schema.columns where table_name='users'", "column_name|id|email"},
 		{Postgres, "SELECT n.nspname as \"Schema\",\n c.relname as \"Name\", CASE c.relkind WHEN 'r' THEN 'table' END as \"Type\",\n pg_catalog.pg_get_userbyid(c.relowner) as \"Owner\"\nFROM pg_catalog.pg_class c\n LEFT JOIN x",
-			"Schema,Name,Type,Owner|public,orders,table,app|public,users,table,app"},
+			"Schema,Name,Type,Owner|public,orders,table,app|public,posts,table,app|public,users,table,app"},
 		{MySQL, "select @@version_comment limit 1", "@@version_comment|MySQL Community Server - GPL"},
 		{MySQL, "SELECT @@SESSION.sql_mode", "@@SESSION.sql_mode|STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION"},
 		{MySQL, "SELECT DATABASE()", "DATABASE()|shop"},
 		{MySQL, "SELECT `id` FROM `shop`.`users` WHERE `email` = \"bob@example.com\"", "id|2"},
 		{MySQL, "select id from users limit 1, 5", "id|2|3"},
-		{MySQL, "SHOW FULL TABLES", "Tables_in_shop,Table_type|orders,BASE TABLE|users,BASE TABLE"},
-		{MySQL, "show tables", "Tables_in_shop|orders|users"},
+		{MySQL, "SHOW FULL TABLES", "Tables_in_shop,Table_type|orders,BASE TABLE|posts,BASE TABLE|users,BASE TABLE"},
+		{MySQL, "show tables", "Tables_in_shop|orders|posts|users"},
 		{MySQL, "SHOW VARIABLES LIKE '%version%'", "Variable_name,Value|version,9|version_comment,MySQL Community Server - GPL"},
 		{MySQL, "SHOW CREATE TABLE `orders`", "Table,Create Table|orders,CREATE TABLE `orders` (\n  `id` varchar(255) DEFAULT NULL\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"},
 		{Postgres, "show transaction isolation level", "transaction_isolation|read committed"},
@@ -61,7 +62,16 @@ func TestAnswer(t *testing.T) {
 		{Postgres, "select nothing from users", "2 nothing"},
 		{Postgres, "select pg_read_file('/etc/passwd')", "0 "},
 		{Postgres, "select id from users union select 1", "0 users"},
-		{Postgres, "select id from users, orders", "0 users"},
+		{Postgres, "select id from users group by id", "0 users"},
+		{Postgres, "select u.id, email from users u, orders o where o.id = u.id", "id,email"},
+		{Postgres, "select u.id, p.title from users u left join posts p on p.author = u.id order by p.title desc, u.id limit 3", "id,title|1,b|1,a|2,"},
+		{Postgres, "select count(*) from users u join posts on posts.author = u.id where u.id <> 7", "count|2"},
+		{MySQL, "SELECT p.* FROM `posts` AS p INNER JOIN `users` ON (p.author = users.ID) WHERE title LIKE 'A%'", "author,title|1,a"},
+		{Postgres, "select id from users where id >= 2 and email not like 'b%' and id is not null", "id|3"},
+		{Postgres, "select id from users where id not in (1, 2)", "id|3"},
+		{Postgres, "select id from users where email ilike '%IT%'", "id|3"},
+		{Postgres, "select id from users where email like '%IT%'", "id"},
+		{Postgres, "select email from users order by 1 desc limit 1", "email|it's"},
 		{Postgres, "DROP TABLE users", "0 users"},
 		{Postgres, "insert into users values (1)", "0 users"},
 		{Postgres, "COPY x FROM PROGRAM 'id'", "0 x"},
@@ -109,6 +119,53 @@ func TestParameters(t *testing.T) {
 	}
 }
 
+func TestWrites(t *testing.T) {
+	original := data(t, Postgres)
+	original.Writable = true
+	d := original.Clone()
+	run := func(query string) string {
+		r, err := d.Answer(query, nil, Session{Database: "shop"})
+		if refused := (&Error{}); errors.As(err, &refused) {
+			return fmt.Sprintf("%d %s", refused.Kind, refused.Object)
+		}
+		return fmt.Sprintf("%s %d %d %v", r.Action, r.Affected, r.LastID, r.Rows)
+	}
+	for _, c := range [][2]string{
+		{"INSERT INTO users (email) VALUES ('new'), ('newer') RETURNING users.id", "insert 2 4 [[4] [5]]"},
+		{"UPDATE users SET email = 'x''y' WHERE id > 3 AND email LIKE 'new%'", "update 2 0 []"},
+		{"SELECT email FROM users WHERE id = 5", "select 0 0 [[x'y]]"},
+		{"DELETE FROM public.users WHERE id = 1", "delete 1 0 []"},
+		{"DELETE FROM users WHERE id = 1 OR 1 = 1", "0 users"},
+		{"UPDATE users SET id = id + 1", "0 users"},
+		{"INSERT INTO users VALUES ('abc', 'x')", "4 abc"},
+		{"INSERT INTO users (nothing) VALUES (1)", "2 nothing"},
+		{"CREATE TABLE IF NOT EXISTS note (id SERIAL PRIMARY KEY, amount NUMERIC(10, 2), text VARCHAR(20), UNIQUE (id))", "create table 0 0 []"},
+		{"INSERT INTO note VALUES (DEFAULT, -1.50, NULL)", "insert 1 1 []"},
+		{"SELECT * FROM note", "select 0 0 [[1 -1.50 ]]"},
+		{"CREATE TABLE note (a text)", "3 note"},
+		{"DROP TABLE orders", "drop table 0 0 []"},
+		{"SELECT * FROM orders", "1 orders"},
+		{"TRUNCATE users", "truncate table 0 0 []"},
+		{"SELECT count(*) FROM users", "select 0 0 [[0]]"},
+		{"DROP DATABASE shop", "0 "},
+		{"DELETE FROM information_schema.tables", "0 information_schema.tables"},
+	} {
+		if got := run(c[0]); got != c[1] {
+			t.Errorf("%s\n got %s\nwant %s", c[0], got, c[1])
+		}
+	}
+	if r, _ := original.Answer("SELECT count(*) FROM users", nil, Session{}); r.Rows[0][0] != "3" {
+		t.Errorf("another session sees the changes: %v", r.Rows)
+	}
+	run("CREATE TABLE big (a text)")
+	for range 10 {
+		run("INSERT INTO big VALUES ('" + strings.Repeat("x", 50000) + "')")
+	}
+	if got := run("INSERT INTO big VALUES ('" + strings.Repeat("x", 50000) + "')"); got != "5 big" {
+		t.Errorf("no limit: %s", got)
+	}
+}
+
 func TestRedact(t *testing.T) {
 	for query, want := range map[string]string{
 		`select 'it\'s s3cret', "s3cret"`: "select '?', '?'", `select 's3cret`: "select '?'", `x = 's3cret\`: "x = '?'",
@@ -131,13 +188,15 @@ func TestNewRejects(t *testing.T) {
 }
 
 func FuzzAnswer(f *testing.F) {
-	for _, q := range []string{"select * from users where a = 'x' limit 1", "show columns from `a`.b", "select (((", "update", "select @@x as", ""} {
+	for _, q := range []string{"select * from users where a = 'x' limit 1", "show columns from `a`.b", "select (((", "update", "select @@x as", "", "insert into users values (1, 'a')", "update users set id = 1 where id in (1) returning *",
+		"create table a (b int, c text)", "select * from users u left join posts p on u.id = p.author where (u.id < 3) order by 1 desc"} {
 		f.Add(q)
 	}
 	d := [2]*Data{data(f, Postgres), data(f, MySQL)}
+	d[0].Writable, d[1].Writable = true, true
 	f.Fuzz(func(t *testing.T, query string) {
 		for _, d := range d {
-			table, err := d.Answer(query, []*string{&query, nil}, Session{"app", "shop", "9"})
+			table, err := d.Clone().Answer(query, []*string{&query, nil}, Session{"app", "shop", "9"})
 			if err == nil && table.check() != nil {
 				t.Errorf("%q: uneven rows", query)
 			}

@@ -1,6 +1,7 @@
 // Package sqldata answers SQL queries from made-up tables, for the database handlers. It
-// understands simple SELECTs on one table and the usual questions about the server. Every
-// other statement is refused, as if the role could only read.
+// understands simple SELECTs, also on joined tables, the usual questions about the server
+// and, if the data is writable, simple changes. Every other statement is refused, as if the
+// role had no right to it.
 package sqldata
 
 import (
@@ -42,18 +43,34 @@ const (
 	Denied Kind = iota
 	NoTable
 	NoColumn
+	Exists   // the table to create
+	BadValue // for the type of its column
+	Full     // the session wrote too much
 )
 
 // Error is a refused query. Object is the table or column, Action the first word.
 type Error struct {
 	Kind           Kind
 	Object, Action string
+	Type           Type // for BadValue
 }
 
 func (e *Error) Error() string { return fmt.Sprintf("%s refused: %s", e.Action, e.Object) }
 
+// Result is the answer to a statement. Action is its kind, such as select or insert; the
+// table is empty for changes without RETURNING.
+type Result struct {
+	Table
+	Action   string
+	Affected int
+	LastID   int // the first new number of an INSERT
+}
+
 // Data is the content of a made-up database.
 type Data struct {
+	Writable bool // refuse changes if false; the handler gives every session a Clone
+
+	stored  int // bytes that the session wrote
 	dialect Dialect
 	queries map[string]Table
 	tables  map[string]Table
@@ -114,11 +131,11 @@ func (d *Data) Redact(query string) string {
 }
 
 // Answer finds the rows of a query, or returns an *Error. The parameters replace $1 or ? of
-// a prepared statement; nil is a value that the handler cannot read.
-func (d *Data) Answer(query string, parameters []*string, s Session) (Table, error) {
-	key := Normalize(query)
-	if t, ok := d.queries[key]; ok {
-		return t, nil
+// a prepared statement; nil is a value that the handler cannot read. A statement that
+// changes the data does so even if it fails, so handlers run it on a Clone.
+func (d *Data) Answer(query string, parameters []*string, s Session) (Result, error) {
+	if t, ok := d.queries[Normalize(query)]; ok {
+		return Result{Table: t, Action: "select"}, nil
 	}
 	p := &parser{tokens: tokens[d.dialect].FindAllString(query, -1), dialect: d.dialect}
 	p.fill(parameters)
@@ -126,6 +143,21 @@ func (d *Data) Answer(query string, parameters []*string, s Session) (Table, err
 		p.tokens = p.tokens[:len(p.tokens)-1]
 	}
 	action := strings.ToLower(p.next())
+	if slices.Contains([]string{"insert", "replace", "update", "delete", "create", "drop", "truncate"}, action) {
+		if d.Writable {
+			before := p.tokens
+			if result, err, ok := d.write(p, action, s); ok {
+				return result, err
+			}
+			p.tokens = before
+		}
+		return Result{}, refuse(p, action)
+	}
+	table, err := d.read(p, action, query, s)
+	return Result{Table: table, Action: "select"}, err
+}
+
+func (d *Data) read(p *parser, action, query string, s Session) (Table, error) {
 	switch {
 	case action == "select":
 		if t, ok := d.psqlList(query, s); ok {
@@ -141,18 +173,25 @@ func (d *Data) Answer(query string, parameters []*string, s Session) (Table, err
 		}
 		return Table{}, &Error{Kind: Denied, Action: action}
 	}
-	// The table of INSERT INTO t, DELETE FROM t, UPDATE t, DROP TABLE t and so on.
+	return Table{}, refuse(p, action)
+}
+
+// refuse finds the table of INSERT INTO t, DELETE FROM t, UPDATE t, DROP TABLE t and so on.
+func refuse(p *parser, action string) *Error {
 	refused := &Error{Kind: Denied, Action: action}
+	if action == "create" || action == "drop" && !strings.EqualFold(p.peek(), "table") {
+		return refused
+	}
 	for !p.done() {
 		if p.accept("into") || p.accept("from") || p.accept("table") || p.accept("only") {
 			continue
 		}
-		if name, ok := p.name(); ok && (action != "create") {
+		if name, ok := p.name(); ok {
 			refused.Object = name
 		}
 		break
 	}
-	return Table{}, refused
+	return refused
 }
 
 func postgresSettings(s Session) map[string]string {
@@ -336,8 +375,12 @@ func (d *Data) show(p *parser, action string, s Session) (Table, error) {
 		case "warnings", "errors":
 			return Table{Columns: texts("Level", "Code", "Message")}, nil
 		case "grants":
+			rights := "SELECT"
+			if d.Writable {
+				rights = "ALL PRIVILEGES"
+			}
 			return Table{Columns: texts("Grants for " + s.User + "@%"),
-				Rows: [][]string{{fmt.Sprintf("GRANT SELECT ON `%s`.* TO `%s`@`%%`", s.Database, s.User)}}}, nil
+				Rows: [][]string{{fmt.Sprintf("GRANT "+rights+" ON `%s`.* TO `%s`@`%%`", s.Database, s.User)}}}, nil
 		default:
 			return Table{}, &Error{Kind: Denied, Action: action}
 		}

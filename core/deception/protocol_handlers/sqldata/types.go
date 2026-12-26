@@ -67,6 +67,28 @@ func (c Column) check(value string) error {
 	return err
 }
 
+// convert writes a value of a query like the values of a profile.
+func (c Column) convert(value string) (string, error) {
+	switch {
+	case c.Type == Bool:
+		if v, ok := map[string]string{"1": "t", "0": "f", "true": "t", "false": "f"}[strings.ToLower(value)]; ok {
+			value = v
+		}
+	case c.Type == Timestamp:
+		for _, layout := range []string{"2006-01-02 15:04:05.999999999Z07:00", "2006-01-02T15:04:05.999999999Z07:00", "2006-01-02 15:04:05.999999999-07",
+			"2006-01-02 15:04:05.999999999", "2006-01-02T15:04:05.999999999", "2006-01-02"} {
+			if t, err := time.Parse(layout, value); err == nil {
+				value = t.UTC().Format(TimeLayout)
+				break
+			}
+		}
+	}
+	if err := c.check(value); err != nil || c.Null(value) {
+		return "", &Error{Kind: BadValue, Object: value, Type: c.Type}
+	}
+	return value, nil
+}
+
 // texts are columns without a type.
 func texts(names ...string) []Column {
 	var columns []Column

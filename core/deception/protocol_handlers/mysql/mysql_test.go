@@ -95,6 +95,22 @@ func TestQueries(t *testing.T) {
 	}
 }
 
+func TestChangesAndRollback(t *testing.T) {
+	in := login("app", "x", "shop", nativePassword)
+	for _, q := range []string{"SET autocommit=0", "INSERT INTO users (name) VALUES ('eve')", "COMMIT", "DELETE FROM users", "ROLLBACK", "SELECT count(*) FROM users"} {
+		in += packet(0, "\x03"+q)
+	}
+	settings := strings.Replace(shop, `"database"`, `"writable": true, "database"`, 1)
+	settings = strings.Replace(settings, `"id"`, `"id int"`, 1)
+	answers, _ := talk(t, settings, in+packet(0, "\x01"))
+	if insert := answers[3]; insert[:3] != "\x00\x01\x03" { // one row, number 3
+		t.Errorf("insert %q", insert)
+	}
+	if row := answers[len(answers)-2]; row != "\x013" {
+		t.Errorf("count %q", row)
+	}
+}
+
 func TestPreparedStatement(t *testing.T) {
 	in := login("app", "x", "shop", nativePassword) + packet(0, "\x16SELECT name FROM users WHERE id = ? AND name <> 'a?'") +
 		packet(0, "\x17\x01\x00\x00\x00\x00\x01\x00\x00\x00") + packet(0, "\x19\x01\x00\x00\x00") + packet(0, "\x17\x01\x00\x00\x00") + packet(0, "\x17") + packet(0, "\x01")

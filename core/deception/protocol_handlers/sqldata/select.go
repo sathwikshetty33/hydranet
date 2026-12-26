@@ -1,108 +1,19 @@
 package sqldata
 
 import (
+	"cmp"
 	"regexp"
 	"slices"
 	"strconv"
 	"strings"
 )
 
-// Words, quoted names, strings, parameters, numbers and single signs.
-var tokens = map[Dialect]*regexp.Regexp{
-	Postgres: regexp.MustCompile(`'(?:[^']|'')*'|"[^"]*"|\$\d+|[\pL_][\pL\pN_$]*|\d+(?:\.\d+)?|::|\S`),
-	MySQL:    regexp.MustCompile("'(?:[^'\\\\]|''|\\\\[\\s\\S])*'|\"(?:[^\"\\\\]|\"\"|\\\\[\\s\\S])*\"|`[^`]*`|@@[\\w.]+|[\\pL_][\\pL\\pN_$]*|\\d+(?:\\.\\d+)?|\\S"),
-}
-
-type parser struct {
-	tokens  []string
-	dialect Dialect
-}
-
-// fill puts the parameters into the query. They become strings or numbers, never SQL.
-func (p *parser) fill(parameters []*string) {
-	position := 0
-	for i, t := range p.tokens {
-		n := 0
-		if p.dialect == Postgres && len(t) > 1 && t[0] == '$' {
-			n, _ = strconv.Atoi(t[1:])
-		} else if p.dialect == MySQL && t == "?" {
-			position++
-			n = position
-		}
-		if n < 1 || n > len(parameters) || parameters[n-1] == nil {
-			continue
-		}
-		value := *parameters[n-1]
-		if _, err := strconv.Atoi(value); err != nil || value[0] < '0' {
-			value = "'" + strings.ReplaceAll(value, "'", "''") + "'"
-		}
-		p.tokens[i] = value
-	}
-}
-
-func (p *parser) done() bool { return len(p.tokens) == 0 }
-
-func (p *parser) peek() string {
-	if p.done() {
-		return ""
-	}
-	return p.tokens[0]
-}
-
-func (p *parser) next() string {
-	t := p.peek()
-	if t != "" {
-		p.tokens = p.tokens[1:]
-	}
-	return t
-}
-
-func (p *parser) accept(word string) bool {
-	if !strings.EqualFold(p.peek(), word) || p.done() {
-		return false
-	}
-	p.next()
-	return true
-}
-
-// name reads a name such as users, public.users or "Users".
-func (p *parser) name() (string, bool) {
-	var parts []string
-	for {
-		t := p.peek()
-		switch {
-		case t != "" && (t[0] == '_' || t[0] >= 0x80 || t[0]|0x20 >= 'a' && t[0]|0x20 <= 'z'):
-			if p.dialect == Postgres {
-				t = strings.ToLower(t)
-			}
-		case len(t) > 1 && (t[0] == '`' || t[0] == '"' && p.dialect == Postgres):
-			t = t[1 : len(t)-1]
-		default:
-			return strings.Join(parts, "."), false
-		}
-		p.next()
-		parts = append(parts, t)
-		if !p.accept(".") {
-			return strings.Join(parts, "."), true
-		}
-	}
-}
-
-// literal reads a string or number.
-func literal(t string) (string, bool) {
-	if len(t) > 1 && (t[0] == '\'' || t[0] == '"') && t[len(t)-1] == t[0] {
-		return strings.ReplaceAll(t[1:len(t)-1], t[:1]+t[:1], t[:1]), true
-	}
-	return t, t != "" && t[0] >= '0' && t[0] <= '9'
-}
+const maxJoined = 100_000 // combinations of rows that a join may look at
 
 // item is one expression between SELECT and FROM.
 type item struct{ expression, alias string }
 
-// ends are the words after the table and its conditions.
-var ends = []string{"order", "limit", "offset", "for", "fetch", ""}
-
-func (p *parser) items() ([]item, bool) {
+func (p *parser) items(ends ...string) ([]item, bool) {
 	var items []item
 	for {
 		var expression strings.Builder
@@ -110,7 +21,7 @@ func (p *parser) items() ([]item, bool) {
 		for depth := 0; ; {
 			t := p.peek()
 			word := strings.ToLower(t)
-			if depth == 0 && (t == "" || t == "," || word == "from" || word == "limit") {
+			if depth == 0 && (t == "" || t == "," || slices.Contains(ends, word)) {
 				break
 			}
 			if depth == 0 && word == "as" {
@@ -144,89 +55,260 @@ func (p *parser) items() ([]item, bool) {
 	}
 }
 
+// relation is the table, or the joined tables, of a statement.
+type relation struct {
+	Table
+	owners []string // alias or name of the table of each column
+}
+
+func newRelation(t Table, owner string) relation {
+	r := relation{Table: t}
+	for range t.Columns {
+		r.owners = append(r.owners, owner)
+	}
+	return r
+}
+
+// column finds a column by a name such as id, users.id or "id".
+func (r relation) column(expression string) (int, string) {
+	parts := strings.Split(expression, ".")
+	for i := range parts {
+		parts[i] = strings.Trim(parts[i], "`\"")
+	}
+	name := parts[len(parts)-1]
+	joined := len(r.owners) > 0 && slices.ContainsFunc(r.owners, func(o string) bool { return o != r.owners[0] })
+	for i, c := range r.Columns {
+		if strings.EqualFold(c.Name, name) && (!joined || len(parts) == 1 || strings.EqualFold(r.owners[i], parts[len(parts)-2])) {
+			return i, name
+		}
+	}
+	return -1, name
+}
+
+// Words that can follow a table, and so are no alias.
+var afterTable = []string{"where", "order", "limit", "offset", "for", "fetch", "join", "inner", "left", "on", "group", "union", "having",
+	"cross", "right", "full", "natural", "using", "set", "values", "returning"}
+
+// table reads a table and its alias.
+func (d *Data) table(p *parser, action string, s Session) (relation, string, error) {
+	name, ok := p.name()
+	if !ok {
+		return relation{}, "", &Error{Kind: Denied, Action: action}
+	}
+	table, ok := d.lookup(name, s)
+	if !ok {
+		return relation{}, name, d.missing(name, action)
+	}
+	alias := name[strings.LastIndex(name, ".")+1:]
+	as := p.accept("as")
+	if as || !slices.Contains(afterTable, strings.ToLower(p.peek())) {
+		if other, ok := p.name(); ok {
+			alias = other
+		} else if as {
+			return relation{}, name, &Error{Kind: Denied, Object: name, Action: action}
+		}
+	}
+	return newRelation(table, alias), name, nil
+}
+
+// join adds the rows of right for which the condition holds.
+func join(left, right relation, on []condition, outer bool) (relation, bool) {
+	if len(left.Rows)*len(right.Rows) > maxJoined {
+		return relation{}, false
+	}
+	out := relation{owners: slices.Concat(left.owners, right.owners)}
+	out.Columns = slices.Concat(left.Columns, right.Columns)
+	for _, a := range left.Rows {
+		found := false
+		for _, b := range right.Rows {
+			if row := slices.Concat(a, b); holds(out.Columns, on, row) {
+				out.Rows, found = append(out.Rows, row), true
+			}
+		}
+		if outer && !found {
+			out.Rows = append(out.Rows, slices.Concat(a, make([]string, len(right.Columns))))
+		}
+	}
+	return out, true
+}
+
 var count = regexp.MustCompile(`(?i)^count\([^()]*\)$`)
 
-// selectFrom answers SELECT with columns, * or count() from one table. Conditions of the
-// form column = value, joined by AND, are applied; all others are ignored.
+// selectFrom answers SELECT with columns, * or count() from a table or joined tables.
+// Conditions that it does not understand are ignored.
 func (d *Data) selectFrom(p *parser, s Session) (Table, error) {
 	denied := &Error{Kind: Denied, Action: "select"}
 	if !p.accept("distinct") {
 		p.accept("all")
 	}
-	items, ok := p.items()
+	items, ok := p.items("from", "limit")
 	if !ok {
 		return Table{}, denied
 	}
 	if !p.accept("from") {
 		return d.selectValues(p, items, s, denied)
 	}
-	name, ok := p.name()
-	if !ok {
-		return Table{}, denied
-	}
-	table, ok := d.lookup(name, s)
-	if !ok {
+	from, name, err := d.table(p, "select", s)
+	if err != nil {
 		if columns, ok := d.catalogue(name, items); ok {
 			return Table{Columns: columns}, nil
 		}
-		return Table{}, d.missing(name, "select")
+		return Table{}, err
 	}
 	denied.Object = name
-	p.accept("as")
-	if !p.accept("where") && !slices.Contains(ends, strings.ToLower(p.peek())) {
-		if _, ok := p.name(); !ok { // an alias
+	for more := true; more; {
+		var kind string
+		switch {
+		case p.accept(","), p.accept("join"):
+			kind = "inner"
+		case p.accept("left"):
+			p.accept("outer")
+			kind = "left"
+		case p.accept("inner"):
+			kind = "inner"
+		default:
+			more = false
+			continue
+		}
+		p.accept("join")
+		right, _, err := d.table(p, "select", s)
+		if err != nil {
+			return Table{}, err
+		}
+		var on []condition
+		if p.accept("on") {
+			both := relation{Table: Table{Columns: slices.Concat(from.Columns, right.Columns)}, owners: slices.Concat(from.owners, right.owners)}
+			if on, ok = p.conditions(both); !ok {
+				return Table{}, denied
+			}
+		}
+		if from, ok = join(from, right, on, kind == "left"); !ok {
 			return Table{}, denied
 		}
-		p.accept("where")
 	}
-	conditions := p.until(ends)
-	if slices.ContainsFunc(conditions, func(t string) bool {
-		return slices.Contains([]string{"join", "union", "group", ",", "select"}, strings.ToLower(t)) && !inList(conditions, t)
-	}) {
+	if p.accept("where") {
+		rest := p.until("order", "limit", "offset", "for", "fetch", "union", "group", "having")
+		if slices.ContainsFunc(rest, func(t string) bool { return strings.EqualFold(t, "select") }) {
+			return Table{}, denied
+		}
+		inner := &parser{tokens: rest, dialect: p.dialect}
+		if conditions, ok := inner.conditions(from); ok && inner.done() {
+			from.Rows = filter(from, conditions)
+		}
+	}
+	if !p.done() && !slices.Contains([]string{"order", "limit", "offset", "for", "fetch"}, strings.ToLower(p.peek())) {
 		return Table{}, denied
 	}
-	rows := filter(table, conditions, p.dialect)
-
-	out := Table{}
-	var from []int // index of the column of each result column
-	for _, it := range items {
-		expression := it.expression
-		if count.MatchString(expression) && len(items) == 1 {
-			title := "count"
-			if d.dialect == MySQL {
-				title = expression
-			}
-			if it.alias != "" {
-				title = it.alias
-			}
-			return Table{Columns: []Column{{title, Int}}, Rows: [][]string{{strconv.Itoa(len(rows))}}}, nil
+	if len(items) == 1 && count.MatchString(items[0].expression) {
+		title := "count"
+		if d.dialect == MySQL {
+			title = items[0].expression
 		}
-		if expression == "*" || strings.HasSuffix(expression, ".*") {
-			for i, c := range table.Columns {
-				out.Columns, from = append(out.Columns, c), append(from, i)
+		if items[0].alias != "" {
+			title = items[0].alias
+		}
+		return Table{Columns: []Column{{title, Int}}, Rows: [][]string{{strconv.Itoa(len(from.Rows))}}}, nil
+	}
+	columns, indexes, refused := project(from, items, "select")
+	if refused != nil {
+		if refused.Object == "" {
+			refused.Object = name
+		}
+		return Table{}, refused
+	}
+	if p.accept("order") && p.accept("by") {
+		from.Rows = p.order(from, columns, indexes)
+	}
+	return pick(columns, indexes, p.limit(from.Rows)), nil
+}
+
+// project finds the columns that a statement asks for.
+func project(from relation, items []item, action string) (columns []Column, indexes []int, refused *Error) {
+	for _, it := range items {
+		if it.expression == "*" || strings.HasSuffix(it.expression, ".*") {
+			owner := strings.Trim(strings.TrimSuffix(strings.TrimSuffix(it.expression, "*"), "."), "`\"")
+			for i, c := range from.Columns {
+				if owner == "" || strings.EqualFold(owner, from.owners[i]) {
+					columns, indexes = append(columns, c), append(indexes, i)
+				}
 			}
 			continue
 		}
-		i, name := columnIndex(table, expression)
+		i, name := from.column(it.expression)
 		if i < 0 {
-			if strings.ContainsAny(expression, "()'+-|:") {
-				return Table{}, denied
+			if strings.ContainsAny(it.expression, "()'+-|:") {
+				return nil, nil, &Error{Kind: Denied, Action: action}
 			}
-			return Table{}, &Error{Kind: NoColumn, Object: name, Action: "select"}
+			return nil, nil, &Error{Kind: NoColumn, Object: name, Action: action}
 		}
 		if it.alias != "" {
 			name = it.alias
 		}
-		out.Columns, from = append(out.Columns, Column{name, table.Columns[i].Type}), append(from, i)
+		columns, indexes = append(columns, Column{name, from.Columns[i].Type}), append(indexes, i)
 	}
-	for _, row := range p.limit(rows) {
-		cells := make([]string, len(from))
-		for i, column := range from {
-			cells[i] = row[column]
+	if len(columns) == 0 {
+		return nil, nil, &Error{Kind: Denied, Action: action}
+	}
+	return columns, indexes, nil
+}
+
+func pick(columns []Column, indexes []int, rows [][]string) Table {
+	out := Table{Columns: columns}
+	for _, row := range rows {
+		cells := make([]string, len(indexes))
+		for i, index := range indexes {
+			cells[i] = row[index]
 		}
 		out.Rows = append(out.Rows, cells)
 	}
-	return out, nil
+	return out
+}
+
+// order sorts by columns, or by their position or alias in the result. It leaves the rows
+// as they are if it does not understand an expression.
+func (p *parser) order(from relation, columns []Column, indexes []int) [][]string {
+	type key struct {
+		index int
+		down  bool
+	}
+	var keys []key
+	for {
+		index := -1
+		if n, err := strconv.Atoi(p.peek()); err == nil && n > 0 && n <= len(indexes) {
+			p.next()
+			index = indexes[n-1]
+		} else if name, ok := p.name(); ok {
+			if index, _ = from.column(name); index < 0 {
+				if i := slices.IndexFunc(columns, func(c Column) bool { return strings.EqualFold(c.Name, name) }); i >= 0 {
+					index = indexes[i]
+				}
+			}
+		}
+		if index < 0 {
+			return from.Rows
+		}
+		down := p.accept("desc")
+		if !down {
+			p.accept("asc")
+		}
+		keys = append(keys, key{index, down})
+		if !p.accept(",") {
+			break
+		}
+	}
+	rows := slices.Clone(from.Rows)
+	slices.SortStableFunc(rows, func(a, b []string) int {
+		for _, k := range keys {
+			if c := from.Columns[k.index].compare(a[k.index], b[k.index]); c != 0 {
+				if k.down {
+					return -c
+				}
+				return c
+			}
+		}
+		return 0
+	})
+	return rows
 }
 
 // catalogue answers queries on the server's own tables without rows. Every user can read
@@ -269,65 +351,139 @@ func (d *Data) selectValues(p *parser, items []item, s Session, denied error) (T
 	return out, nil
 }
 
-// inList says whether every comma belongs to a list in parentheses, as in IN (1, 2).
-func inList(conditions []string, t string) bool {
-	depth := 0
+// condition compares a column with values, or with another column.
+type condition struct {
+	column int
+	sign   string // = < > <= >= <> like ilike in null, also with "not " in front
+	values []string
+	other  int // -1: none
+}
+
+// conditions reads comparisons joined by AND. It returns false if there is anything else.
+func (p *parser) conditions(r relation) ([]condition, bool) {
+	var out []condition
+	for {
+		open := p.accept("(")
+		name, ok := p.name()
+		if !ok {
+			return nil, false
+		}
+		c := condition{other: -1}
+		if c.column, _ = r.column(name); c.column < 0 {
+			return nil, false
+		}
+		column := r.Columns[c.column]
+		value := func() bool {
+			v, null, ok := p.value()
+			if !ok || null {
+				return false
+			}
+			v, err := column.convert(v)
+			c.values = append(c.values, v)
+			return err == nil
+		}
+		not := p.accept("not")
+		switch sign := strings.ToLower(p.next()); sign {
+		case "is":
+			not = p.accept("not")
+			c.sign = "null"
+			ok = p.accept("null")
+		case "in":
+			c.sign = "in"
+			for ok = p.accept("(") && value(); ok && p.accept(","); {
+				ok = value()
+			}
+			ok = ok && p.accept(")")
+		case "like", "ilike":
+			if c.sign = sign; p.dialect == MySQL {
+				c.sign = "ilike" // it ignores upper and lower case
+			}
+			v, null, valid := p.value()
+			c.values, ok = []string{v}, valid && !null
+		case "=", "<", ">", "!":
+			if c.sign = sign; !not && (p.peek() == "=" || sign == "<" && p.peek() == ">") {
+				c.sign += p.next()
+			}
+			if c.sign == "!=" {
+				c.sign = "<>"
+			}
+			if c.sign == "!" || not {
+				return nil, false
+			}
+			before := p.tokens
+			if !value() {
+				p.tokens, c.values = before, nil
+				other, named := p.name()
+				c.other, _ = r.column(other)
+				ok = named && c.other >= 0
+			}
+		default:
+			return nil, false
+		}
+		if not {
+			c.sign = "not " + c.sign
+		}
+		if !ok || open && !p.accept(")") {
+			return nil, false
+		}
+		out = append(out, c)
+		if !p.accept("and") {
+			return out, true
+		}
+	}
+}
+
+func holds(columns []Column, conditions []condition, row []string) bool {
 	for _, c := range conditions {
+		column, value := columns[c.column], row[c.column]
+		null := column.Null(value)
+		sign, not := strings.CutPrefix(c.sign, "not ")
+		result := false
 		switch {
-		case c == "(":
-			depth++
-		case c == ")":
-			depth--
-		case c == t && depth == 0:
+		case sign == "null":
+			result = null
+		case null || c.other >= 0 && columns[c.other].Null(row[c.other]):
+			return false // a comparison with NULL never holds
+		case sign == "like":
+			result = like(c.values[0], value)
+		case sign == "ilike":
+			result = like(strings.ToLower(c.values[0]), strings.ToLower(value))
+		case sign == "in":
+			result = slices.ContainsFunc(c.values, func(v string) bool { return column.compare(value, v) == 0 })
+		default:
+			other := ""
+			if c.other >= 0 {
+				other = row[c.other]
+			} else {
+				other = c.values[0]
+			}
+			order := column.compare(value, other)
+			result = order == 0 && strings.Contains(sign, "=") || order < 0 && strings.Contains(sign, "<") || order > 0 && strings.Contains(sign, ">")
+		}
+		if result == not {
 			return false
 		}
 	}
-	return t == ","
+	return true
 }
 
-func (p *parser) until(words []string) []string {
-	n := 0
-	for n < len(p.tokens) && !slices.Contains(words, strings.ToLower(p.tokens[n])) {
-		n++
-	}
-	head := p.tokens[:n]
-	p.tokens = p.tokens[n:]
-	return head
-}
-
-// columnIndex finds a column by a name such as id, users.id or "id".
-func columnIndex(t Table, expression string) (int, string) {
-	name := expression[strings.LastIndex(expression, ".")+1:]
-	name = strings.Trim(name, "`\"")
-	return slices.IndexFunc(t.Columns, func(c Column) bool { return strings.EqualFold(c.Name, name) }), name
-}
-
-// filter applies conditions if it understands all of them.
-func filter(t Table, conditions []string, dialect Dialect) [][]string {
-	rows := t.Rows
-	p := &parser{tokens: conditions, dialect: dialect}
-	for !p.done() {
-		name, ok := p.name()
-		if !ok || !p.accept("=") {
-			return t.Rows
+func filter(r relation, conditions []condition) [][]string {
+	var rows [][]string
+	for _, row := range r.Rows {
+		if holds(r.Columns, conditions, row) {
+			rows = append(rows, row)
 		}
-		column, _ := columnIndex(t, name)
-		value, ok := literal(p.next())
-		if p.accept("::") {
-			p.name()
-		}
-		if column < 0 || !ok || !p.done() && !p.accept("and") {
-			return t.Rows
-		}
-		var kept [][]string
-		for _, row := range rows {
-			if row[column] == value {
-				kept = append(kept, row)
-			}
-		}
-		rows = kept
 	}
 	return rows
+}
+
+func (c Column) compare(a, b string) int {
+	if c.Type == Int || c.Type == Numeric {
+		x, _ := strconv.ParseFloat(a, 64)
+		y, _ := strconv.ParseFloat(b, 64)
+		return cmp.Compare(x, y)
+	}
+	return strings.Compare(a, b)
 }
 
 // limit applies LIMIT n, OFFSET n and MySQL's LIMIT offset, n.
