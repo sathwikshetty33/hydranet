@@ -105,6 +105,31 @@ func TestPathPatterns(t *testing.T) {
 	finish()
 }
 
+func TestHTTP2(t *testing.T) {
+	server, finish := serve(t, `{"server": "nginx", "responses": [{"path": "/a", "headers": {"Content-Type": "application/json"}, "body": "{}"}]}`)
+	var protocols http.Protocols
+	protocols.SetUnencryptedHTTP2(true)
+	client := &http.Client{Transport: &http.Transport{Protocols: &protocols}}
+	for _, c := range []struct {
+		path, body, want string
+		status           int
+	}{{"/a?token=s3cret", "x", "{}", 200}, {"/b", "", "", 404}, {"/a", strings.Repeat("x", maxBody+1), "", 413}} {
+		answer, err := client.Post(server.URL+c.path, "text/plain", strings.NewReader(c.body))
+		if err != nil {
+			t.Fatal(err)
+		}
+		body, _ := io.ReadAll(answer.Body)
+		answer.Body.Close()
+		if answer.ProtoMajor != 2 || answer.StatusCode != c.status || string(body) != c.want || answer.Header.Get("Server") != "nginx" {
+			t.Errorf("%s: %s %d %q", c.path, answer.Proto, answer.StatusCode, body)
+		}
+	}
+	client.CloseIdleConnections()
+	if log := strings.Join(finish(), "\n"); !strings.Contains(log, "POST /a?token (1 bytes) -> 200") || strings.Contains(log, "s3cret") {
+		t.Errorf("log:\n%s", log)
+	}
+}
+
 func TestDoesNotRevealTheLibrary(t *testing.T) {
 	for _, request := range []string{"GET / HTTP/1.1\r\nHost: a\r\nConnection: close\r\n\r\n", "not http\r\n\r\n",
 		"POST / HTTP/1.1\r\nHost: a\r\nContent-Length: 99999999\r\n\r\n"} {

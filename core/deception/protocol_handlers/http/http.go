@@ -1,5 +1,5 @@
-// Package http imitates an HTTP/1.x server with configured answers. HTTP/2 is not
-// supported.
+// Package http imitates an HTTP/1.x server with configured answers. HTTP/2 is
+// in http2.go.
 package http
 
 import (
@@ -86,8 +86,13 @@ func New(raw json.RawMessage) (protocolhandler.StreamHandler, error) {
 
 func (h *Handler) Protocol() string { return "http" }
 
-func (h *Handler) Handle(_ context.Context, session protocolhandler.StreamSession) error {
-	session.StartTLS()
+func (h *Handler) Handle(ctx context.Context, session protocolhandler.StreamSession) error {
+	if second, err := usesHTTP2(ctx, &session); err != nil {
+		return err
+	} else if second {
+		h.serveHTTP2(session)
+		return nil
+	}
 	server := fasthttp.Server{
 		Name:                  h.serverName,
 		NoDefaultServerHeader: true, // it would say "fasthttp"
@@ -100,7 +105,11 @@ func (h *Handler) Handle(_ context.Context, session protocolhandler.StreamSessio
 			}
 			ctx.SetStatusCode(answer.Status)
 			ctx.SetBodyString(answer.Body)
-			session.Observed(summary(ctx), fmt.Sprint(answer.Status))
+			var parameters []string
+			for name := range ctx.QueryArgs().All() {
+				parameters = append(parameters, string(name))
+			}
+			session.Observed(summary(string(ctx.Method()), string(ctx.Path()), parameters, len(ctx.PostBody())), fmt.Sprint(answer.Status))
 		},
 		ErrorHandler: func(ctx *fasthttp.RequestCtx, err error) {
 			status := fasthttp.StatusBadRequest
@@ -139,16 +148,13 @@ func (h *Handler) answer(method, path string) Response {
 
 // summary is the request line with the names of the query parameters, but not their
 // values, and the size of the body. Headers are left out: they hold tokens and cookies.
-func summary(ctx *fasthttp.RequestCtx) string {
-	var b strings.Builder
-	fmt.Fprintf(&b, "%s %s", ctx.Method(), ctx.Path())
-	separator := "?"
-	for name := range ctx.QueryArgs().All() {
-		fmt.Fprintf(&b, "%s%s", separator, name)
-		separator = "&"
+func summary(method, path string, parameters []string, body int) string {
+	text := method + " " + path
+	if len(parameters) > 0 {
+		text += "?" + strings.Join(parameters, "&")
 	}
-	if n := len(ctx.PostBody()); n > 0 {
-		fmt.Fprintf(&b, " (%d bytes)", n)
+	if body > 0 {
+		text += fmt.Sprintf(" (%d bytes)", body)
 	}
-	return b.String()
+	return text
 }
