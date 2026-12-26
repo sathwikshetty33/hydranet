@@ -40,10 +40,13 @@ const (
 )
 
 type Config struct {
-	PolicyName       string
-	PodIdentityLabel string
-	CoreDNSAppLabel  string
-	CoreDNSNamespace string
+	PolicyName        string
+	PodIdentityLabel  string
+	CoreDNSAppLabel   string
+	CoreDNSNamespace  string
+	ReceiverNamespace string
+	ReceiverService   string
+	ReceiverPort      int32
 }
 
 type CiliumIsolator struct {
@@ -67,6 +70,18 @@ func NewCiliumIsolator(
 
 	if config.PolicyName == "" {
 		config.PolicyName = DefaultPolicyName
+	}
+	if config.ReceiverNamespace == "" {
+		config.ReceiverNamespace = "hydranet-envoy-test"
+	}
+	if config.ReceiverService == "" {
+		config.ReceiverService = "hydranet-test-receiver"
+	}
+	if config.ReceiverPort == 0 {
+		config.ReceiverPort = 8080
+	}
+	if config.ReceiverPort < 1 || config.ReceiverPort > 65535 {
+		return nil, fmt.Errorf("receiver port must be between 1 and 65535")
 	}
 
 	if config.PodIdentityLabel == "" {
@@ -263,9 +278,9 @@ func (c *CiliumIsolator) Start(ctx context.Context) error {
 		return err
 	}
 	envoyConfig := EnvoyConfig{
-		ReceiverNamespace: "hydranet-envoy-test",
-		ReceiverService:   "hydranet-test-receiver",
-		ReceiverPort:      8080,
+		ReceiverNamespace: c.config.ReceiverNamespace,
+		ReceiverService:   c.config.ReceiverService,
+		ReceiverPort:      c.config.ReceiverPort,
 	}
 	envoyListener, err := NewCiliumEnvoyConfigManager(c.client, envoyConfig)
 	if err != nil {

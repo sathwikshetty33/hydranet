@@ -1,0 +1,4 @@
+{"event":"STARTED","timestamp":"2026-12-08T07:08:48.385104105Z"}
+{"event":"T0","trial":1,"pod":"hydranet-effective-redirect/target-01","timestamp":"2026-12-08T07:08:48.389194618Z"}
+{"event":"T1","trial":1,"pod":"hydranet-effective-redirect/target-01","timestamp":"2026-12-08T07:08:48.43068325Z"}
+{"event":"ISOLATION_CALLS_COMPLETE","timestamp":"2026-12-08T07:08:48.43073825Z"}

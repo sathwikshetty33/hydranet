@@ -1,0 +1,93 @@
+{
+  "batch": 8,
+  "size": 5,
+  "barrier": "2026-12-08T16:22:05.670125Z",
+  "targets": [
+    {
+      "pod": "src-031-7147d",
+      "uuid": "d7db5a16-3690-476b-86a4-5f4bfad237ec",
+      "identity": 3999,
+      "success": "no_redirect_response"
+    },
+    {
+      "pod": "src-032-91cda",
+      "uuid": "9397dabd-ea7d-4e20-bf67-7a3bf5168cdb",
+      "identity": 4923,
+      "success": "success"
+    },
+    {
+      "pod": "src-033-a808d",
+      "uuid": "b684241a-5b00-48db-b83e-06dc7b6094bb",
+      "identity": 20520,
+      "success": "no_redirect_response"
+    },
+    {
+      "pod": "src-034-d0edf",
+      "uuid": "3998a52a-193f-4246-9e80-f2f217f3092d",
+      "identity": 56307,
+      "success": "success"
+    },
+    {
+      "pod": "src-035-c3164",
+      "uuid": "336a3e90-003a-487b-b731-99c582683838",
+      "identity": 8983,
+      "success": "success"
+    }
+  ],
+  "all_uuids_in_selector": true,
+  "selector_duplicate_count": 0,
+  "resource_version": "29871",
+  "selector_count": 145,
+  "individual_isolate": [
+    {
+      "helper": "conc-helper-server-1",
+      "success": true,
+      "events": {
+        "STARTED": "2026-12-08T16:22:03.571166285Z",
+        "T0": "2026-12-08T16:22:05.839043056Z",
+        "T1": "2026-12-08T16:22:09.005447057Z"
+      },
+      "log": "{\"event\":\"STARTED\",\"time\":\"2026-12-08T16:22:03.571166285Z\"}\n{\"event\":\"T0\",\"time\":\"2026-12-08T16:22:05.839043056Z\"}\n{\"event\":\"T1\",\"time\":\"2026-12-08T16:22:09.005447057Z\"}\n"
+    },
+    {
+      "helper": "conc-helper-worker-1",
+      "success": true,
+      "events": {
+        "STARTED": "2026-12-08T16:21:57.70000929Z",
+        "T0": "2026-12-08T16:22:05.73831727Z",
+        "T1": "2026-12-08T16:22:06.947367597Z"
+      },
+      "log": "{\"event\":\"STARTED\",\"time\":\"2026-12-08T16:21:57.70000929Z\"}\n{\"event\":\"T0\",\"time\":\"2026-12-08T16:22:05.73831727Z\"}\n{\"event\":\"T1\",\"time\":\"2026-12-08T16:22:06.947367597Z\"}\n"
+    },
+    {
+      "helper": "conc-helper-server-2",
+      "success": true,
+      "events": {
+        "STARTED": "2026-12-08T16:22:03.331516914Z",
+        "T0": "2026-12-08T16:22:06.023287726Z",
+        "T1": "2026-12-08T16:22:07.887914862Z"
+      },
+      "log": "{\"event\":\"STARTED\",\"time\":\"2026-12-08T16:22:03.331516914Z\"}\n{\"event\":\"T0\",\"time\":\"2026-12-08T16:22:06.023287726Z\"}\n{\"event\":\"T1\",\"time\":\"2026-12-08T16:22:07.887914862Z\"}\n"
+    },
+    {
+      "helper": "conc-helper-worker-2",
+      "success": true,
+      "events": {
+        "STARTED": "2026-12-08T16:21:57.523973329Z",
+        "T0": "2026-12-08T16:22:05.718267754Z",
+        "T1": "2026-12-08T16:22:06.064746767Z"
+      },
+      "log": "{\"event\":\"STARTED\",\"time\":\"2026-12-08T16:21:57.523973329Z\"}\n{\"event\":\"T0\",\"time\":\"2026-12-08T16:22:05.718267754Z\"}\n{\"event\":\"T1\",\"time\":\"2026-12-08T16:22:06.064746767Z\"}\n"
+    },
+    {
+      "helper": "conc-helper-server-3",
+      "success": true,
+      "events": {
+        "STARTED": "2026-12-08T16:22:02.733983693Z",
+        "T0": "2026-12-08T16:22:05.853245138Z",
+        "T1": "2026-12-08T16:22:07.526784164Z"
+      },
+      "log": "{\"event\":\"STARTED\",\"time\":\"2026-12-08T16:22:02.733983693Z\"}\n{\"event\":\"T0\",\"time\":\"2026-12-08T16:22:05.853245138Z\"}\n{\"event\":\"T1\",\"time\":\"2026-12-08T16:22:07.526784164Z\"}\n"
+    }
+  ]
+}

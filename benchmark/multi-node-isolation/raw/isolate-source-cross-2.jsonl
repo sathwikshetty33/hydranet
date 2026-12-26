@@ -1,0 +1,12 @@
+2026/12/08 09:47:30 Pod: hydranet-tcp-echo-594769f8f6-x6bg4 already has an identity label value
+2026/12/08 09:47:30 Pod: production-isolator already has an identity label value
+2026/12/08 09:47:30 Pod: source-cross already has an identity label value
+2026/12/08 09:47:30 Pod: source-cross-2 already has an identity label value
+2026/12/08 09:47:30 Pod: api-probe-agent already has an identity label value
+2026/12/08 09:47:30 Pod: cilium-envoy-pp6dh already has an identity label value
+2026/12/08 09:47:31 Pod: helm-install-gateway-api-crd-mgstd already has an identity label value
+2026/12/08 09:47:31 Pod: hubble-relay-78dffb9bc7-d49tx already has an identity label value
+{"event":"STARTED","timestamp":"2026-12-08T09:47:31.040731838Z"}
+{"event":"T0","trial":1,"pod":"hydranet-mn-bench/source-cross-2","timestamp":"2026-12-08T09:47:43.065458236Z"}
+{"event":"T1","trial":1,"pod":"hydranet-mn-bench/source-cross-2","timestamp":"2026-12-08T09:47:43.080441983Z"}
+{"event":"ISOLATION_CALLS_COMPLETE","timestamp":"2026-12-08T09:47:43.080479383Z"}

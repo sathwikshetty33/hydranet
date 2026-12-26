@@ -1,0 +1,26 @@
+KVStore:                 Disabled   
+Kubernetes:              Ok         1.37 (v1.37.2+k3s1) [linux/amd64]
+Kubernetes APIs:         ["cilium/v2::CiliumCIDRGroup", "cilium/v2::CiliumClusterwideNetworkPolicy", "cilium/v2::CiliumEndpoint", "cilium/v2::CiliumNetworkPolicy", "cilium/v2::CiliumNode", "core/v1::Pods", "networking.k8s.io/v1::NetworkPolicy"]
+KubeProxyReplacement:    True   [eth0  172.29.0.2 (Direct Routing)]
+Host firewall:           Disabled
+SRv6:                    Disabled
+CNI Chaining:            none
+CNI Config file:         successfully wrote CNI configuration file to /host/etc/cni/net.d/05-cilium.conflist
+Cilium:                  Ok   1.20.5 (v1.20.5-15012141)
+NodeMonitor:             Listening for events on 2 CPUs with 64x4096 of shared memory
+IPAM:                    IPv4: 7/254 allocated from 10.52.0.0/24, 
+IPv4 BIG TCP:            Disabled
+IPv6 BIG TCP:            Disabled
+BandwidthManager:        Disabled
+Routing:                 Network: Tunnel [vxlan]   Host: Legacy
+Attach Mode:             TCX
+Device Mode:             veth
+Masquerading:            IPTables [IPv4: Enabled, IPv6: Disabled]
+Controller Status:       32/32 healthy
+Proxy Status:            OK, ip 10.52.0.8, 0 redirects active on ports 10000-20000, Envoy: external
+Global Identity Range:   min 256, max 65535
+Hubble:                  Ok         Current/Max Flows: 21/4095 (0.51%), Flows/s: 0.00   Metrics: Ok
+Encryption:              Disabled   
+Cluster health:                        Warning   cilium-health daemon unreachable
+Modules Health:          Stopped(0) Degraded(0) OK(77)
+

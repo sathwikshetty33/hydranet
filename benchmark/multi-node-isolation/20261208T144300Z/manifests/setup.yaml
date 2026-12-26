@@ -1,0 +1,311 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hydranet-envoy-test
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hydranet-mn-perf
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bench-server
+  namespace: hydranet-envoy-test
+data:
+  server.py: "import socket,threading,json,os,datetime\nrole=os.environ['ROLE']; node=os.environ['NODE_NAME']\n\
+    def ts(): return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='microseconds')\n\
+    def tcp():\n s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1);\
+    \ s.bind(('0.0.0.0',8080)); s.listen(256)\n while 1:\n  c,a=s.accept(); threading.Thread(target=handle,args=(c,a),daemon=True).start()\n\
+    def handle(c,a):\n try:\n  with c:\n   f=c.makefile('rb');\n   while 1:\n    line=f.readline()\n\
+    \    if not line: break\n    ident=line.decode(errors='replace').strip(); print(json.dumps({'ts':ts(),'event':'accept','role':role,'node':node,'peer':a[0],'sport':a[1],'id':ident}),flush=True);\
+    \ c.sendall((('HYDRANET:' if role=='receiver' else 'REAL:')+ident+'\\n').encode())\n\
+    \ except Exception as e: print(json.dumps({'ts':ts(),'event':'error','error':str(e)}),flush=True)\n\
+    def udp():\n s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.bind(('0.0.0.0',8081))\n\
+    \ while 1:\n  data,a=s.recvfrom(2048); print(json.dumps({'ts':ts(),'event':'udp','role':role,'node':node,'peer':a,'data':data.decode(errors='replace')}),flush=True);\
+    \ s.sendto(b'UDP:'+data,a)\nthreading.Thread(target=tcp,daemon=True).start();\
+    \ udp()\n"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hydranet-test-receiver
+  namespace: hydranet-envoy-test
+spec:
+  selector:
+    bench-role: receiver
+  ports:
+  - name: tcp
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bench-backend
+  namespace: hydranet-envoy-test
+spec:
+  selector:
+    bench-role: backend
+  ports:
+  - name: tcp
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bench-backend-remote
+  namespace: hydranet-envoy-test
+spec:
+  selector:
+    bench-role: backend
+    bench-node: remote-placeholder
+  ports:
+  - name: tcp
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bench-probe
+  namespace: hydranet-mn-perf
+data:
+  probe.py: "import socket,time,uuid,datetime,json,os\ndest=os.environ['DEST']; port=int(os.environ.get('PORT','8080'));\
+    \ interval=float(os.environ.get('INTERVAL','.25')); mode=os.environ.get('MODE','fresh');\
+    \ end=float(os.environ.get('DURATION','0')); started=time.monotonic()\ndef now():\
+    \ return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='microseconds')\n\
+    def attempt():\n ident=os.environ.get('TRIAL_ID','trial')+':'+str(uuid.uuid4());\
+    \ ts=now(); sport=None; dip=None; result='error'; response=None; error=None\n\
+    \ try:\n  infos=socket.getaddrinfo(dest,port,type=socket.SOCK_STREAM); dip=infos[0][4][0]\n\
+    \  with socket.create_connection((dest,port),timeout=1.2) as s:\n   s.settimeout(1.2);\
+    \ sport=s.getsockname()[1]; s.sendall((ident+'\\n').encode()); response=s.makefile('rb').readline().decode(errors='replace').strip();\
+    \ result='echo' if response.endswith(ident) else 'unexpected'\n except Exception\
+    \ as e: error=repr(e)\n print(json.dumps({'ts':ts,'id':ident,'sport':sport,'dest':dest,'dip':dip,'result':result,'response':response,'completed':now(),'error':error}),flush=True)\n\
+    if mode=='established':\n ident=os.environ.get('TRIAL_ID','established'); s=socket.socket();\
+    \ s.settimeout(1.2)\n try:\n  s.connect((dest,port)); print(json.dumps({'ts':now(),'event':'established','sport':s.getsockname()[1],'dip':s.getpeername()[0]}),flush=True);\
+    \ s.settimeout(3); f=s.makefile('rb')\n  i=0\n  while not end or time.monotonic()-started<end:\n\
+    \   msg=f'{ident}:persistent:{i}'; s.sendall((msg+'\\n').encode()); got=f.readline().decode(errors='replace').strip();\
+    \ print(json.dumps({'ts':now(),'event':'persistent','i':i,'ok':got.endswith(msg),'response':got}),flush=True);\
+    \ attempt(); i+=1; time.sleep(1)\n except Exception as e:\n  print(json.dumps({'ts':now(),'event':'persistent_error','error':repr(e)}),flush=True)\n\
+    \  while not end or time.monotonic()-started<end:\n   attempt(); time.sleep(1)\n\
+    else:\n while not end or time.monotonic()-started<end:\n  t=time.monotonic();\
+    \ attempt(); time.sleep(max(0,interval-(time.monotonic()-t)))\n"
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: hydranet-bench
+  namespace: hydranet-mn-perf
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: hydranet-mn-perf
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  verbs:
+  - get
+  - list
+  - patch
+- apiGroups:
+  - cilium.io
+  resources:
+  - ciliumclusterwidenetworkpolicies
+  verbs:
+  - get
+  - create
+  - patch
+- apiGroups:
+  - cilium.io
+  resources:
+  - ciliumclusterwideenvoyconfigs
+  verbs:
+  - get
+  - create
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: hydranet-mn-perf
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: hydranet-mn-perf
+subjects:
+- kind: ServiceAccount
+  name: hydranet-bench
+  namespace: hydranet-mn-perf
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: receiver-server
+  namespace: hydranet-envoy-test
+  labels:
+    bench-role: receiver
+    bench-node: server
+spec:
+  nodeName: k3d-hydranet-mn-server-0
+  containers:
+  - name: server
+    image: python:3.13-alpine
+    command:
+    - python
+    - -u
+    - /app/server.py
+    env:
+    - name: ROLE
+      value: receiver
+    - name: NODE_NAME
+      value: k3d-hydranet-mn-server-0
+    ports:
+    - containerPort: 8080
+    - containerPort: 8081
+      protocol: UDP
+    volumeMounts:
+    - name: script
+      mountPath: /app
+      readOnly: true
+    resources:
+      requests:
+        cpu: 10m
+        memory: 16Mi
+      limits:
+        cpu: 100m
+        memory: 48Mi
+  volumes:
+  - name: script
+    configMap:
+      name: bench-server
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: receiver-worker
+  namespace: hydranet-envoy-test
+  labels:
+    bench-role: receiver
+    bench-node: worker
+spec:
+  nodeName: k3d-hydranet-mn-agent-0
+  containers:
+  - name: server
+    image: python:3.13-alpine
+    command:
+    - python
+    - -u
+    - /app/server.py
+    env:
+    - name: ROLE
+      value: receiver
+    - name: NODE_NAME
+      value: k3d-hydranet-mn-agent-0
+    ports:
+    - containerPort: 8080
+    - containerPort: 8081
+      protocol: UDP
+    volumeMounts:
+    - name: script
+      mountPath: /app
+      readOnly: true
+    resources:
+      requests:
+        cpu: 10m
+        memory: 16Mi
+      limits:
+        cpu: 100m
+        memory: 48Mi
+  volumes:
+  - name: script
+    configMap:
+      name: bench-server
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: backend-server
+  namespace: hydranet-envoy-test
+  labels:
+    bench-role: backend
+    bench-node: server
+spec:
+  nodeName: k3d-hydranet-mn-server-0
+  containers:
+  - name: server
+    image: python:3.13-alpine
+    command:
+    - python
+    - -u
+    - /app/server.py
+    env:
+    - name: ROLE
+      value: backend
+    - name: NODE_NAME
+      value: k3d-hydranet-mn-server-0
+    ports:
+    - containerPort: 8080
+    - containerPort: 8081
+      protocol: UDP
+    volumeMounts:
+    - name: script
+      mountPath: /app
+      readOnly: true
+    resources:
+      requests:
+        cpu: 10m
+        memory: 16Mi
+      limits:
+        cpu: 100m
+        memory: 48Mi
+  volumes:
+  - name: script
+    configMap:
+      name: bench-server
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: backend-worker
+  namespace: hydranet-envoy-test
+  labels:
+    bench-role: backend
+    bench-node: worker
+spec:
+  nodeName: k3d-hydranet-mn-agent-0
+  containers:
+  - name: server
+    image: python:3.13-alpine
+    command:
+    - python
+    - -u
+    - /app/server.py
+    env:
+    - name: ROLE
+      value: backend
+    - name: NODE_NAME
+      value: k3d-hydranet-mn-agent-0
+    ports:
+    - containerPort: 8080
+    - containerPort: 8081
+      protocol: UDP
+    volumeMounts:
+    - name: script
+      mountPath: /app
+      readOnly: true
+    resources:
+      requests:
+        cpu: 10m
+        memory: 16Mi
+      limits:
+        cpu: 100m
+        memory: 48Mi
+  volumes:
+  - name: script
+    configMap:
+      name: bench-server

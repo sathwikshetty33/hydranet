@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bench-control
+  namespace: hydranet-mn-perf
+data:
+  control.py: "import socket,time,json,datetime\nnode=\"\"\nwhile 1:\n t=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec=\"\
+    milliseconds\"); out={}\n try:\n  s=socket.create_connection((\"bench-backend.hydranet-envoy-test.svc.cluster.local\"\
+    ,8080),1); s.sendall(b\"control\\n\"); out[\"tcp\"] = s.makefile(\"rb\").readline().decode().strip();\
+    \ s.close()\n except Exception as e: out[\"tcp_error\"]=repr(e)\n try: out[\"\
+    dns\"] = socket.gethostbyname(\"example.com\")\n except Exception as e: out[\"\
+    dns_error\"]=repr(e)\n try:\n  s=socket.create_connection((\"1.1.1.1\",443),1);\
+    \ out[\"external_tcp\"]=\"connected\"; s.close()\n except Exception as e: out[\"\
+    external_tcp_error\"]=repr(e)\n print(json.dumps({\"ts\":t,**out}),flush=True);\
+    \ time.sleep(5)\n"

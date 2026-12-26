@@ -1,0 +1,159 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Pod","metadata":{"annotations":{},"labels":{"app":"source","hydranet.io/pod-id":"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"},"name":"source-a","namespace":"hydranet-live-wiring"},"spec":{"containers":[{"command":["python","-u","/app/probe.py"],"image":"python:3.13-alpine","name":"probe","volumeMounts":[{"mountPath":"/app","name":"script"}]}],"nodeName":"k3d-hydranet-mn-agent-0","restartPolicy":"Never","volumes":[{"configMap":{"name":"manual-probe"},"name":"script"}]}}
+  creationTimestamp: "2026-12-08T14:08:51Z"
+  generation: 1
+  labels:
+    app: source
+    hydranet.io/pod-id: aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa
+  name: source-a
+  namespace: hydranet-live-wiring
+  resourceVersion: "16241"
+  uid: b0881a43-fc6c-413f-b23f-b5d92d312511
+spec:
+  containers:
+  - command:
+    - python
+    - -u
+    - /app/probe.py
+    image: python:3.13-alpine
+    imagePullPolicy: IfNotPresent
+    name: probe
+    resources: {}
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /app
+      name: script
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-n9smr
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: k3d-hydranet-mn-agent-0
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Never
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - configMap:
+      defaultMode: 420
+      name: manual-probe
+    name: script
+  - name: kube-api-access-n9smr
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-08T14:09:00Z"
+    message: pod sandbox is not ready
+    observedGeneration: 1
+    reason: PodSandboxNotReady
+    status: "False"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-08T14:08:51Z"
+    observedGeneration: 1
+    reason: PodCompleted
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-08T14:08:58Z"
+    observedGeneration: 1
+    reason: PodCompleted
+    status: "False"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-08T14:08:58Z"
+    observedGeneration: 1
+    reason: PodCompleted
+    status: "False"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-08T14:08:51Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - containerID: containerd://f76e2bc7200bd32a76f9e4d70f6674c0a99c6551dd5942861f6d5f7e0b772bc6
+    image: docker.io/library/python:3.13-alpine
+    imageID: docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+    lastState: {}
+    name: probe
+    ready: false
+    resources: {}
+    restartCount: 0
+    started: false
+    state:
+      terminated:
+        containerID: containerd://f76e2bc7200bd32a76f9e4d70f6674c0a99c6551dd5942861f6d5f7e0b772bc6
+        exitCode: 0
+        finishedAt: "2026-12-08T14:08:58Z"
+        reason: Completed
+        startedAt: "2026-12-08T14:08:55Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 6
+        - 10
+        - 11
+        - 20
+        - 26
+        - 27
+        uid: 0
+    volumeMounts:
+    - mountPath: /app
+      name: script
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-n9smr
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 172.29.0.4
+  hostIPs:
+  - ip: 172.29.0.4
+  observedGeneration: 1
+  phase: Succeeded
+  podIP: 10.52.0.121
+  podIPs:
+  - ip: 10.52.0.121
+  qosClass: BestEffort
+  resources: {}
+  startTime: "2026-12-08T14:08:51Z"

@@ -1,0 +1,5 @@
+[2026-12-08 14:24:51.404][7][info][upstream] [external/envoy/source/common/upstream/cds_api_helper.cc:31] cds: response indicates 1 added/updated cluster(s), 6 removed cluster(s); applying changes
+[2026-12-08 14:24:51.499][7][info][upstream] [external/envoy/source/common/upstream/cds_api_helper.cc:91] cds: added/updated 1 cluster(s) (skipped 0 unmodified cluster(s)); removed 0 cluster(s)
+[2026-12-08 14:24:51.520][7][info][upstream] [external/envoy/source/common/listener_manager/lds_api.cc:109] lds: add/update listener '/hydranet-envoy/hydranet-redirect'
+[2026-12-08 14:24:51.535][7][info][config] [cilium/network_policy.cc:2196] New NetworkPolicy stream 2
+[2026-12-08 14:24:51.535][7][info][config] [cilium/network_policy.cc:2032] Reopening ipcache on new stream

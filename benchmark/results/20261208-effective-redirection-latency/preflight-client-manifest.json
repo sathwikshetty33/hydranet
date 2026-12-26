@@ -1,0 +1,185 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "hydranet-effective-redirect",
+        "labels": {
+          "hydranet.io/benchmark": "effective-redirect-20261208"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "tcp-probe",
+        "namespace": "hydranet-effective-redirect"
+      },
+      "data": {
+        "probe.py": "import datetime\nimport json\nimport os\nimport socket\nimport time\nimport uuid\n\nPOD = os.environ[\"POD_NAME\"]\nDEST = os.environ[\"TARGET_HOST\"]\nPORT = int(os.environ.get(\"TARGET_PORT\", \"8080\"))\nINTERVAL = int(os.environ.get(\"INTERVAL_MS\", \"50\")) / 1000.0\nTIMEOUT = float(os.environ.get(\"TIMEOUT_SECONDS\", \"0.3\"))\nseq = 0\nprevious = None\n\ndef utc_now():\n    return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec=\"microseconds\")\n\nwhile True:\n    cycle = time.monotonic()\n    started = utc_now()\n    interval_ms = None if previous is None else round((cycle - previous) * 1000, 3)\n    previous = cycle\n    seq += 1\n    probe_id = f\"{POD}-{seq}-{uuid.uuid4()}\"\n    source_port = None\n    result = \"error\"\n    error = None\n    connect_ms = None\n    try:\n        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:\n            sock.settimeout(TIMEOUT)\n            begin = time.monotonic()\n            sock.connect((DEST, PORT))\n            connect_ms = round((time.monotonic() - begin) * 1000, 3)\n            source_port = sock.getsockname()[1]\n            payload = (probe_id + \"\\n\").encode()\n            sock.sendall(payload)\n            response = sock.recv(512)\n            result = \"echo\" if response == payload else \"response_mismatch\"\n    except Exception as exc:\n        error = repr(exc)\n    print(json.dumps({\n        \"pod\": POD,\n        \"probe_id\": probe_id,\n        \"seq\": seq,\n        \"start_utc\": started,\n        \"source_port\": source_port,\n        \"destination\": DEST,\n        \"destination_port\": PORT,\n        \"configured_interval_ms\": INTERVAL * 1000,\n        \"actual_interval_ms\": interval_ms,\n        \"connect_ms\": connect_ms,\n        \"result\": result,\n        \"error\": error,\n    }), flush=True)\n    remaining = INTERVAL - (time.monotonic() - cycle)\n    if remaining > 0:\n        time.sleep(remaining)\n"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-01",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "a5d73307-460b-4064-a3bb-0be3e86d028c",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "1"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-01"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "50"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "0.3"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "50m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "control",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "214e8bf8-bcf6-418b-ba6b-2f30df019877",
+          "hydranet.io/benchmark-role": "control"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "control"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "control"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "50"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "0.3"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "50m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

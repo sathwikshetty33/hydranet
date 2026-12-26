@@ -1,0 +1,392 @@
+{
+  "name": "src-001-d085f",
+  "uuid": "7ba2ac49-99ca-45bf-b268-9d3def5bdfd6",
+  "node": "k3d-hydranet-mn-agent-0",
+  "node_key": "worker",
+  "ip": "10.52.0.252",
+  "uid": "ec384966-7e76-463c-a871-fe36f7120853",
+  "endpoint_id": 2116,
+  "identity": 1058,
+  "dest": "10.52.0.179",
+  "trial": "PILOT-check-01-a3155634",
+  "start": "2026-12-08 14:44:18.109138+00:00",
+  "prebaseline": true,
+  "baseline_event": {
+    "ts": "2026-12-08T14:44:22.677777+00:00",
+    "id": "PILOT-check-01-a3155634:390ae566-ec56-485d-826a-f56088395bff",
+    "sport": 50012,
+    "dest": "10.52.0.179",
+    "dip": "10.52.0.179",
+    "result": "echo",
+    "response": "REAL:PILOT-check-01-a3155634:390ae566-ec56-485d-826a-f56088395bff",
+    "error": null
+  },
+  "scenario": "PILOT-check",
+  "trial_no": 1,
+  "invoke_node": "k3d-hydranet-mn-agent-0",
+  "t0": "2026-12-08T14:44:27.039458366Z",
+  "isolate": {
+    "helper": "iso-001-d085f",
+    "success": true,
+    "events": {
+      "STARTED": "2026-12-08T14:44:27.030598976Z",
+      "T0": "2026-12-08T14:44:27.039458366Z",
+      "T1": "2026-12-08T14:44:27.140806849Z"
+    },
+    "log": "{\"event\":\"STARTED\",\"time\":\"2026-12-08T14:44:27.030598976Z\"}\n{\"event\":\"T0\",\"time\":\"2026-12-08T14:44:27.039458366Z\"}\n{\"event\":\"T1\",\"time\":\"2026-12-08T14:44:27.140806849Z\"}\n"
+  },
+  "api_ack": "2026-12-08T14:44:27.140806849Z",
+  "t1": "2026-12-08T14:44:27.140806849Z",
+  "post_redirected_successes": 11,
+  "first_redirect_response": {
+    "ts": "2026-12-08T14:44:27.692677+00:00",
+    "id": "PILOT-check-01-a3155634:c79301ee-a065-4058-81f4-9f3cbbbb754f",
+    "sport": 50186,
+    "dest": "10.52.0.179",
+    "dip": "10.52.0.179",
+    "result": "echo",
+    "response": "HYDRANET:PILOT-check-01-a3155634:c79301ee-a065-4058-81f4-9f3cbbbb754f",
+    "error": null
+  },
+  "probe_events": [
+    {
+      "ts": "2026-12-08T14:44:22.677777+00:00",
+      "id": "PILOT-check-01-a3155634:390ae566-ec56-485d-826a-f56088395bff",
+      "sport": 50012,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:390ae566-ec56-485d-826a-f56088395bff",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:23.184855+00:00",
+      "id": "PILOT-check-01-a3155634:68bf5c23-e44d-4d98-bfe3-2acb4e5e1218",
+      "sport": 50014,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:68bf5c23-e44d-4d98-bfe3-2acb4e5e1218",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:23.435796+00:00",
+      "id": "PILOT-check-01-a3155634:febcbf9f-a77c-4cbf-a525-e5ba4e8cef80",
+      "sport": 50020,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:febcbf9f-a77c-4cbf-a525-e5ba4e8cef80",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:23.686850+00:00",
+      "id": "PILOT-check-01-a3155634:e46c0ced-f9ac-486b-8ee5-a876782b10e7",
+      "sport": 50036,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:e46c0ced-f9ac-486b-8ee5-a876782b10e7",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:23.937293+00:00",
+      "id": "PILOT-check-01-a3155634:de15632d-8edc-4405-aed3-11fc7deb4f5f",
+      "sport": 50052,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:de15632d-8edc-4405-aed3-11fc7deb4f5f",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:24.187200+00:00",
+      "id": "PILOT-check-01-a3155634:f29a77f6-e946-484a-997f-0b44d2913928",
+      "sport": 50056,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:f29a77f6-e946-484a-997f-0b44d2913928",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:24.437416+00:00",
+      "id": "PILOT-check-01-a3155634:f48445fd-189c-4de3-8504-c7eaca8f3686",
+      "sport": 50060,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:f48445fd-189c-4de3-8504-c7eaca8f3686",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:24.688329+00:00",
+      "id": "PILOT-check-01-a3155634:56e55a55-7a8e-47e6-9819-30dc7655a0ea",
+      "sport": 50070,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:56e55a55-7a8e-47e6-9819-30dc7655a0ea",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:24.938747+00:00",
+      "id": "PILOT-check-01-a3155634:6e2e543d-b665-4dd6-b82d-f2b7c09dd5b6",
+      "sport": 50084,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:6e2e543d-b665-4dd6-b82d-f2b7c09dd5b6",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:25.188794+00:00",
+      "id": "PILOT-check-01-a3155634:705ea55a-e76d-45e4-a71b-950c1529d2c4",
+      "sport": 50090,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:705ea55a-e76d-45e4-a71b-950c1529d2c4",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:25.439101+00:00",
+      "id": "PILOT-check-01-a3155634:f6f00d32-e0da-45fa-979b-425fd5ef5e6e",
+      "sport": 50106,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:f6f00d32-e0da-45fa-979b-425fd5ef5e6e",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:25.689202+00:00",
+      "id": "PILOT-check-01-a3155634:6cdbd099-70c5-4f4b-8a74-97edcd1dc64e",
+      "sport": 50122,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:6cdbd099-70c5-4f4b-8a74-97edcd1dc64e",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:25.939514+00:00",
+      "id": "PILOT-check-01-a3155634:575561ff-465c-44c5-838e-bedba74aa31f",
+      "sport": 50126,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:575561ff-465c-44c5-838e-bedba74aa31f",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:26.189500+00:00",
+      "id": "PILOT-check-01-a3155634:bec03c43-08ec-41c0-87d1-06358740b51c",
+      "sport": 50140,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:bec03c43-08ec-41c0-87d1-06358740b51c",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:26.440315+00:00",
+      "id": "PILOT-check-01-a3155634:65a90a40-f6bd-4dcd-a5f3-f0f30426cf78",
+      "sport": 50146,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:65a90a40-f6bd-4dcd-a5f3-f0f30426cf78",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:26.689801+00:00",
+      "id": "PILOT-check-01-a3155634:f13ae50c-b019-40c8-86c1-eee1ed9baa5b",
+      "sport": 50156,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:f13ae50c-b019-40c8-86c1-eee1ed9baa5b",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:26.939840+00:00",
+      "id": "PILOT-check-01-a3155634:49e79301-b5a4-494b-a0df-465e50facaf2",
+      "sport": 50164,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:49e79301-b5a4-494b-a0df-465e50facaf2",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:27.191253+00:00",
+      "id": "PILOT-check-01-a3155634:b3edc4ab-991b-425f-bb1a-c23c2175ffd8",
+      "sport": 50180,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:b3edc4ab-991b-425f-bb1a-c23c2175ffd8",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:27.443212+00:00",
+      "id": "PILOT-check-01-a3155634:a7fe8289-35d7-4700-805b-837ad2f845d6",
+      "sport": 50182,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "REAL:PILOT-check-01-a3155634:a7fe8289-35d7-4700-805b-837ad2f845d6",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:27.692677+00:00",
+      "id": "PILOT-check-01-a3155634:c79301ee-a065-4058-81f4-9f3cbbbb754f",
+      "sport": 50186,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "HYDRANET:PILOT-check-01-a3155634:c79301ee-a065-4058-81f4-9f3cbbbb754f",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:27.942779+00:00",
+      "id": "PILOT-check-01-a3155634:098ac6c7-7917-4a9d-a2f4-2dbf98669806",
+      "sport": 50202,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "HYDRANET:PILOT-check-01-a3155634:098ac6c7-7917-4a9d-a2f4-2dbf98669806",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:28.192869+00:00",
+      "id": "PILOT-check-01-a3155634:e586e92f-74cd-4ddd-9b4c-0651a7a121c0",
+      "sport": 50204,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "HYDRANET:PILOT-check-01-a3155634:e586e92f-74cd-4ddd-9b4c-0651a7a121c0",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:28.442990+00:00",
+      "id": "PILOT-check-01-a3155634:11d6eff7-b68f-46ba-a57c-c0fdc022cd20",
+      "sport": 50216,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "HYDRANET:PILOT-check-01-a3155634:11d6eff7-b68f-46ba-a57c-c0fdc022cd20",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:28.693115+00:00",
+      "id": "PILOT-check-01-a3155634:698d0064-3760-4a42-8d21-a048940781f9",
+      "sport": 50222,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "HYDRANET:PILOT-check-01-a3155634:698d0064-3760-4a42-8d21-a048940781f9",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:28.944727+00:00",
+      "id": "PILOT-check-01-a3155634:cf90ede2-fe6a-44c8-8656-4c6a6cce0bdb",
+      "sport": 50226,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "HYDRANET:PILOT-check-01-a3155634:cf90ede2-fe6a-44c8-8656-4c6a6cce0bdb",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:29.197614+00:00",
+      "id": "PILOT-check-01-a3155634:a4703d2a-2c82-40e6-b094-ead8f8e12d11",
+      "sport": 50230,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "HYDRANET:PILOT-check-01-a3155634:a4703d2a-2c82-40e6-b094-ead8f8e12d11",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:29.446698+00:00",
+      "id": "PILOT-check-01-a3155634:20930bf4-1067-476e-acdd-4d84932f15c1",
+      "sport": 50246,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "HYDRANET:PILOT-check-01-a3155634:20930bf4-1067-476e-acdd-4d84932f15c1",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:29.696817+00:00",
+      "id": "PILOT-check-01-a3155634:bc4e0d8a-7555-45ce-8e4c-29cba7aecb05",
+      "sport": 50262,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "HYDRANET:PILOT-check-01-a3155634:bc4e0d8a-7555-45ce-8e4c-29cba7aecb05",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:29.947141+00:00",
+      "id": "PILOT-check-01-a3155634:1e983358-827f-48dd-a705-18ffba7f3f41",
+      "sport": 50270,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "HYDRANET:PILOT-check-01-a3155634:1e983358-827f-48dd-a705-18ffba7f3f41",
+      "error": null
+    },
+    {
+      "ts": "2026-12-08T14:44:30.197129+00:00",
+      "id": "PILOT-check-01-a3155634:ffb496c8-6dfe-4c99-bc64-53b481c51a72",
+      "sport": 50276,
+      "dest": "10.52.0.179",
+      "dip": "10.52.0.179",
+      "result": "echo",
+      "response": "HYDRANET:PILOT-check-01-a3155634:ffb496c8-6dfe-4c99-bc64-53b481c51a72",
+      "error": null
+    }
+  ],
+  "t7": "2026-12-08T14:44:27.692677+00:00",
+  "first_redirect_source_port": 50186,
+  "first_redirect_id": "PILOT-check-01-a3155634:c79301ee-a065-4058-81f4-9f3cbbbb754f",
+  "receiver_first": {
+    "ts": "2026-12-08T14:44:27.702100+00:00",
+    "event": "accept",
+    "role": "receiver",
+    "node": "k3d-hydranet-mn-agent-0",
+    "peer": "10.52.0.8",
+    "sport": 47888,
+    "id": "PILOT-check-01-a3155634:c79301ee-a065-4058-81f4-9f3cbbbb754f"
+  },
+  "receiver_deliveries": [
+    {
+      "ts": "2026-12-08T14:44:27.702100+00:00",
+      "event": "accept",
+      "role": "receiver",
+      "node": "k3d-hydranet-mn-agent-0",
+      "peer": "10.52.0.8",
+      "sport": 47888,
+      "id": "PILOT-check-01-a3155634:c79301ee-a065-4058-81f4-9f3cbbbb754f"
+    }
+  ],
+  "agent_import_events": [
+    "2026-12-08T14:44:27.080487218Z"
+  ],
+  "endpoint_state": "ready",
+  "endpoint_policy_build": 25,
+  "old_policy_build": 24,
+  "t3_observed": "2026-12-08T14:44:31.248438Z",
+  "t4": null,
+  "t4_ms": null,
+  "t7_ms": 653.219,
+  "identity_after": 1058,
+  "endpoint_after": 2116,
+  "restarts": 0,
+  "identity_unchanged": true,
+  "uuid_unchanged": true,
+  "result": "success"
+}

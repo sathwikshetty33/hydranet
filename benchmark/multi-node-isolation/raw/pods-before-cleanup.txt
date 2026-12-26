@@ -1,0 +1,19 @@
+NAMESPACE             NAME                                      READY   STATUS      RESTARTS      AGE     IP            NODE                       NOMINATED NODE   READINESS GATES
+hydranet-envoy-test   hydranet-tcp-echo-594769f8f6-pwv55        1/1     Running     0             15m     10.52.1.230   k3d-hydranet-mn-server-0   <none>           <none>
+hydranet-envoy-test   hydranet-tcp-echo-594769f8f6-x6bg4        1/1     Running     0             15m     10.52.0.153   k3d-hydranet-mn-agent-0    <none>           <none>
+hydranet-mn-bench     isolator-cross-2                          1/1     Running     0             100s    10.52.0.18    k3d-hydranet-mn-agent-0    <none>           <none>
+hydranet-mn-bench     production-isolator                       1/1     Running     0             5m47s   10.52.0.149   k3d-hydranet-mn-agent-0    <none>           <none>
+hydranet-mn-bench     source-cross                              1/1     Running     0             6m21s   10.52.0.9     k3d-hydranet-mn-agent-0    <none>           <none>
+hydranet-mn-bench     source-cross-2                            1/1     Running     0             100s    10.52.0.20    k3d-hydranet-mn-agent-0    <none>           <none>
+hydranet-mn-diag2     api-probe-agent                           0/1     Completed   0             25m     10.52.0.163   k3d-hydranet-mn-agent-0    <none>           <none>
+hydranet-mn-diag2     api-probe-server                          0/1     Completed   0             25m     10.52.1.232   k3d-hydranet-mn-server-0   <none>           <none>
+kube-system           cilium-2tj8z                              1/1     Running     0             4m22s   172.29.0.2    k3d-hydranet-mn-agent-0    <none>           <none>
+kube-system           cilium-cvln5                              1/1     Running     0             4m21s   172.29.0.3    k3d-hydranet-mn-server-0   <none>           <none>
+kube-system           cilium-envoy-g9wfn                        1/1     Running     0             40m     172.29.0.3    k3d-hydranet-mn-server-0   <none>           <none>
+kube-system           cilium-envoy-pp6dh                        1/1     Running     0             40m     172.29.0.2    k3d-hydranet-mn-agent-0    <none>           <none>
+kube-system           cilium-operator-6c987dd86c-mz8rq          1/1     Running     0             40m     172.29.0.3    k3d-hydranet-mn-server-0   <none>           <none>
+kube-system           coredns-d58955f79-h4cvq                   1/1     Running     0             16m     10.52.1.50    k3d-hydranet-mn-server-0   <none>           <none>
+kube-system           helm-install-gateway-api-crd-mgstd        0/1     Completed   4 (25m ago)   41m     10.52.0.113   k3d-hydranet-mn-agent-0    <none>           <none>
+kube-system           hubble-relay-78dffb9bc7-d49tx             1/1     Running     0             14m     10.52.0.183   k3d-hydranet-mn-agent-0    <none>           <none>
+kube-system           local-path-provisioner-5f855fd5cb-6rvbg   1/1     Running     0             23m     10.52.1.169   k3d-hydranet-mn-server-0   <none>           <none>
+kube-system           metrics-server-74889fb6f9-8v2jt           1/1     Running     0             23m     10.52.1.125   k3d-hydranet-mn-server-0   <none>           <none>

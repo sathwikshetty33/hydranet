@@ -1,0 +1,3 @@
+Trial,Source node,Isolate caller node,T0 UTC,API ack ms,Cilium import ms,Endpoint BPF reload ms,First observed to-proxy ms,Envoy arrival ms,First receiver payload ms,Post-T0 probe echoes,Post-T0 probe timeouts,Pre-isolation baseline captured,Outcome
+1,k3d-hydranet-mn-agent-0,k3d-hydranet-mn-server-0,2026-12-08T13:17:32.139085315Z,17.969,21.498,499.299,not captured,not instrumented,49799.294,26,28,no,Receiver payload eventually hash-correlated; unreliable
+2,k3d-hydranet-mn-agent-0,k3d-hydranet-mn-server-0,2026-12-08T13:22:18.293794784Z,15.610,18.935,788.201,5737.461,not instrumented,not observed,35,36,no,Proxy event observed; no receiver payload hash match

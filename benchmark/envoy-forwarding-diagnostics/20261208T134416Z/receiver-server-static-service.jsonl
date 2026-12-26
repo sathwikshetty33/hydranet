@@ -1,0 +1,4 @@
+{"ts": "2026-12-08T14:04:53.498121+00:00", "event": "accepted", "kind": "RECEIVER", "node": "k3d-hydranet-mn-server-0", "pod": "receiver-server", "peer": "('10.52.1.120', 43590)", "local": "('10.52.1.22', 8080)"}
+{"ts": "2026-12-08T14:04:53.498872+00:00", "event": "closed", "kind": "RECEIVER", "node": "k3d-hydranet-mn-server-0", "pod": "receiver-server", "peer": "('10.52.1.120', 43590)", "local": "('10.52.1.22', 8080)"}
+{"ts": "2026-12-08T14:05:03.498725+00:00", "event": "accepted", "kind": "RECEIVER", "node": "k3d-hydranet-mn-server-0", "pod": "receiver-server", "peer": "('10.52.1.120', 57434)", "local": "('10.52.1.22', 8080)"}
+{"ts": "2026-12-08T14:05:03.499385+00:00", "event": "closed", "kind": "RECEIVER", "node": "k3d-hydranet-mn-server-0", "pod": "receiver-server", "peer": "('10.52.1.120', 57434)", "local": "('10.52.1.22', 8080)"}

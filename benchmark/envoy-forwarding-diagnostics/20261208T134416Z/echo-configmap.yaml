@@ -1,0 +1,54 @@
+apiVersion: v1
+data:
+  echo.py: |
+    import hashlib,json,os,socket,threading
+    node=os.environ['NODE_NAME']; pod=os.environ['POD_NAME']; kind=os.environ['KIND']
+    host='0.0.0.0'; port=8080
+    def emit(event, **kw): print(json.dumps({'ts':__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat(),'event':event,'kind':kind,'node':node,'pod':pod,**kw}),flush=True)
+    def handle(c,peer):
+      local=c.getsockname(); emit('accepted',peer=str(peer),local=str(local))
+      try:
+        while True:
+          data=c.recv(4096)
+          if not data: break
+          token=data.decode(errors='replace').strip()
+          emit('payload',peer=str(peer),local=str(local),payload=token,sha256=hashlib.sha256(data).hexdigest())
+          c.sendall((kind+':'+node+':'+pod+':'+token+'\n').encode())
+      except Exception as e: emit('error',peer=str(peer),local=str(local),error=repr(e))
+      finally: c.close(); emit('closed',peer=str(peer),local=str(local))
+    s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); s.bind((host,port)); s.listen(128); emit('listening',address=f'{host}:{port}')
+    while True:
+      c,a=s.accept(); threading.Thread(target=handle,args=(c,a),daemon=True).start()
+  hostnet.py: |
+    import datetime,json,os,socket,time,uuid
+    node=os.getenv('NODE_NAME','unknown'); entries=[x.split('=',1) for x in os.environ.get('ENDPOINTS','').split(',') if '=' in x]
+    for label,ip in entries:
+      for n in range(3):
+        ident=f'HOSTNET-{node}-{label}-{n}-{uuid.uuid4()}'; started=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='microseconds')
+        try:
+          with socket.create_connection((ip,8080),timeout=2.0) as s:
+            s.settimeout(2.0); s.sendall((ident+'\n').encode()); data=s.recv(512).decode(errors='replace').strip(); result='ok' if ident in data else 'bad-response'
+        except Exception as e: data=None; result='error'; err=repr(e)
+        print(json.dumps({'ts':started,'node':node,'endpoint':label,'ip':ip,'result':result,'response':data,'error':locals().get('err')}),flush=True)
+        time.sleep(.2)
+  probe.py: |
+    import datetime,json,os,socket,time,uuid
+    dest=os.getenv('DEST','real-backend.hydranet-envoy-test.svc.cluster.local'); port=int(os.getenv('PORT','8080')); interval=float(os.getenv('INTERVAL','0.5'))
+    while True:
+      ident=str(uuid.uuid4()); ts=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='microseconds'); result='error'; response=None; err=None; sport=None
+      try:
+        with socket.create_connection((dest,port),timeout=2.0) as s:
+          sport=s.getsockname()[1]; s.settimeout(2.0); s.sendall((ident+'\n').encode()); response=s.recv(512).decode(errors='replace').strip(); result='ok'
+      except Exception as e: err=repr(e)
+      print(json.dumps({'ts':ts,'id':ident,'sport':sport,'dest':dest,'result':result,'response':response,'error':err}),flush=True)
+      time.sleep(interval)
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"echo.py":"import hashlib,json,os,socket,threading\nnode=os.environ['NODE_NAME']; pod=os.environ['POD_NAME']; kind=os.environ['KIND']\nhost='0.0.0.0'; port=8080\ndef emit(event, **kw): print(json.dumps({'ts':__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat(),'event':event,'kind':kind,'node':node,'pod':pod,**kw}),flush=True)\ndef handle(c,peer):\n  local=c.getsockname(); emit('accepted',peer=str(peer),local=str(local))\n  try:\n    while True:\n      data=c.recv(4096)\n      if not data: break\n      token=data.decode(errors='replace').strip()\n      emit('payload',peer=str(peer),local=str(local),payload=token,sha256=hashlib.sha256(data).hexdigest())\n      c.sendall((kind+':'+node+':'+pod+':'+token+'\\n').encode())\n  except Exception as e: emit('error',peer=str(peer),local=str(local),error=repr(e))\n  finally: c.close(); emit('closed',peer=str(peer),local=str(local))\ns=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); s.bind((host,port)); s.listen(128); emit('listening',address=f'{host}:{port}')\nwhile True:\n  c,a=s.accept(); threading.Thread(target=handle,args=(c,a),daemon=True).start()\n","hostnet.py":"import datetime,json,os,socket,time,uuid\nnode=os.getenv('NODE_NAME','unknown'); entries=[x.split('=',1) for x in os.environ.get('ENDPOINTS','').split(',') if '=' in x]\nfor label,ip in entries:\n  for n in range(3):\n    ident=f'HOSTNET-{node}-{label}-{n}-{uuid.uuid4()}'; started=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='microseconds')\n    try:\n      with socket.create_connection((ip,8080),timeout=2.0) as s:\n        s.settimeout(2.0); s.sendall((ident+'\\n').encode()); data=s.recv(512).decode(errors='replace').strip(); result='ok' if ident in data else 'bad-response'\n    except Exception as e: data=None; result='error'; err=repr(e)\n    print(json.dumps({'ts':started,'node':node,'endpoint':label,'ip':ip,'result':result,'response':data,'error':locals().get('err')}),flush=True)\n    time.sleep(.2)\n","probe.py":"import datetime,json,os,socket,time,uuid\ndest=os.getenv('DEST','real-backend.hydranet-envoy-test.svc.cluster.local'); port=int(os.getenv('PORT','8080')); interval=float(os.getenv('INTERVAL','0.5'))\nwhile True:\n  ident=str(uuid.uuid4()); ts=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='microseconds'); result='error'; response=None; err=None; sport=None\n  try:\n    with socket.create_connection((dest,port),timeout=2.0) as s:\n      sport=s.getsockname()[1]; s.settimeout(2.0); s.sendall((ident+'\\n').encode()); response=s.recv(512).decode(errors='replace').strip(); result='ok'\n  except Exception as e: err=repr(e)\n  print(json.dumps({'ts':ts,'id':ident,'sport':sport,'dest':dest,'result':result,'response':response,'error':err}),flush=True)\n  time.sleep(interval)\n"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"echo-servers","namespace":"hydranet-envoy-test"}}
+  creationTimestamp: "2026-12-08T13:45:44Z"
+  name: echo-servers
+  namespace: hydranet-envoy-test
+  resourceVersion: "14362"
+  uid: e9d39d67-b007-4352-83b6-95f3d610f571

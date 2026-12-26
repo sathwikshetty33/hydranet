@@ -1,0 +1,1 @@
+{"/hydranet-envoy/hydranet-redirect":{"type":"crd","ingress":false,"port":15856},"cilium-dns-egress":{"type":"dns","ingress":false,"port":41705}}

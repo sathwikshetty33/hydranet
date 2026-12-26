@@ -1,0 +1,9 @@
+{
+  "udp_rcode": 0,
+  "udp_answers": 2,
+  "tcp_rcode": 0,
+  "tcp_answers": 2,
+  "external_dns": "172.66.147.243",
+  "external_tcp": "connected",
+  "internal_udp_observation": "TimeoutError('timed out')"
+}

@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: src-022-151fe
+  namespace: hydranet-mn-perf
+  labels:
+    bench-role: target
+    hydranet.io/pod-id: 983e9def-8401-4660-a374-094b2dff7491
+    bench-trial: B-cross-node-13-8e6a0bb6
+spec:
+  nodeName: k3d-hydranet-mn-agent-0
+  restartPolicy: Never
+  containers:
+  - name: probe
+    image: python:3.13-alpine
+    command:
+    - python
+    - -u
+    - /app/probe.py
+    env:
+    - name: DEST
+      value: 10.52.1.10
+    - name: PORT
+      value: '8080'
+    - name: TRIAL_ID
+      value: B-cross-node-13-8e6a0bb6
+    - name: MODE
+      value: fresh
+    - name: DURATION
+      value: '0'
+    - name: INTERVAL
+      value: '0.25'
+    volumeMounts:
+    - name: script
+      mountPath: /app
+      readOnly: true
+    resources:
+      requests:
+        cpu: 10m
+        memory: 16Mi
+      limits:
+        cpu: 100m
+        memory: 48Mi
+  volumes:
+  - name: script
+    configMap:
+      name: bench-probe

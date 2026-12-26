@@ -1,0 +1,1140 @@
+
+=== 2026-12-08T15:16:50.123422+00:00 ===
+load 9.82 9.76 8.46 21/1252 123196
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5304516608   152813568    20217856  3158286336  2960846848
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26415583232 3652464640  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    454m         22%      915Mi           55%         
+k3d-hydranet-mn-server-0   457m         22%      1255Mi          55%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            3m           6Mi             
+hydranet-envoy-test   backend-worker                            2m           6Mi             
+hydranet-envoy-test   receiver-server                           8m           6Mi             
+hydranet-envoy-test   receiver-worker                           7m           6Mi             
+hydranet-mn-perf      control-server                            1m           8Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-004-8745b                             9m           6Mi             
+kube-system           cilium-2tj8z                              158m         532Mi           
+kube-system           cilium-cvln5                              101m         369Mi           
+kube-system           cilium-envoy-g9wfn                        16m          45Mi            
+kube-system           cilium-envoy-pp6dh                        10m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          11m          44Mi            
+kube-system           coredns-d58955f79-dffzf                   8m           17Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           33Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           9m           34Mi            
+
+=== 2026-12-08T15:17:20.991299+00:00 ===
+load 11.20 10.12 8.62 20/1242 124235
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5293010944   159985664    20197376  3162595328  2972352512
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26415505408 3652542464  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    354m         17%      905Mi           55%         
+k3d-hydranet-mn-server-0   562m         28%      1251Mi          55%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            3m           6Mi             
+hydranet-envoy-test   backend-worker                            2m           6Mi             
+hydranet-envoy-test   receiver-server                           8m           6Mi             
+hydranet-envoy-test   receiver-worker                           8m           6Mi             
+hydranet-mn-perf      control-server                            2m           8Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-005-ac062                             9m           6Mi             
+kube-system           cilium-2tj8z                              102m         530Mi           
+kube-system           cilium-cvln5                              166m         365Mi           
+kube-system           cilium-envoy-g9wfn                        13m          45Mi            
+kube-system           cilium-envoy-pp6dh                        16m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          44Mi            
+kube-system           coredns-d58955f79-dffzf                   7m           17Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             1m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           33Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           10m          34Mi            
+
+=== 2026-12-08T15:17:52.003235+00:00 ===
+load 10.17 10.04 8.65 42/1271 125270
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5302030336   175828992    20307968  3137847296  2963333120
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26416705536 3651342336  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    299m         14%      902Mi           55%         
+k3d-hydranet-mn-server-0   787m         39%      1274Mi          56%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            2m           6Mi             
+hydranet-envoy-test   backend-worker                            2m           6Mi             
+hydranet-envoy-test   receiver-server                           6m           6Mi             
+hydranet-envoy-test   receiver-worker                           8m           6Mi             
+hydranet-mn-perf      control-server                            2m           8Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-006-7abad                             20m          6Mi             
+kube-system           cilium-2tj8z                              97m          529Mi           
+kube-system           cilium-cvln5                              183m         364Mi           
+kube-system           cilium-envoy-g9wfn                        25m          45Mi            
+kube-system           cilium-envoy-pp6dh                        6m           42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          44Mi            
+kube-system           coredns-d58955f79-dffzf                   42m          17Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           33Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           9m           34Mi            
+
+=== 2026-12-08T15:18:22.910221+00:00 ===
+load 9.92 10.08 8.72 27/1256 126045
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5349629952   156135424    20205568  3109834752  2915733504
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26418487296 3649560576  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    488m         24%      908Mi           55%         
+k3d-hydranet-mn-server-0   679m         33%      1299Mi          57%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            2m           6Mi             
+hydranet-envoy-test   backend-worker                            3m           6Mi             
+hydranet-envoy-test   receiver-server                           7m           6Mi             
+hydranet-envoy-test   receiver-worker                           6m           6Mi             
+hydranet-mn-perf      control-server                            1m           8Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-007-74f01                             26m          7Mi             
+kube-system           cilium-2tj8z                              197m         530Mi           
+kube-system           cilium-cvln5                              186m         368Mi           
+kube-system           cilium-envoy-g9wfn                        14m          45Mi            
+kube-system           cilium-envoy-pp6dh                        13m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          12m          45Mi            
+kube-system           coredns-d58955f79-dffzf                   69m          17Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           34Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           11m          34Mi            
+
+=== 2026-12-08T15:18:54.369411+00:00 ===
+load 13.36 10.92 9.04 25/1257 126938
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5327421440   192348160    20217856  3095846912  2937942016
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26418057216 3649990656  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    482m         24%      888Mi           54%         
+k3d-hydranet-mn-server-0   721m         36%      1283Mi          56%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            3m           6Mi             
+hydranet-envoy-test   backend-worker                            4m           6Mi             
+hydranet-envoy-test   receiver-server                           5m           6Mi             
+hydranet-envoy-test   receiver-worker                           4m           6Mi             
+hydranet-mn-perf      control-server                            2m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-008-6da82                             56m          7Mi             
+kube-system           cilium-2tj8z                              165m         529Mi           
+kube-system           cilium-cvln5                              208m         365Mi           
+kube-system           cilium-envoy-g9wfn                        5m           16Mi            
+kube-system           cilium-envoy-pp6dh                        16m          43Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          45Mi            
+kube-system           coredns-d58955f79-dffzf                   59m          17Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           34Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           10m          34Mi            
+
+=== 2026-12-08T15:19:25.071630+00:00 ===
+load 14.01 11.25 9.21 45/1258 127762
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5331460096   178544640    20217856  3105611776  2933903360
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26419888128 3648159744  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    494m         24%      904Mi           55%         
+k3d-hydranet-mn-server-0   648m         32%      1255Mi          55%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            4m           6Mi             
+hydranet-envoy-test   backend-worker                            3m           6Mi             
+hydranet-envoy-test   receiver-server                           5m           6Mi             
+hydranet-envoy-test   receiver-worker                           5m           6Mi             
+hydranet-mn-perf      control-server                            2m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-009-f571b                             29m          7Mi             
+kube-system           cilium-2tj8z                              112m         523Mi           
+kube-system           cilium-cvln5                              156m         362Mi           
+kube-system           cilium-envoy-g9wfn                        16m          17Mi            
+kube-system           cilium-envoy-pp6dh                        4m           42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          13m          45Mi            
+kube-system           coredns-d58955f79-dffzf                   50m          17Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           34Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           11m          34Mi            
+
+=== 2026-12-08T15:19:56.306404+00:00 ===
+load 14.40 11.63 9.40 6/1267 128658
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5328666624   176566272    20189184  3110354944  2936696832
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26419752960 3648294912  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    451m         22%      904Mi           55%         
+k3d-hydranet-mn-server-0   617m         30%      1255Mi          55%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            2m           6Mi             
+hydranet-envoy-test   backend-worker                            2m           6Mi             
+hydranet-envoy-test   receiver-server                           6m           6Mi             
+hydranet-envoy-test   receiver-worker                           5m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-010-918ca                             43m          7Mi             
+kube-system           cilium-2tj8z                              152m         522Mi           
+kube-system           cilium-cvln5                              146m         361Mi           
+kube-system           cilium-envoy-g9wfn                        5m           16Mi            
+kube-system           cilium-envoy-pp6dh                        17m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          9m           45Mi            
+kube-system           coredns-d58955f79-dffzf                   52m          17Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             1m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           34Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           11m          34Mi            
+
+=== 2026-12-08T15:20:26.807227+00:00 ===
+load 11.86 11.26 9.35 10/1256 129617
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5325512704   177311744    20234240  3112808448  2939850752
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26421231616 3646816256  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    234m         11%      889Mi           54%         
+k3d-hydranet-mn-server-0   663m         33%      1271Mi          56%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            1m           6Mi             
+hydranet-envoy-test   backend-worker                            2m           6Mi             
+hydranet-envoy-test   receiver-server                           4m           6Mi             
+hydranet-envoy-test   receiver-worker                           5m           6Mi             
+hydranet-mn-perf      control-server                            2m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-011-29b4d                             60m          7Mi             
+kube-system           cilium-2tj8z                              66m          522Mi           
+kube-system           cilium-cvln5                              193m         364Mi           
+kube-system           cilium-envoy-g9wfn                        17m          16Mi            
+kube-system           cilium-envoy-pp6dh                        5m           42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          11m          45Mi            
+kube-system           coredns-d58955f79-dffzf                   42m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             1m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           34Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           11m          34Mi            
+
+=== 2026-12-08T15:20:57.765273+00:00 ===
+load 12.33 11.41 9.47 15/1252 130674
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5338804224   161722368    20242432  3115114496  2926559232
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26422718464 3645329408  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    433m         21%      904Mi           55%         
+k3d-hydranet-mn-server-0   445m         22%      1257Mi          55%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            5m           6Mi             
+hydranet-envoy-test   backend-worker                            3m           6Mi             
+hydranet-envoy-test   receiver-server                           5m           6Mi             
+hydranet-envoy-test   receiver-worker                           6m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-012-73b9b                             64m          6Mi             
+kube-system           cilium-2tj8z                              138m         523Mi           
+kube-system           cilium-cvln5                              134m         363Mi           
+kube-system           cilium-envoy-g9wfn                        22m          16Mi            
+kube-system           cilium-envoy-pp6dh                        7m           42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          11m          45Mi            
+kube-system           coredns-d58955f79-dffzf                   8m           17Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             1m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           34Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           9m           34Mi            
+
+=== 2026-12-08T15:21:28.671192+00:00 ===
+load 10.33 11.07 9.42 22/1280 131696
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5326979072   169963520    20385792  3118833664  2938384384
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26425176064 3642871808  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    344m         17%      906Mi           55%         
+k3d-hydranet-mn-server-0   666m         33%      1242Mi          55%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            1m           6Mi             
+hydranet-envoy-test   backend-worker                            3m           6Mi             
+hydranet-envoy-test   receiver-server                           8m           6Mi             
+hydranet-envoy-test   receiver-worker                           5m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-013-efe90                             9m           6Mi             
+kube-system           cilium-2tj8z                              100m         523Mi           
+kube-system           cilium-cvln5                              150m         364Mi           
+kube-system           cilium-envoy-g9wfn                        7m           16Mi            
+kube-system           cilium-envoy-pp6dh                        17m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          45Mi            
+kube-system           coredns-d58955f79-dffzf                   8m           17Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           34Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           11m          34Mi            
+
+=== 2026-12-08T15:21:59.533895+00:00 ===
+load 12.20 11.46 9.60 28/1268 132807
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5327134720   168640512    20258816  3119878144  2938228736
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26425368576 3642679296  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    440m         22%      908Mi           55%         
+k3d-hydranet-mn-server-0   503m         25%      1241Mi          55%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            3m           6Mi             
+hydranet-envoy-test   backend-worker                            3m           6Mi             
+hydranet-envoy-test   receiver-server                           8m           6Mi             
+hydranet-envoy-test   receiver-worker                           8m           6Mi             
+hydranet-mn-perf      control-server                            2m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-014-6c8f7                             8m           7Mi             
+hydranet-mn-perf      src-015-81faa                             37m          6Mi             
+kube-system           cilium-2tj8z                              106m         527Mi           
+kube-system           cilium-cvln5                              103m         364Mi           
+kube-system           cilium-envoy-g9wfn                        10m          16Mi            
+kube-system           cilium-envoy-pp6dh                        17m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          11m          45Mi            
+kube-system           coredns-d58955f79-dffzf                   7m           17Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           34Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           10m          34Mi            
+
+=== 2026-12-08T15:22:30.460423+00:00 ===
+load 10.38 11.05 9.52 26/1259 133756
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5343297536   150155264    20258816  3122204672  2922065920
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26426851328 3641196544  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    248m         12%      898Mi           54%         
+k3d-hydranet-mn-server-0   638m         31%      1270Mi          56%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            1m           6Mi             
+hydranet-envoy-test   backend-worker                            5m           6Mi             
+hydranet-envoy-test   receiver-server                           6m           6Mi             
+hydranet-envoy-test   receiver-worker                           6m           6Mi             
+hydranet-mn-perf      control-server                            2m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-015-81faa                             8m           6Mi             
+hydranet-mn-perf      src-016-81960                             27m          6Mi             
+kube-system           cilium-2tj8z                              82m          527Mi           
+kube-system           cilium-cvln5                              175m         365Mi           
+kube-system           cilium-envoy-g9wfn                        17m          16Mi            
+kube-system           cilium-envoy-pp6dh                        4m           42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          12m          45Mi            
+kube-system           coredns-d58955f79-dffzf                   30m          17Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           34Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           9m           34Mi            
+
+=== 2026-12-08T15:23:01.714606+00:00 ===
+load 12.74 11.52 9.72 26/1254 134818
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5329862656   183881728    20267008  3101921280  2935500800
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26427756544 3640291328  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    618m         30%      917Mi           55%         
+k3d-hydranet-mn-server-0   653m         32%      1262Mi          56%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            2m           6Mi             
+hydranet-envoy-test   backend-worker                            1m           6Mi             
+hydranet-envoy-test   receiver-server                           4m           6Mi             
+hydranet-envoy-test   receiver-worker                           6m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-016-81960                             20m          7Mi             
+hydranet-mn-perf      src-017-586d5                             79m          6Mi             
+kube-system           cilium-2tj8z                              164m         527Mi           
+kube-system           cilium-cvln5                              131m         364Mi           
+kube-system           cilium-envoy-g9wfn                        15m          17Mi            
+kube-system           cilium-envoy-pp6dh                        9m           42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          45Mi            
+kube-system           coredns-d58955f79-dffzf                   67m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           35Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           10m          35Mi            
+
+=== 2026-12-08T15:23:33.422861+00:00 ===
+load 10.08 11.08 9.65 30/1271 135558
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5340405760   169107456    20406272  3106283520  2924957696
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26429620224 3638427648  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    443m         22%      916Mi           55%         
+k3d-hydranet-mn-server-0   622m         31%      1299Mi          57%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            1m           6Mi             
+hydranet-envoy-test   backend-worker                            1m           6Mi             
+hydranet-envoy-test   receiver-server                           5m           6Mi             
+hydranet-envoy-test   receiver-worker                           4m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-017-586d5                             26m          6Mi             
+hydranet-mn-perf      src-018-e6a4e                             47m          6Mi             
+kube-system           cilium-2tj8z                              151m         527Mi           
+kube-system           cilium-cvln5                              162m         364Mi           
+kube-system           cilium-envoy-g9wfn                        4m           16Mi            
+kube-system           cilium-envoy-pp6dh                        16m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          45Mi            
+kube-system           coredns-d58955f79-dffzf                   55m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           35Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           10m          35Mi            
+
+=== 2026-12-08T15:24:04.471586+00:00 ===
+load 10.01 10.92 9.64 12/1271 136470
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5345390592   183463936    20402176  3086950400  2919972864
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26429575168 3638472704  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    340m         17%      910Mi           55%         
+k3d-hydranet-mn-server-0   547m         27%      1301Mi          57%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            3m           6Mi             
+hydranet-envoy-test   backend-worker                            2m           6Mi             
+hydranet-envoy-test   receiver-server                           5m           6Mi             
+hydranet-envoy-test   receiver-worker                           5m           6Mi             
+hydranet-mn-perf      control-server                            2m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-018-e6a4e                             20m          7Mi             
+hydranet-mn-perf      src-019-6370f                             71m          7Mi             
+kube-system           cilium-2tj8z                              103m         527Mi           
+kube-system           cilium-cvln5                              230m         364Mi           
+kube-system           cilium-envoy-g9wfn                        17m          16Mi            
+kube-system           cilium-envoy-pp6dh                        4m           42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          11m          47Mi            
+kube-system           coredns-d58955f79-dffzf                   46m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           35Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           9m           35Mi            
+
+=== 2026-12-08T15:24:35.346081+00:00 ===
+load 14.28 11.84 9.99 4/1287 137269
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5345697792   176205824    20381696  3093872640  2919665664
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26431492096 3636555776  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    467m         23%      913Mi           55%         
+k3d-hydranet-mn-server-0   647m         32%      1263Mi          56%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            4m           6Mi             
+hydranet-envoy-test   backend-worker                            1m           6Mi             
+hydranet-envoy-test   receiver-server                           7m           6Mi             
+hydranet-envoy-test   receiver-worker                           6m           6Mi             
+hydranet-mn-perf      control-server                            2m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-019-6370f                             27m          6Mi             
+kube-system           cilium-2tj8z                              157m         527Mi           
+kube-system           cilium-cvln5                              144m         365Mi           
+kube-system           cilium-envoy-g9wfn                        14m          17Mi            
+kube-system           cilium-envoy-pp6dh                        16m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          12m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   63m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             1m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   2m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           9m           35Mi            
+
+=== 2026-12-08T15:25:06.256142+00:00 ===
+load 10.86 11.30 9.87 17/1253 138045
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5327011840   189681664    20291584  3098996736  2938351616
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26431004672 3637043200  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    358m         17%      900Mi           54%         
+k3d-hydranet-mn-server-0   743m         37%      1283Mi          56%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            1m           6Mi             
+hydranet-envoy-test   backend-worker                            6m           6Mi             
+hydranet-envoy-test   receiver-server                           6m           6Mi             
+hydranet-envoy-test   receiver-worker                           5m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-020-1bb4f                             21m          7Mi             
+kube-system           cilium-2tj8z                              162m         527Mi           
+kube-system           cilium-cvln5                              226m         369Mi           
+kube-system           cilium-envoy-g9wfn                        11m          17Mi            
+kube-system           cilium-envoy-pp6dh                        9m           42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   60m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           12m          35Mi            
+
+=== 2026-12-08T15:25:36.734975+00:00 ===
+load 8.07 10.57 9.67 2/1236 138383
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5319946240   196558848    20160512  3099054080  2945417216
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26431102976 3636944896  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    211m         10%      898Mi           54%         
+k3d-hydranet-mn-server-0   618m         30%      1273Mi          56%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            4m           6Mi             
+hydranet-envoy-test   backend-worker                            6m           6Mi             
+hydranet-envoy-test   receiver-server                           4m           7Mi             
+hydranet-envoy-test   receiver-worker                           5m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-021-2df17                             20m          6Mi             
+kube-system           cilium-2tj8z                              76m          526Mi           
+kube-system           cilium-cvln5                              168m         366Mi           
+kube-system           cilium-envoy-g9wfn                        13m          17Mi            
+kube-system           cilium-envoy-pp6dh                        4m           42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          9m           49Mi            
+kube-system           coredns-d58955f79-dffzf                   70m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           10m          35Mi            
+
+=== 2026-12-08T15:26:07.200044+00:00 ===
+load 5.95 9.79 9.43 17/1245 138825
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5282086912   234176512    20295680  3099435008  2983276544
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26430668800 3637379072  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    181m         9%       898Mi           54%         
+k3d-hydranet-mn-server-0   413m         20%      1263Mi          56%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            5m           6Mi             
+hydranet-envoy-test   backend-worker                            4m           6Mi             
+hydranet-envoy-test   receiver-server                           0m           6Mi             
+hydranet-envoy-test   receiver-worker                           0m           6Mi             
+hydranet-mn-perf      control-server                            2m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-021-2df17                             20m          7Mi             
+kube-system           cilium-2tj8z                              64m          526Mi           
+kube-system           cilium-cvln5                              110m         366Mi           
+kube-system           cilium-envoy-g9wfn                        4m           17Mi            
+kube-system           cilium-envoy-pp6dh                        5m           42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          9m           49Mi            
+kube-system           coredns-d58955f79-dffzf                   37m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             1m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           10m          35Mi            
+
+=== 2026-12-08T15:26:37.667624+00:00 ===
+load 9.94 10.35 9.64 13/1253 139926
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5311291392   201424896    20426752  3103117312  2954072064
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26432401408 3635646464  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    368m         18%      910Mi           55%         
+k3d-hydranet-mn-server-0   674m         33%      1254Mi          55%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            5m           6Mi             
+hydranet-envoy-test   backend-worker                            6m           6Mi             
+hydranet-envoy-test   receiver-server                           3m           6Mi             
+hydranet-envoy-test   receiver-worker                           6m           7Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-021-2df17                             21m          6Mi             
+hydranet-mn-perf      src-022-5c48f                             27m          7Mi             
+kube-system           cilium-2tj8z                              97m          531Mi           
+kube-system           cilium-cvln5                              184m         367Mi           
+kube-system           cilium-envoy-g9wfn                        12m          17Mi            
+kube-system           cilium-envoy-pp6dh                        9m           42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          12m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   50m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             1m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   2m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           10m          35Mi            
+
+=== 2026-12-08T15:27:08.473560+00:00 ===
+load 8.88 10.04 9.55 3/1238 141174
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5302300672   207736832    20307968  3105677312  2963062784
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26433875968 3634171904  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    381m         19%      921Mi           56%         
+k3d-hydranet-mn-server-0   747m         37%      1263Mi          56%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            5m           6Mi             
+hydranet-envoy-test   backend-worker                            2m           6Mi             
+hydranet-envoy-test   receiver-server                           9m           6Mi             
+hydranet-envoy-test   receiver-worker                           8m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-023-dbb3b                             70m          6Mi             
+hydranet-mn-perf      src-024-b65aa                             74m          7Mi             
+kube-system           cilium-2tj8z                              135m         527Mi           
+kube-system           cilium-cvln5                              185m         366Mi           
+kube-system           cilium-envoy-g9wfn                        16m          17Mi            
+kube-system           cilium-envoy-pp6dh                        15m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          9m           49Mi            
+kube-system           coredns-d58955f79-dffzf                   98m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           10m          35Mi            
+
+=== 2026-12-08T15:27:39.591466+00:00 ===
+load 9.04 9.93 9.53 16/1264 142132
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5329821696   175616000    20570112  3110547456  2935541760
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26435780608 3632267264  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    268m         13%      910Mi           55%         
+k3d-hydranet-mn-server-0   642m         32%      1261Mi          55%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            1m           6Mi             
+hydranet-envoy-test   backend-worker                            1m           6Mi             
+hydranet-envoy-test   receiver-server                           9m           6Mi             
+hydranet-envoy-test   receiver-worker                           8m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-023-dbb3b                             19m          6Mi             
+hydranet-mn-perf      src-024-b65aa                             26m          7Mi             
+kube-system           cilium-2tj8z                              95m          527Mi           
+kube-system           cilium-cvln5                              190m         366Mi           
+kube-system           cilium-envoy-g9wfn                        16m          17Mi            
+kube-system           cilium-envoy-pp6dh                        12m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   84m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           35Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           11m          35Mi            
+
+=== 2026-12-08T15:28:10.513488+00:00 ===
+load 10.28 10.14 9.61 26/1253 143409
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5347360768   193900544    20455424  3091378176  2918002688
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26433826816 3634221056  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    510m         25%      920Mi           56%         
+k3d-hydranet-mn-server-0   826m         41%      1271Mi          56%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            10m          6Mi             
+hydranet-envoy-test   backend-worker                            4m           6Mi             
+hydranet-envoy-test   receiver-server                           7m           6Mi             
+hydranet-envoy-test   receiver-worker                           9m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-025-cbec3                             19m          6Mi             
+hydranet-mn-perf      src-026-c8170                             27m          7Mi             
+kube-system           cilium-2tj8z                              152m         527Mi           
+kube-system           cilium-cvln5                              197m         366Mi           
+kube-system           cilium-envoy-g9wfn                        13m          17Mi            
+kube-system           cilium-envoy-pp6dh                        11m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   93m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           36Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           10m          35Mi            
+
+=== 2026-12-08T15:28:41.992076+00:00 ===
+load 12.59 10.75 9.83 12/1255 144610
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5370945536   200196096    20426752  3044687872  2894417920
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26435801088 3632246784  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    355m         17%      915Mi           55%         
+k3d-hydranet-mn-server-0   838m         41%      1295Mi          57%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            2m           6Mi             
+hydranet-envoy-test   backend-worker                            1m           6Mi             
+hydranet-envoy-test   receiver-server                           9m           6Mi             
+hydranet-envoy-test   receiver-worker                           6m           6Mi             
+hydranet-mn-perf      control-server                            2m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-027-4496d                             42m          7Mi             
+kube-system           cilium-2tj8z                              113m         524Mi           
+kube-system           cilium-cvln5                              202m         366Mi           
+kube-system           cilium-envoy-g9wfn                        16m          17Mi            
+kube-system           cilium-envoy-pp6dh                        16m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          12m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   89m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             1m           36Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           11m          35Mi            
+
+=== 2026-12-08T15:29:12.644928+00:00 ===
+load 12.69 10.93 9.92 3/1265 145730
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5321519104   246525952    20598784  3047968768  2943844352
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26434629632 3633418240  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    298m         14%      917Mi           56%         
+k3d-hydranet-mn-server-0   706m         35%      1235Mi          54%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            1m           6Mi             
+hydranet-envoy-test   backend-worker                            4m           6Mi             
+hydranet-envoy-test   receiver-server                           9m           6Mi             
+hydranet-envoy-test   receiver-worker                           5m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-027-4496d                             18m          6Mi             
+hydranet-mn-perf      src-028-2db75                             26m          7Mi             
+kube-system           cilium-2tj8z                              118m         526Mi           
+kube-system           cilium-cvln5                              216m         366Mi           
+kube-system           cilium-envoy-g9wfn                        13m          17Mi            
+kube-system           cilium-envoy-pp6dh                        9m           42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          12m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   79m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             1m           37Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           11m          35Mi            
+
+=== 2026-12-08T15:29:43.603167+00:00 ===
+load 11.94 10.93 9.96 11/1244 146909
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5273243648   292081664    20471808  3050553344  2992119808
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26434912256 3633135616  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    523m         26%      927Mi           56%         
+k3d-hydranet-mn-server-0   829m         41%      1262Mi          56%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            6m           6Mi             
+hydranet-envoy-test   backend-worker                            8m           6Mi             
+hydranet-envoy-test   receiver-server                           6m           6Mi             
+hydranet-envoy-test   receiver-worker                           7m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            1m           6Mi             
+hydranet-mn-perf      src-029-e6f10                             45m          7Mi             
+hydranet-mn-perf      src-030-b8d94                             33m          7Mi             
+kube-system           cilium-2tj8z                              175m         526Mi           
+kube-system           cilium-cvln5                              238m         366Mi           
+kube-system           cilium-envoy-g9wfn                        11m          17Mi            
+kube-system           cilium-envoy-pp6dh                        13m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   101m         18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           37Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           10m          35Mi            
+
+=== 2026-12-08T15:30:14.451489+00:00 ===
+load 12.19 11.00 10.01 13/1236 148238
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5304037376   258179072    20459520  3053641728  2961326080
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26435588096 3632459776  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    332m         16%      931Mi           56%         
+k3d-hydranet-mn-server-0   785m         39%      1262Mi          56%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            4m           6Mi             
+hydranet-envoy-test   backend-worker                            4m           6Mi             
+hydranet-envoy-test   receiver-server                           9m           6Mi             
+hydranet-envoy-test   receiver-worker                           8m           6Mi             
+hydranet-mn-perf      control-server                            2m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-031-6d838                             20m          6Mi             
+hydranet-mn-perf      src-032-4975a                             47m          6Mi             
+kube-system           cilium-2tj8z                              177m         526Mi           
+kube-system           cilium-cvln5                              227m         368Mi           
+kube-system           cilium-envoy-g9wfn                        12m          17Mi            
+kube-system           cilium-envoy-pp6dh                        15m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   91m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           37Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           9m           35Mi            
+
+=== 2026-12-08T15:30:45.812279+00:00 ===
+load 11.43 10.85 9.99 13/1263 149212
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5319614464   240394240    20619264  3056017408  2945748992
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26437259264 3630788608  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    330m         16%      925Mi           56%         
+k3d-hydranet-mn-server-0   706m         35%      1279Mi          56%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            1m           6Mi             
+hydranet-envoy-test   backend-worker                            1m           6Mi             
+hydranet-envoy-test   receiver-server                           9m           6Mi             
+hydranet-envoy-test   receiver-worker                           8m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-031-6d838                             18m          6Mi             
+hydranet-mn-perf      src-032-4975a                             26m          6Mi             
+hydranet-mn-perf      src-033-7cb70                             50m          7Mi             
+kube-system           cilium-2tj8z                              93m          518Mi           
+kube-system           cilium-cvln5                              162m         367Mi           
+kube-system           cilium-envoy-g9wfn                        16m          17Mi            
+kube-system           cilium-envoy-pp6dh                        15m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   78m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             1m           37Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           10m          35Mi            
+
+=== 2026-12-08T15:31:16.717102+00:00 ===
+load 12.47 11.20 10.13 25/1247 150505
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5299470336   258064384    20504576  3058376704  2965893120
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26435624960 3632422912  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    426m         21%      911Mi           55%         
+k3d-hydranet-mn-server-0   788m         39%      1258Mi          55%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            5m           6Mi             
+hydranet-envoy-test   backend-worker                            4m           6Mi             
+hydranet-envoy-test   receiver-server                           5m           6Mi             
+hydranet-envoy-test   receiver-worker                           6m           6Mi             
+hydranet-mn-perf      control-server                            2m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-033-7cb70                             20m          7Mi             
+hydranet-mn-perf      src-034-0d5b0                             65m          7Mi             
+kube-system           cilium-2tj8z                              194m         518Mi           
+kube-system           cilium-cvln5                              205m         367Mi           
+kube-system           cilium-envoy-g9wfn                        15m          17Mi            
+kube-system           cilium-envoy-pp6dh                        12m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          12m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   90m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           37Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           11m          37Mi            
+
+=== 2026-12-08T15:31:47.653801+00:00 ===
+load 13.90 11.70 10.34 5/1241 151767
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5307875328   247767040    20373504  3060137984  2957488128
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26436763648 3631284224  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    395m         19%      924Mi           56%         
+k3d-hydranet-mn-server-0   754m         37%      1270Mi          56%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            5m           6Mi             
+hydranet-envoy-test   backend-worker                            6m           6Mi             
+hydranet-envoy-test   receiver-server                           9m           6Mi             
+hydranet-envoy-test   receiver-worker                           8m           6Mi             
+hydranet-mn-perf      control-server                            2m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-035-a70ec                             20m          6Mi             
+hydranet-mn-perf      src-036-01625                             52m          7Mi             
+kube-system           cilium-2tj8z                              121m         518Mi           
+kube-system           cilium-cvln5                              247m         371Mi           
+kube-system           cilium-envoy-g9wfn                        13m          17Mi            
+kube-system           cilium-envoy-pp6dh                        13m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   110m         18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             1m           37Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           9m           37Mi            
+
+=== 2026-12-08T15:32:18.442246+00:00 ===
+load 10.43 11.05 10.17 22/1272 152799
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5339197440   216510464    20652032  3060350976  2926166016
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26436075520 3631972352  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    295m         14%      911Mi           55%         
+k3d-hydranet-mn-server-0   735m         36%      1274Mi          56%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            1m           6Mi             
+hydranet-envoy-test   backend-worker                            1m           6Mi             
+hydranet-envoy-test   receiver-server                           8m           6Mi             
+hydranet-envoy-test   receiver-worker                           8m           6Mi             
+hydranet-mn-perf      control-server                            2m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-035-a70ec                             18m          6Mi             
+hydranet-mn-perf      src-036-01625                             26m          6Mi             
+hydranet-mn-perf      src-037-7deb3                             70m          7Mi             
+kube-system           cilium-2tj8z                              96m          518Mi           
+kube-system           cilium-cvln5                              188m         369Mi           
+kube-system           cilium-envoy-g9wfn                        16m          17Mi            
+kube-system           cilium-envoy-pp6dh                        15m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   79m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             1m           37Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           9m           37Mi            
+
+=== 2026-12-08T15:32:49.561694+00:00 ===
+load 11.85 11.33 10.29 2/1251 154010
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5335973888   218824704    20525056  3061129216  2929389568
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26436530176 3631517696  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    482m         24%      913Mi           55%         
+k3d-hydranet-mn-server-0   767m         38%      1262Mi          56%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            5m           6Mi             
+hydranet-envoy-test   backend-worker                            5m           6Mi             
+hydranet-envoy-test   receiver-server                           5m           6Mi             
+hydranet-envoy-test   receiver-worker                           5m           6Mi             
+hydranet-mn-perf      control-server                            2m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-037-7deb3                             19m          6Mi             
+hydranet-mn-perf      src-038-1f42d                             26m          6Mi             
+kube-system           cilium-2tj8z                              173m         519Mi           
+kube-system           cilium-cvln5                              254m         369Mi           
+kube-system           cilium-envoy-g9wfn                        10m          17Mi            
+kube-system           cilium-envoy-pp6dh                        12m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          11m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   91m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           37Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           11m          37Mi            
+
+=== 2026-12-08T15:33:20.928106+00:00 ===
+load 12.74 11.64 10.43 14/1260 155355
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5378134016   173056000    20508672  3064721408  2887229440
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26436460544 3631587328  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    458m         22%      925Mi           56%         
+k3d-hydranet-mn-server-0   773m         38%      1284Mi          57%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            1m           6Mi             
+hydranet-envoy-test   backend-worker                            6m           6Mi             
+hydranet-envoy-test   receiver-server                           9m           6Mi             
+hydranet-envoy-test   receiver-worker                           8m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-039-60825                             21m          7Mi             
+hydranet-mn-perf      src-040-09b29                             74m          7Mi             
+kube-system           cilium-2tj8z                              126m         519Mi           
+kube-system           cilium-cvln5                              204m         370Mi           
+kube-system           cilium-envoy-g9wfn                        16m          17Mi            
+kube-system           cilium-envoy-pp6dh                        15m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   78m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           37Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           39Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           9m           37Mi            
+
+=== 2026-12-08T15:33:51.691964+00:00 ===
+load 10.38 11.22 10.33 23/1248 156304
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5320036352   253259776    20537344  3042648064  2945327104
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26437644288 3630403584  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    276m         13%      858Mi           52%         
+k3d-hydranet-mn-server-0   732m         36%      1284Mi          57%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            4m           6Mi             
+hydranet-envoy-test   backend-worker                            1m           6Mi             
+hydranet-envoy-test   receiver-server                           10m          7Mi             
+hydranet-envoy-test   receiver-worker                           8m           6Mi             
+hydranet-mn-perf      control-server                            2m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-039-60825                             19m          6Mi             
+hydranet-mn-perf      src-040-09b29                             25m          6Mi             
+kube-system           cilium-2tj8z                              103m         474Mi           
+kube-system           cilium-cvln5                              234m         366Mi           
+kube-system           cilium-envoy-g9wfn                        14m          17Mi            
+kube-system           cilium-envoy-pp6dh                        13m          42Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   82m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           37Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           41Mi            
+kube-system           metrics-server-74889fb6f9-pb9mh           10m          37Mi            
+
+=== 2026-12-08T15:34:22.454799+00:00 ===
+load 7.91 10.58 10.15 1/1216 156789
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5325029376   294838272    20295680  2995834880  2940334080
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26434781184 3633266688  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    251m         12%      804Mi           49%         
+k3d-hydranet-mn-server-0   531m         26%      1206Mi          53%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            5m           7Mi             
+hydranet-envoy-test   backend-worker                            4m           7Mi             
+hydranet-envoy-test   receiver-server                           3m           6Mi             
+hydranet-envoy-test   receiver-worker                           2m           6Mi             
+hydranet-mn-perf      control-server                            2m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-041-3b11e                             18m          7Mi             
+kube-system           cilium-2tj8z                              143m         474Mi           
+kube-system           cilium-cvln5                              144m         366Mi           
+kube-system           cilium-envoy-g9wfn                        9m           17Mi            
+kube-system           cilium-envoy-pp6dh                        15m          15Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          21m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   87m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             1m           38Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           9Mi             
+kube-system           metrics-server-74889fb6f9-pb9mh           9m           37Mi            
+
+=== 2026-12-08T15:34:52.915822+00:00 ===
+load 5.57 9.72 9.87 3/1223 157026
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5325045760   294141952    20295680  2996514816  2940317696
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26434928640 3633119232  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    155m         7%       801Mi           48%         
+k3d-hydranet-mn-server-0   366m         18%      1207Mi          53%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            4m           6Mi             
+hydranet-envoy-test   backend-worker                            5m           7Mi             
+hydranet-envoy-test   receiver-server                           0m           6Mi             
+hydranet-envoy-test   receiver-worker                           0m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-041-3b11e                             19m          7Mi             
+kube-system           cilium-2tj8z                              47m          473Mi           
+kube-system           cilium-cvln5                              107m         366Mi           
+kube-system           cilium-envoy-g9wfn                        5m           17Mi            
+kube-system           cilium-envoy-pp6dh                        4m           15Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          10m          50Mi            
+kube-system           coredns-d58955f79-dffzf                   37m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             1m           38Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           9Mi             
+kube-system           metrics-server-74889fb6f9-pb9mh           8m           24Mi            
+
+=== 2026-12-08T15:35:23.314686+00:00 ===
+load 3.95 8.94 9.61 2/1216 157274
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5309300736   309186560    20295680  2997215232  2956062720
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26435014656 3633033216  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    135m         6%       802Mi           49%         
+k3d-hydranet-mn-server-0   376m         18%      1207Mi          53%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            4m           6Mi             
+hydranet-envoy-test   backend-worker                            4m           6Mi             
+hydranet-envoy-test   receiver-server                           0m           6Mi             
+hydranet-envoy-test   receiver-worker                           0m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-041-3b11e                             18m          7Mi             
+kube-system           cilium-2tj8z                              47m          471Mi           
+kube-system           cilium-cvln5                              113m         366Mi           
+kube-system           cilium-envoy-g9wfn                        4m           17Mi            
+kube-system           cilium-envoy-pp6dh                        4m           15Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          9m           50Mi            
+kube-system           coredns-d58955f79-dffzf                   37m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           38Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           9Mi             
+kube-system           metrics-server-74889fb6f9-pb9mh           9m           24Mi            
+
+=== 2026-12-08T15:35:53.684593+00:00 ===
+load 2.72 8.17 9.33 9/1213 157498
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5281304576   336842752    20295680  2997555200  2984058880
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26435149824 3632898048  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    135m         6%       798Mi           48%         
+k3d-hydranet-mn-server-0   359m         17%      1207Mi          53%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            4m           7Mi             
+hydranet-envoy-test   backend-worker                            5m           6Mi             
+hydranet-envoy-test   receiver-server                           0m           6Mi             
+hydranet-envoy-test   receiver-worker                           0m           6Mi             
+hydranet-mn-perf      control-server                            2m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-041-3b11e                             20m          6Mi             
+kube-system           cilium-2tj8z                              49m          471Mi           
+kube-system           cilium-cvln5                              108m         365Mi           
+kube-system           cilium-envoy-g9wfn                        5m           17Mi            
+kube-system           cilium-envoy-pp6dh                        5m           15Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          8m           50Mi            
+kube-system           coredns-d58955f79-dffzf                   37m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             2m           38Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           9Mi             
+kube-system           metrics-server-74889fb6f9-pb9mh           8m           24Mi            
+
+=== 2026-12-08T15:36:24.090551+00:00 ===
+load 1.91 7.45 9.05 1/1209 157722
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5280837632   336736256    20295680  2998128640  2984525824
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26435301376 3632746496  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    141m         7%       798Mi           48%         
+k3d-hydranet-mn-server-0   371m         18%      1205Mi          53%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            4m           6Mi             
+hydranet-envoy-test   backend-worker                            5m           6Mi             
+hydranet-envoy-test   receiver-server                           0m           6Mi             
+hydranet-envoy-test   receiver-worker                           0m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+hydranet-mn-perf      src-041-3b11e                             20m          7Mi             
+kube-system           cilium-2tj8z                              48m          471Mi           
+kube-system           cilium-cvln5                              105m         366Mi           
+kube-system           cilium-envoy-g9wfn                        4m           17Mi            
+kube-system           cilium-envoy-pp6dh                        4m           15Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          11m          49Mi            
+kube-system           coredns-d58955f79-dffzf                   38m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             1m           38Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           9Mi             
+kube-system           metrics-server-74889fb6f9-pb9mh           8m           24Mi            
+
+=== 2026-12-08T15:36:54.424987+00:00 ===
+load 1.75 6.87 8.81 2/1224 158124
+               total        used        free      shared  buff/cache   available
+Mem:      8265363456  5312868352   301690880    20172800  3001020416  2952495104
+Swap:              0           0           0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      30084825088 26434609152 3633438720  88% /
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-hydranet-mn-agent-0    143m         7%       785Mi           47%         
+k3d-hydranet-mn-server-0   362m         18%      1218Mi          54%         
+NAMESPACE             NAME                                      CPU(cores)   MEMORY(bytes)   
+hydranet-envoy-test   backend-server                            4m           6Mi             
+hydranet-envoy-test   backend-worker                            4m           6Mi             
+hydranet-envoy-test   receiver-server                           0m           6Mi             
+hydranet-envoy-test   receiver-worker                           0m           6Mi             
+hydranet-mn-perf      control-server                            1m           7Mi             
+hydranet-mn-perf      control-worker                            2m           6Mi             
+kube-system           cilium-2tj8z                              52m          458Mi           
+kube-system           cilium-cvln5                              109m         365Mi           
+kube-system           cilium-envoy-g9wfn                        4m           17Mi            
+kube-system           cilium-envoy-pp6dh                        4m           15Mi            
+kube-system           cilium-operator-6c987dd86c-fwl9w          8m           49Mi            
+kube-system           coredns-d58955f79-dffzf                   35m          18Mi            
+kube-system           hubble-relay-78dffb9bc7-k2jk2             1m           38Mi            
+kube-system           local-path-provisioner-5f855fd5cb-6wqx6   1m           9Mi             
+kube-system           metrics-server-74889fb6f9-pb9mh           7m           24Mi            

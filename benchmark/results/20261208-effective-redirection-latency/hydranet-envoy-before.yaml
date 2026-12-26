@@ -1,0 +1,37 @@
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideEnvoyConfig
+metadata:
+  creationTimestamp: "2026-12-02T05:32:07Z"
+  generation: 1
+  name: hydranet-envoy
+  resourceVersion: "67349"
+  uid: 1b4ffa47-252d-4a63-ade0-97aa399bdbe2
+spec:
+  backendServices:
+  - name: hydranet-test-receiver
+    namespace: hydranet-envoy-test
+    number:
+    - "8080"
+  resources:
+  - '@type': type.googleapis.com/envoy.config.listener.v3.Listener
+    address:
+      socket_address:
+        address: 127.0.0.1
+        port_value: 11304
+        protocol: TCP
+    filter_chains:
+    - filters:
+      - name: envoy.filters.network.tcp_proxy
+        typed_config:
+          '@type': type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+          cluster: hydranet-envoy-test:hydranet-test-receiver:8080
+          idle_timeout: 300s
+          stat_prefix: hydranet_redirect
+    name: hydranet-redirect
+  - '@type': type.googleapis.com/envoy.config.cluster.v3.Cluster
+    connect_timeout: 5s
+    eds_cluster_config:
+      service_name: hydranet-envoy-test/hydranet-test-receiver:8080
+    lb_policy: ROUND_ROBIN
+    name: hydranet-envoy-test:hydranet-test-receiver:8080
+    type: EDS

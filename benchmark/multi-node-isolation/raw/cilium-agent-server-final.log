@@ -1,0 +1,3 @@
+time=2026-12-08T09:51:42.536260836Z level=info msg="Imported CiliumNetworkPolicy" module=agent.controlplane.policy-k8s-watcher ciliumNetworkPolicyName=hydranet-isolation k8sApiVersion="" k8sNamespace=""
+time=2026-12-08T09:53:59.223750159Z level=info msg="Starting GC of connection tracking" module=agent.datapath.maps.ct-nat-map-gc first=false
+time=2026-12-08T09:53:59.268015313Z level=info msg="Conntrack garbage collector interval recalculated" module=agent.datapath.maps.ct-nat-map-gc expectedPrevInterval=7m30s actualPrevInterval=7m30.025397804s newInterval=11m15s deleteRatio=0.0116729736328125 adjustedDeleteRatio=0.0116729736328125

@@ -1,0 +1,10 @@
+REPOSITORY                 TAG            DIGEST                                                                    IMAGE ID                                                                  CREATED        SIZE
+hydranet-benchmark         local          sha256:03dc965a0d850fcb1621994883bc7dc1e064fa65302104019e0b95a053ebd3cf   sha256:03dc965a0d850fcb1621994883bc7dc1e064fa65302104019e0b95a053ebd3cf   7 days ago     22.4MB
+hydranet-agent             benchmark      sha256:dd76a48aaefe9dfd000a8fe46c9f698dded3d73beb67855ec56faf82361eb227   sha256:dd76a48aaefe9dfd000a8fe46c9f698dded3d73beb67855ec56faf82361eb227   7 days ago     37MB
+hydranet-agent             demo           sha256:c809a4eda4c6e091fc91e624f00c431ca1b0dfa7ebe2b7d499c42438185e0d88   sha256:c809a4eda4c6e091fc91e624f00c431ca1b0dfa7ebe2b7d499c42438185e0d88   3 weeks ago    30.5MB
+golang                     1.27-alpine    sha256:eb61c3873c97416fff0116553fff65d67a3549f72e11d9758849a689cdd8b523   sha256:eb61c3873c97416fff0116553fff65d67a3549f72e11d9758849a689cdd8b523   3 weeks ago    382MB
+alpine                     3.22           sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f   sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f   4 weeks ago    12.9MB
+rancher/k3s                v1.37.2-k3s1   sha256:21ea6e0fac4e3930c2ce8aa40ddd41a8b18cb3e9a0222c030dc005e7e88c4332   sha256:21ea6e0fac4e3930c2ce8aa40ddd41a8b18cb3e9a0222c030dc005e7e88c4332   4 weeks ago    379MB
+ghcr.io/k3d-io/k3d-tools   5.9.0          sha256:c57abce697e66feeb826922718738fe186b47779312d49d4e51e6fb9b8a6f34d   sha256:c57abce697e66feeb826922718738fe186b47779312d49d4e51e6fb9b8a6f34d   6 months ago   35MB
+ghcr.io/k3d-io/k3d-proxy   5.9.0          sha256:7be40abfeb6ac9a81d0d4157a7cbf3aacc68a64a1780ca2efb160f1aea915177   sha256:7be40abfeb6ac9a81d0d4157a7cbf3aacc68a64a1780ca2efb160f1aea915177   6 months ago   106MB
+busybox                    1.36           sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662   sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662   3 years ago    6.76MB

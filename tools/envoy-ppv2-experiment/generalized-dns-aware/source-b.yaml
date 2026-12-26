@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: source-b
+  namespace: hydranet-generalized-dns-test
+  labels:
+    app: generalized-dns-source
+    hydranet.io/pod-id: generalized-dns-source-b
+    hydranet.io/experiment: generalized-dns-aware
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - name: source
+    image: python:3.13-alpine
+    command: [python, -u, -c, "import time; time.sleep(864000)"]
+    resources: {requests: {cpu: 10m, memory: 24Mi}, limits: {cpu: 100m, memory: 64Mi}}
+    volumeMounts: [{name: code, mountPath: /test, readOnly: true}]
+  volumes: [{name: code, configMap: {name: generalized-dns-test-code}}]

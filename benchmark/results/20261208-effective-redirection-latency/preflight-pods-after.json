@@ -1,0 +1,485 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "hydranet.io/benchmark-trial": "1",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"annotations\":{\"hydranet.io/benchmark-trial\":\"1\"},\"labels\":{\"app\":\"hydranet-effective-redirect-probe\",\"hydranet.io/benchmark-role\":\"target\",\"hydranet.io/pod-id\":\"a5d73307-460b-4064-a3bb-0be3e86d028c\"},\"name\":\"target-01\",\"namespace\":\"hydranet-effective-redirect\"},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"command\":[\"python\",\"-u\",\"/probe.py\"],\"env\":[{\"name\":\"POD_NAME\",\"value\":\"target-01\"},{\"name\":\"TARGET_HOST\",\"value\":\"hydranet-test-receiver.hydranet-envoy-test.svc\"},{\"name\":\"TARGET_PORT\",\"value\":\"8080\"},{\"name\":\"INTERVAL_MS\",\"value\":\"50\"},{\"name\":\"TIMEOUT_SECONDS\",\"value\":\"0.3\"}],\"image\":\"python:3.13-alpine\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"probe\",\"resources\":{\"limits\":{\"cpu\":\"50m\",\"memory\":\"48Mi\"},\"requests\":{\"cpu\":\"5m\",\"memory\":\"24Mi\"}},\"volumeMounts\":[{\"mountPath\":\"/probe.py\",\"name\":\"probe\",\"readOnly\":true,\"subPath\":\"probe.py\"}]}],\"volumes\":[{\"configMap\":{\"name\":\"tcp-probe\"},\"name\":\"probe\"}]}}\n"
+                },
+                "creationTimestamp": "2026-12-08T07:08:07Z",
+                "generation": 1,
+                "labels": {
+                    "app": "hydranet-effective-redirect-probe",
+                    "hydranet.io/benchmark-role": "target",
+                    "hydranet.io/pod-id": "a5d73307-460b-4064-a3bb-0be3e86d028c"
+                },
+                "name": "target-01",
+                "namespace": "hydranet-effective-redirect",
+                "resourceVersion": "132983",
+                "uid": "3e26a9d2-210c-484d-9ee0-bdbe995fd804"
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "command": [
+                            "python",
+                            "-u",
+                            "/probe.py"
+                        ],
+                        "env": [
+                            {
+                                "name": "POD_NAME",
+                                "value": "target-01"
+                            },
+                            {
+                                "name": "TARGET_HOST",
+                                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+                            },
+                            {
+                                "name": "TARGET_PORT",
+                                "value": "8080"
+                            },
+                            {
+                                "name": "INTERVAL_MS",
+                                "value": "50"
+                            },
+                            {
+                                "name": "TIMEOUT_SECONDS",
+                                "value": "0.3"
+                            }
+                        ],
+                        "image": "python:3.13-alpine",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "probe",
+                        "resources": {
+                            "limits": {
+                                "cpu": "50m",
+                                "memory": "48Mi"
+                            },
+                            "requests": {
+                                "cpu": "5m",
+                                "memory": "24Mi"
+                            }
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/probe.py",
+                                "name": "probe",
+                                "readOnly": true,
+                                "subPath": "probe.py"
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "hydranet-vm",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "tcp-probe"
+                        },
+                        "name": "probe"
+                    }
+                ]
+            },
+            "status": {
+                "allocatedResources": {
+                    "cpu": "5m",
+                    "memory": "24Mi"
+                },
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-08T07:08:10Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-08T07:08:07Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-08T07:08:11Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-08T07:08:11Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-08T07:08:07Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "allocatedResources": {
+                            "cpu": "5m",
+                            "memory": "24Mi"
+                        },
+                        "containerID": "containerd://d09a54cdf59ffe7cf8bb0e76a815d5db7f9b361c107a6cf29971b75da2c1193f",
+                        "image": "docker.io/library/python:3.13-alpine",
+                        "imageID": "docker.io/library/python@sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e",
+                        "lastState": {},
+                        "name": "probe",
+                        "ready": true,
+                        "resources": {
+                            "limits": {
+                                "cpu": "50m",
+                                "memory": "48Mi"
+                            },
+                            "requests": {
+                                "cpu": "5m",
+                                "memory": "24Mi"
+                            }
+                        },
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-08T07:08:11Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 0,
+                                "supplementalGroups": [
+                                    0,
+                                    1,
+                                    2,
+                                    3,
+                                    4,
+                                    6,
+                                    10,
+                                    11,
+                                    20,
+                                    26,
+                                    27
+                                ],
+                                "uid": 0
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/probe.py",
+                                "name": "probe",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "172.16.0.4",
+                "hostIPs": [
+                    {
+                        "ip": "172.16.0.4"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "10.42.0.125",
+                "podIPs": [
+                    {
+                        "ip": "10.42.0.125"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "resources": {
+                    "limits": {
+                        "cpu": "50m",
+                        "memory": "48Mi"
+                    },
+                    "requests": {
+                        "memory": "24Mi"
+                    }
+                },
+                "startTime": "2026-12-08T07:08:07Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "hydranet.io/benchmark-trial": "control",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"annotations\":{\"hydranet.io/benchmark-trial\":\"control\"},\"labels\":{\"app\":\"hydranet-effective-redirect-probe\",\"hydranet.io/benchmark-role\":\"control\",\"hydranet.io/pod-id\":\"214e8bf8-bcf6-418b-ba6b-2f30df019877\"},\"name\":\"control\",\"namespace\":\"hydranet-effective-redirect\"},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"command\":[\"python\",\"-u\",\"/probe.py\"],\"env\":[{\"name\":\"POD_NAME\",\"value\":\"control\"},{\"name\":\"TARGET_HOST\",\"value\":\"hydranet-test-receiver.hydranet-envoy-test.svc\"},{\"name\":\"TARGET_PORT\",\"value\":\"8080\"},{\"name\":\"INTERVAL_MS\",\"value\":\"50\"},{\"name\":\"TIMEOUT_SECONDS\",\"value\":\"0.3\"}],\"image\":\"python:3.13-alpine\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"probe\",\"resources\":{\"limits\":{\"cpu\":\"50m\",\"memory\":\"48Mi\"},\"requests\":{\"cpu\":\"5m\",\"memory\":\"24Mi\"}},\"volumeMounts\":[{\"mountPath\":\"/probe.py\",\"name\":\"probe\",\"readOnly\":true,\"subPath\":\"probe.py\"}]}],\"volumes\":[{\"configMap\":{\"name\":\"tcp-probe\"},\"name\":\"probe\"}]}}\n"
+                },
+                "creationTimestamp": "2026-12-08T07:08:07Z",
+                "generation": 1,
+                "labels": {
+                    "app": "hydranet-effective-redirect-probe",
+                    "hydranet.io/benchmark-role": "control",
+                    "hydranet.io/pod-id": "214e8bf8-bcf6-418b-ba6b-2f30df019877"
+                },
+                "name": "control",
+                "namespace": "hydranet-effective-redirect",
+                "resourceVersion": "132970",
+                "uid": "8d556f65-dc46-4cd8-81c2-3e0dfad5b902"
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "command": [
+                            "python",
+                            "-u",
+                            "/probe.py"
+                        ],
+                        "env": [
+                            {
+                                "name": "POD_NAME",
+                                "value": "control"
+                            },
+                            {
+                                "name": "TARGET_HOST",
+                                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+                            },
+                            {
+                                "name": "TARGET_PORT",
+                                "value": "8080"
+                            },
+                            {
+                                "name": "INTERVAL_MS",
+                                "value": "50"
+                            },
+                            {
+                                "name": "TIMEOUT_SECONDS",
+                                "value": "0.3"
+                            }
+                        ],
+                        "image": "python:3.13-alpine",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "probe",
+                        "resources": {
+                            "limits": {
+                                "cpu": "50m",
+                                "memory": "48Mi"
+                            },
+                            "requests": {
+                                "cpu": "5m",
+                                "memory": "24Mi"
+                            }
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/probe.py",
+                                "name": "probe",
+                                "readOnly": true,
+                                "subPath": "probe.py"
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "hydranet-vm",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "tcp-probe"
+                        },
+                        "name": "probe"
+                    }
+                ]
+            },
+            "status": {
+                "allocatedResources": {
+                    "cpu": "5m",
+                    "memory": "24Mi"
+                },
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-08T07:08:11Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-08T07:08:07Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-08T07:08:11Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-08T07:08:11Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-08T07:08:07Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "allocatedResources": {
+                            "cpu": "5m",
+                            "memory": "24Mi"
+                        },
+                        "containerID": "containerd://21be67cc0ae3e9a6ad42e20b7da294d24c05b19af9d93cb01fc758a7ebcb4da4",
+                        "image": "docker.io/library/python:3.13-alpine",
+                        "imageID": "docker.io/library/python@sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e",
+                        "lastState": {},
+                        "name": "probe",
+                        "ready": true,
+                        "resources": {
+                            "limits": {
+                                "cpu": "50m",
+                                "memory": "48Mi"
+                            },
+                            "requests": {
+                                "cpu": "5m",
+                                "memory": "24Mi"
+                            }
+                        },
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-08T07:08:11Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 0,
+                                "supplementalGroups": [
+                                    0,
+                                    1,
+                                    2,
+                                    3,
+                                    4,
+                                    6,
+                                    10,
+                                    11,
+                                    20,
+                                    26,
+                                    27
+                                ],
+                                "uid": 0
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/probe.py",
+                                "name": "probe",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "172.16.0.4",
+                "hostIPs": [
+                    {
+                        "ip": "172.16.0.4"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "10.42.0.215",
+                "podIPs": [
+                    {
+                        "ip": "10.42.0.215"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "resources": {
+                    "limits": {
+                        "cpu": "50m",
+                        "memory": "48Mi"
+                    },
+                    "requests": {
+                        "memory": "24Mi"
+                    }
+                },
+                "startTime": "2026-12-08T07:08:07Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

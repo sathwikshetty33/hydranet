@@ -1,0 +1,336 @@
+[
+  {
+    "id": 780,
+    "spec": {
+      "label-configuration": {},
+      "options": {
+        "Debug": "Disabled",
+        "DebugLB": "Disabled",
+        "DebugPolicy": "Disabled",
+        "DropNotification": "Enabled",
+        "MonitorAggregationLevel": "Medium",
+        "PolicyAuditMode": "Disabled",
+        "PolicyVerdictNotification": "Enabled",
+        "SourceIPVerification": "Enabled",
+        "TraceNotification": "Enabled"
+      }
+    },
+    "status": {
+      "controllers": [
+        {
+          "configuration": {
+            "error-retry": true,
+            "error-retry-base": "2s",
+            "interval": "1s"
+          },
+          "name": "endpoint-780-regeneration-recovery",
+          "status": {
+            "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+            "last-success-timestamp": "0001-01-01T00:00:00.000Z"
+          },
+          "uuid": "4d81c993-ba19-4165-993e-5c226107cc62"
+        },
+        {
+          "configuration": {
+            "error-retry": true,
+            "interval": "5m0s"
+          },
+          "name": "resolve-identity-780",
+          "status": {
+            "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+            "last-success-timestamp": "2026-12-08T07:08:08.220Z",
+            "success-count": 1
+          },
+          "uuid": "cde77e24-8ba1-4c4a-a886-0910f3058c9b"
+        },
+        {
+          "configuration": {
+            "error-retry": true
+          },
+          "name": "resolve-labels-hydranet-effective-redirect/target-01",
+          "status": {
+            "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+            "last-success-timestamp": "2026-12-08T07:08:08.219Z",
+            "success-count": 1
+          },
+          "uuid": "da81bf84-8b3c-44ff-9370-cc66be654bd9"
+        },
+        {
+          "configuration": {
+            "error-retry": true,
+            "interval": "15m0s"
+          },
+          "name": "sync-policymap-780",
+          "status": {
+            "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+            "last-success-timestamp": "2026-12-08T07:08:08.889Z",
+            "success-count": 1
+          },
+          "uuid": "fc08ae36-11f1-4d45-988a-d06230a950a2"
+        },
+        {
+          "configuration": {
+            "error-retry": true,
+            "interval": "10s"
+          },
+          "name": "sync-to-k8s-ciliumendpoint (780)",
+          "status": {
+            "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+            "last-success-timestamp": "2026-12-08T07:09:38.336Z",
+            "success-count": 11
+          },
+          "uuid": "8a2a8f2d-dcef-43f7-b3c3-8818e31dc6e0"
+        }
+      ],
+      "external-identifiers": {
+        "cni-attachment-id": "04109c93fbec840ecf1cb60182e1cb1e3e4f091e51c0ca85e9d85aae70b90193:eth0"
+      },
+      "health": {
+        "bpf": "OK",
+        "connected": true,
+        "overallHealth": "OK",
+        "policy": "OK"
+      },
+      "identity": {
+        "id": 6689,
+        "labels": [
+          "k8s:app=hydranet-effective-redirect-probe",
+          "k8s:hydranet.io/benchmark-role=target",
+          "k8s:hydranet.io/pod-id=a5d73307-460b-4064-a3bb-0be3e86d028c",
+          "k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208",
+          "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect",
+          "k8s:io.cilium.k8s.policy.cluster=default",
+          "k8s:io.cilium.k8s.policy.serviceaccount=default",
+          "k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect"
+        ]
+      },
+      "labels": {
+        "realized": {},
+        "security-relevant": [
+          "k8s:app=hydranet-effective-redirect-probe",
+          "k8s:hydranet.io/benchmark-role=target",
+          "k8s:hydranet.io/pod-id=a5d73307-460b-4064-a3bb-0be3e86d028c",
+          "k8s:io.cilium.k8s.namespace.labels.hydranet.io/benchmark=effective-redirect-20261208",
+          "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-effective-redirect",
+          "k8s:io.cilium.k8s.policy.cluster=default",
+          "k8s:io.cilium.k8s.policy.serviceaccount=default",
+          "k8s:io.kubernetes.pod.namespace=hydranet-effective-redirect"
+        ]
+      },
+      "log": [
+        {
+          "code": "OK",
+          "message": "Successfully regenerated endpoint program (Reason: SelectorPolicyStale)",
+          "state": "ready",
+          "timestamp": "2026-12-08T07:08:49Z"
+        }
+      ],
+      "networking": {
+        "addressing": [
+          {
+            "ipv4": "10.42.0.125",
+            "ipv4-pool-name": "default"
+          }
+        ],
+        "container-interface-name": "eth0",
+        "host-mac": "ca:82:ce:ab:39:da",
+        "interface-index": 29,
+        "interface-name": "lxccfe329f406ab",
+        "mac": "d2:71:ba:f9:56:fb"
+      },
+      "policy": {
+        "proxy-policy-revision": 10,
+        "proxy-statistics": [
+          {
+            "allocated-proxy-port": 15856,
+            "location": "egress",
+            "port": 1,
+            "protocol": "crd",
+            "statistics": {
+              "requests": {},
+              "responses": {}
+            }
+          },
+          {
+            "allocated-proxy-port": 15856,
+            "location": "egress",
+            "port": 54,
+            "protocol": "crd",
+            "statistics": {
+              "requests": {},
+              "responses": {}
+            }
+          }
+        ],
+        "realized": {
+          "allowed-egress-identities": [
+            2,
+            9,
+            10,
+            13
+          ],
+          "allowed-ingress-identities": [
+            0,
+            11,
+            12,
+            13,
+            14
+          ],
+          "build": 10,
+          "denied-egress-identities": null,
+          "denied-ingress-identities": null,
+          "id": 6689,
+          "l4": {
+            "egress": [
+              {
+                "derived-from-rules": [
+                  [
+                    "k8s:io.cilium.k8s.policy.derived-from=CiliumClusterwideNetworkPolicy",
+                    "k8s:io.cilium.k8s.policy.name=hydranet-isolation",
+                    "k8s:io.cilium.k8s.policy.uid=414cbd57-9b91-4b8a-a44c-57a7fd7151f5"
+                  ]
+                ],
+                "rule": "{\"tier\":200,\"port\":53,\"protocol\":\"TCP\",\"l7-rules\":[{\"\\u0026LabelSelector{MatchLabels:map[string]string{k8s:io.cilium.k8s.policy.cluster: default,},MatchExpressions:[]LabelSelectorRequirement{LabelSelectorRequirement{Key:k8s:io.kubernetes.pod.namespace,Operator:In,Values:[kube-system],},LabelSelectorRequirement{Key:k8s:k8s-app,Operator:In,Values:[kube-dns],},},}\":null}]}"
+              },
+              {
+                "derived-from-rules": [
+                  [
+                    "k8s:io.cilium.k8s.policy.derived-from=CiliumClusterwideNetworkPolicy",
+                    "k8s:io.cilium.k8s.policy.name=hydranet-isolation",
+                    "k8s:io.cilium.k8s.policy.uid=414cbd57-9b91-4b8a-a44c-57a7fd7151f5"
+                  ]
+                ],
+                "rule": "{\"tier\":200,\"port\":0,\"protocol\":\"ANY\",\"l7-rules\":[{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:aggregate-world: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":null},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:world-ipv4: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":null},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:world-ipv6: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":null},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:world: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":null}]}"
+              },
+              {
+                "derived-from-rules": [
+                  [
+                    "k8s:io.cilium.k8s.policy.derived-from=CiliumClusterwideNetworkPolicy",
+                    "k8s:io.cilium.k8s.policy.name=hydranet-isolation",
+                    "k8s:io.cilium.k8s.policy.uid=414cbd57-9b91-4b8a-a44c-57a7fd7151f5"
+                  ]
+                ],
+                "rule": "{\"tier\":200,\"port\":1,\"endPort\":52,\"protocol\":\"TCP\",\"l7-rules\":[{\"\\u0026LabelSelector{MatchLabels:map[string]string{k8s:io.cilium.k8s.policy.cluster: default,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:aggregate-cluster: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:health: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:host: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:ingress: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:init: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:kube-apiserver: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:remote-node: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:unmanaged: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}}]}"
+              },
+              {
+                "derived-from-rules": [
+                  [
+                    "k8s:io.cilium.k8s.policy.derived-from=CiliumClusterwideNetworkPolicy",
+                    "k8s:io.cilium.k8s.policy.name=hydranet-isolation",
+                    "k8s:io.cilium.k8s.policy.uid=414cbd57-9b91-4b8a-a44c-57a7fd7151f5"
+                  ]
+                ],
+                "rule": "{\"tier\":200,\"port\":54,\"endPort\":65535,\"protocol\":\"TCP\",\"l7-rules\":[{\"\\u0026LabelSelector{MatchLabels:map[string]string{k8s:io.cilium.k8s.policy.cluster: default,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:aggregate-cluster: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:health: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:host: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:ingress: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:init: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:kube-apiserver: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:remote-node: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:unmanaged: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}}]}"
+              },
+              {
+                "derived-from-rules": [
+                  [
+                    "k8s:io.cilium.k8s.policy.derived-from=CiliumClusterwideNetworkPolicy",
+                    "k8s:io.cilium.k8s.policy.name=hydranet-isolation",
+                    "k8s:io.cilium.k8s.policy.uid=414cbd57-9b91-4b8a-a44c-57a7fd7151f5"
+                  ]
+                ],
+                "rule": "{\"tier\":200,\"port\":53,\"protocol\":\"UDP\",\"l7-rules\":[{\"\\u0026LabelSelector{MatchLabels:map[string]string{k8s:io.cilium.k8s.policy.cluster: default,},MatchExpressions:[]LabelSelectorRequirement{LabelSelectorRequirement{Key:k8s:io.kubernetes.pod.namespace,Operator:In,Values:[kube-system],},LabelSelectorRequirement{Key:k8s:k8s-app,Operator:In,Values:[kube-dns],},},}\":null}]}"
+              }
+            ],
+            "ingress": []
+          },
+          "policy-enabled": "egress",
+          "policy-revision": 10
+        },
+        "spec": {
+          "allowed-egress-identities": [
+            2,
+            9,
+            10,
+            13
+          ],
+          "allowed-ingress-identities": [
+            0,
+            11,
+            12,
+            13,
+            14
+          ],
+          "build": 10,
+          "denied-egress-identities": null,
+          "denied-ingress-identities": null,
+          "id": 6689,
+          "l4": {
+            "egress": [
+              {
+                "derived-from-rules": [
+                  [
+                    "k8s:io.cilium.k8s.policy.derived-from=CiliumClusterwideNetworkPolicy",
+                    "k8s:io.cilium.k8s.policy.name=hydranet-isolation",
+                    "k8s:io.cilium.k8s.policy.uid=414cbd57-9b91-4b8a-a44c-57a7fd7151f5"
+                  ]
+                ],
+                "rule": "{\"tier\":200,\"port\":1,\"endPort\":52,\"protocol\":\"TCP\",\"l7-rules\":[{\"\\u0026LabelSelector{MatchLabels:map[string]string{k8s:io.cilium.k8s.policy.cluster: default,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:aggregate-cluster: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:health: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:host: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:ingress: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:init: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:kube-apiserver: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:remote-node: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:unmanaged: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}}]}"
+              },
+              {
+                "derived-from-rules": [
+                  [
+                    "k8s:io.cilium.k8s.policy.derived-from=CiliumClusterwideNetworkPolicy",
+                    "k8s:io.cilium.k8s.policy.name=hydranet-isolation",
+                    "k8s:io.cilium.k8s.policy.uid=414cbd57-9b91-4b8a-a44c-57a7fd7151f5"
+                  ]
+                ],
+                "rule": "{\"tier\":200,\"port\":54,\"endPort\":65535,\"protocol\":\"TCP\",\"l7-rules\":[{\"\\u0026LabelSelector{MatchLabels:map[string]string{k8s:io.cilium.k8s.policy.cluster: default,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:aggregate-cluster: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:health: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:host: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:ingress: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:init: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:kube-apiserver: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:remote-node: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:unmanaged: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":{\"listenerPriority\":1,\"listener\":\"/hydranet-envoy/hydranet-redirect\"}}]}"
+              },
+              {
+                "derived-from-rules": [
+                  [
+                    "k8s:io.cilium.k8s.policy.derived-from=CiliumClusterwideNetworkPolicy",
+                    "k8s:io.cilium.k8s.policy.name=hydranet-isolation",
+                    "k8s:io.cilium.k8s.policy.uid=414cbd57-9b91-4b8a-a44c-57a7fd7151f5"
+                  ]
+                ],
+                "rule": "{\"tier\":200,\"port\":53,\"protocol\":\"UDP\",\"l7-rules\":[{\"\\u0026LabelSelector{MatchLabels:map[string]string{k8s:io.cilium.k8s.policy.cluster: default,},MatchExpressions:[]LabelSelectorRequirement{LabelSelectorRequirement{Key:k8s:io.kubernetes.pod.namespace,Operator:In,Values:[kube-system],},LabelSelectorRequirement{Key:k8s:k8s-app,Operator:In,Values:[kube-dns],},},}\":null}]}"
+              },
+              {
+                "derived-from-rules": [
+                  [
+                    "k8s:io.cilium.k8s.policy.derived-from=CiliumClusterwideNetworkPolicy",
+                    "k8s:io.cilium.k8s.policy.name=hydranet-isolation",
+                    "k8s:io.cilium.k8s.policy.uid=414cbd57-9b91-4b8a-a44c-57a7fd7151f5"
+                  ]
+                ],
+                "rule": "{\"tier\":200,\"port\":53,\"protocol\":\"TCP\",\"l7-rules\":[{\"\\u0026LabelSelector{MatchLabels:map[string]string{k8s:io.cilium.k8s.policy.cluster: default,},MatchExpressions:[]LabelSelectorRequirement{LabelSelectorRequirement{Key:k8s:io.kubernetes.pod.namespace,Operator:In,Values:[kube-system],},LabelSelectorRequirement{Key:k8s:k8s-app,Operator:In,Values:[kube-dns],},},}\":null}]}"
+              },
+              {
+                "derived-from-rules": [
+                  [
+                    "k8s:io.cilium.k8s.policy.derived-from=CiliumClusterwideNetworkPolicy",
+                    "k8s:io.cilium.k8s.policy.name=hydranet-isolation",
+                    "k8s:io.cilium.k8s.policy.uid=414cbd57-9b91-4b8a-a44c-57a7fd7151f5"
+                  ]
+                ],
+                "rule": "{\"tier\":200,\"port\":0,\"protocol\":\"ANY\",\"l7-rules\":[{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:aggregate-world: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":null},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:world-ipv4: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":null},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:world-ipv6: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":null},{\"\\u0026LabelSelector{MatchLabels:map[string]string{reserved:world: ,},MatchExpressions:[]LabelSelectorRequirement{},}\":null}]}"
+              }
+            ],
+            "ingress": []
+          },
+          "policy-enabled": "egress",
+          "policy-revision": 10
+        }
+      },
+      "realized": {
+        "label-configuration": {},
+        "options": {
+          "Debug": "Disabled",
+          "DebugLB": "Disabled",
+          "DebugPolicy": "Disabled",
+          "DropNotification": "Enabled",
+          "MonitorAggregationLevel": "Medium",
+          "PolicyAuditMode": "Disabled",
+          "PolicyVerdictNotification": "Enabled",
+          "SourceIPVerification": "Enabled",
+          "TraceNotification": "Enabled"
+        }
+      },
+      "state": "ready"
+    }
+  }
+]
+

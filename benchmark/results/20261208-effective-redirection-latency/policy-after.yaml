@@ -1,0 +1,77 @@
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  creationTimestamp: "2026-12-08T07:21:59Z"
+  generation: 21
+  name: hydranet-isolation
+  resourceVersion: "134662"
+  uid: 5ed8eb16-b476-4484-b903-56342d5b38fa
+spec:
+  description: Redirect compromised Pod cluster-bound TCP traffic to Hydranet
+  egress:
+  - toEntities:
+    - cluster
+    toPorts:
+    - listener:
+        envoyConfig:
+          kind: CiliumClusterwideEnvoyConfig
+          name: hydranet-envoy
+        name: hydranet-redirect
+        priority: 1
+      ports:
+      - endPort: 52
+        port: "1"
+        protocol: TCP
+      - endPort: 65535
+        port: "54"
+        protocol: TCP
+  - toEndpoints:
+    - matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: In
+        values:
+        - kube-system
+      - key: k8s:k8s-app
+        operator: In
+        values:
+        - kube-dns
+    toPorts:
+    - ports:
+      - port: "53"
+        protocol: UDP
+      - port: "53"
+        protocol: TCP
+  - toEntities:
+    - world
+  endpointSelector:
+    matchExpressions:
+    - key: hydranet.io/pod-id
+      operator: In
+      values:
+      - 20708654-b2b4-4f25-b39a-1e39d30c4bfd
+      - 2a1d427a-c295-421f-b1bc-8d3d19275011
+      - 2d2322fd-ae42-4f48-a0b7-80ac843ca495
+      - 32d341ca-9230-4d78-97a6-b52c201c8419
+      - 420c051e-7bd2-47f2-b611-3f4cf680d355
+      - 5253e8c7-52fc-4064-901c-f30e670c353c
+      - 547bfffb-2c4e-4981-a221-43061b431aa6
+      - 5bf18ada-b72c-4433-b87c-adff8b3fd611
+      - 7983d455-a6ca-405c-9dce-2012c6abe434
+      - 8807e826-296d-4fd3-94c3-936307a6cd7f
+      - 91dc98d4-4df9-4f2c-a1c3-476b30a102cb
+      - a351e9b7-9fdd-4f63-93bd-69b7bcfcb46f
+      - a8fc6961-2041-48c1-8c7f-7603b62c704e
+      - d1432b10-1605-454b-a5c4-c6fe52feb727
+      - d70d3507-50e1-4fec-ab9e-0e0c6abbb933
+      - ddfda4d4-6c2d-4522-b05c-052720556e78
+      - eeddc5f6-af10-4f81-b6ee-517eee74395c
+      - f2f9f286-a210-4b9b-bbb5-8115e0ccf40d
+      - fc4a517d-f815-456a-8859-8a279eee1cb6
+      - ff7ecf80-3b8c-4839-b2a9-130a66ec9d77
+      - hydranet-no-pod-selected
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-08T07:21:59Z"
+    message: Policy validation succeeded
+    status: "True"
+    type: Valid

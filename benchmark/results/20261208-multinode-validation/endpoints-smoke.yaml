@@ -1,0 +1,366 @@
+apiVersion: v1
+items:
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T13:09:21Z"
+    generation: 1
+    labels:
+      app: hydranet-tcp-echo
+      pod-template-hash: 594769f8f6
+    name: hydranet-tcp-echo-594769f8f6-k8bmx
+    namespace: hydranet-envoy-test
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: hydranet-tcp-echo-594769f8f6-k8bmx
+      uid: 52f55bca-dba8-447f-ac62-8efeff223cd1
+    resourceVersion: "11702"
+    uid: bf2e8e4c-0f42-4cb7-b222-650e9b7a7e76
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: af62ba5ddcd49e67124403ba0cb46dbc17e219fc6f3b49548b2d9bd51ff1bde9:eth0
+    id: 2317
+    identity:
+      id: 22455
+      labels:
+      - gen:io.cilium.k8s.named-ports=tcp-echo.TCP.8080
+      - k8s:app=hydranet-tcp-echo
+      - k8s:io.cilium.k8s.namespace.labels.app.kubernetes.io/name=hydranet-envoy-test
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-envoy-test
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-envoy-test
+    named-ports:
+    - name: tcp-echo
+      port: 8080
+      protocol: TCP
+    networking:
+      addressing:
+      - ipv4: 10.52.0.142
+      node: 172.29.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T13:09:21Z"
+    generation: 1
+    labels:
+      app: hydranet-tcp-echo
+      pod-template-hash: 594769f8f6
+    name: hydranet-tcp-echo-594769f8f6-nrh6h
+    namespace: hydranet-envoy-test
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: hydranet-tcp-echo-594769f8f6-nrh6h
+      uid: 375f6d68-082c-4898-b6ec-659dd42c05a4
+    resourceVersion: "11703"
+    uid: 1e472f19-b9f3-4858-93f9-9e191b788128
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 3cdbd51d2d39c9ae4f4286d58598d4d2d4ba7dbb0ce71dc20c6f7e0a326e3b73:eth0
+    id: 203
+    identity:
+      id: 22455
+      labels:
+      - gen:io.cilium.k8s.named-ports=tcp-echo.TCP.8080
+      - k8s:app=hydranet-tcp-echo
+      - k8s:io.cilium.k8s.namespace.labels.app.kubernetes.io/name=hydranet-envoy-test
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-envoy-test
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-envoy-test
+    named-ports:
+    - name: tcp-echo
+      port: 8080
+      protocol: TCP
+    networking:
+      addressing:
+      - ipv4: 10.52.1.106
+      node: 172.29.0.3
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T13:12:58Z"
+    generation: 1
+    labels:
+      app: hydranet-live-target
+      hydranet.io/pod-id: 16ec2a23-f7ac-4e97-94d0-a74c5ff763a1
+    name: isolate-target
+    namespace: hydranet-live-wiring
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: isolate-target
+      uid: 25ac5660-a7d1-4f14-8f6c-75e144888c15
+    resourceVersion: "11989"
+    uid: 9065a931-1fbd-403a-889f-0390e9f2b531
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: d5e73f266f166d6d097ed0dedfb2147026fc04882da8a1e223d950384a088411:eth0
+    id: 3
+    identity:
+      id: 13827
+      labels:
+      - k8s:app=hydranet-live-target
+      - k8s:hydranet.io/pod-id=16ec2a23-f7ac-4e97-94d0-a74c5ff763a1
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-live-wiring
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-live-wiring
+    networking:
+      addressing:
+      - ipv4: 10.52.0.198
+      node: 172.29.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T13:12:58Z"
+    generation: 1
+    name: start-isolator
+    namespace: hydranet-live-wiring
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: start-isolator
+      uid: d665b031-73c0-4421-9638-962e98636161
+    resourceVersion: "11991"
+    uid: efd8c0a7-468d-44dc-a8d4-54d2663f4348
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: c34f7865e7c836db51c1114e4feedea0a70ff8c9dda0c2191d27761c7992cdc2:eth0
+    id: 1874
+    identity:
+      id: 4871
+      labels:
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-live-wiring
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=hydranet-live-test
+      - k8s:io.kubernetes.pod.namespace=hydranet-live-wiring
+    networking:
+      addressing:
+      - ipv4: 10.52.0.247
+      node: 172.29.0.4
+    service-account: hydranet-live-test
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T13:11:05Z"
+    generation: 1
+    labels:
+      app: baseline-client
+      hydranet.io/pod-id: benchmark-baseline-reserved
+    name: baseline-client
+    namespace: hydranet-multinode-test
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: baseline-client
+      uid: 05228b18-0dc1-4359-8485-96519436d0a4
+    resourceVersion: "11855"
+    uid: d25cb4f8-bb20-4e6b-a88b-6c1319adcdf2
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 1ae1092bc9736dec7b461d2b9135bba34f7f838af7617473ea8ab791ed5388eb:eth0
+    id: 1438
+    identity:
+      id: 24320
+      labels:
+      - k8s:app=baseline-client
+      - k8s:hydranet.io/pod-id=benchmark-baseline-reserved
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-multinode-test
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-multinode-test
+    networking:
+      addressing:
+      - ipv4: 10.52.0.208
+      node: 172.29.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T13:04:32Z"
+    generation: 1
+    labels:
+      k8s-app: kube-dns
+      pod-template-hash: d58955f79
+    name: coredns-d58955f79-dffzf
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: coredns-d58955f79-dffzf
+      uid: 333bcd25-ab81-427c-b5bb-4465f5a40f59
+    resourceVersion: "11257"
+    uid: 626bf70b-c3ec-4016-a130-2ed470b130d8
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 987f876aa54b58c45523f0813dffad47768524aabd47536620fad3f3c578e74b:eth0
+    id: 91
+    identity:
+      id: 20429
+      labels:
+      - gen:io.cilium.k8s.named-ports=dns.UDP.53_dns-tcp.TCP.53_metrics.TCP.9153
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kube-system
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=coredns
+      - k8s:io.kubernetes.pod.namespace=kube-system
+      - k8s:k8s-app=kube-dns
+    named-ports:
+    - name: dns
+      port: 53
+      protocol: UDP
+    - name: dns-tcp
+      port: 53
+      protocol: TCP
+    - name: metrics
+      port: 9153
+      protocol: TCP
+    networking:
+      addressing:
+      - ipv4: 10.52.1.229
+      node: 172.29.0.3
+    service-account: coredns
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T13:03:30Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/name: hubble-relay
+      app.kubernetes.io/part-of: cilium
+      helm.sh/chart: cilium-1.20.5
+      k8s-app: hubble-relay
+      pod-template-hash: 78dffb9bc7
+    name: hubble-relay-78dffb9bc7-k2jk2
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: hubble-relay-78dffb9bc7-k2jk2
+      uid: d4f3e02a-c494-4dce-a30d-0385ec839baf
+    resourceVersion: "11076"
+    uid: 1641c453-33f5-4800-ba08-f484a982fd69
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 8db7bb6965ddb7be16d53f6efbf7815c08a1adaa949b62bc301d0152e3b8bad6:eth0
+    id: 6
+    identity:
+      id: 3170
+      labels:
+      - gen:io.cilium.k8s.named-ports=grpc.TCP.4245
+      - k8s:app.kubernetes.io/name=hubble-relay
+      - k8s:app.kubernetes.io/part-of=cilium
+      - k8s:helm.sh/chart=cilium-1.20.5
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kube-system
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=hubble-relay
+      - k8s:io.kubernetes.pod.namespace=kube-system
+      - k8s:k8s-app=hubble-relay
+    named-ports:
+    - name: grpc
+      port: 4245
+      protocol: TCP
+    networking:
+      addressing:
+      - ipv4: 10.52.1.71
+      node: 172.29.0.3
+    service-account: hubble-relay
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T13:04:33Z"
+    generation: 1
+    labels:
+      app: local-path-provisioner
+      pod-template-hash: 5f855fd5cb
+    name: local-path-provisioner-5f855fd5cb-6wqx6
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: local-path-provisioner-5f855fd5cb-6wqx6
+      uid: 9600e5ea-21d1-45d7-9cb9-9cb860fbaa2f
+    resourceVersion: "11260"
+    uid: e5246280-1402-4d9a-b028-ccab04eb467c
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 7f473566773d2cf45dda5e338eb30ce55c6d879ee05828acdff2484796986986:eth0
+    id: 1164
+    identity:
+      id: 16187
+      labels:
+      - k8s:app=local-path-provisioner
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kube-system
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=local-path-provisioner-service-account
+      - k8s:io.kubernetes.pod.namespace=kube-system
+    networking:
+      addressing:
+      - ipv4: 10.52.1.62
+      node: 172.29.0.3
+    service-account: local-path-provisioner-service-account
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T13:04:33Z"
+    generation: 1
+    labels:
+      k8s-app: metrics-server
+      pod-template-hash: 74889fb6f9
+    name: metrics-server-74889fb6f9-pb9mh
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: metrics-server-74889fb6f9-pb9mh
+      uid: 0fd0460b-60f4-4b24-9a7b-a8770bcb1bf4
+    resourceVersion: "11262"
+    uid: bad825ac-df52-490f-a989-15b9a97b4e10
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 1928db5b938bc89f4628126ac6994119b641cce507d78a55fc6f68183bd4631c:eth0
+    id: 711
+    identity:
+      id: 42876
+      labels:
+      - gen:io.cilium.k8s.named-ports=https.TCP.10250
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kube-system
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=metrics-server
+      - k8s:io.kubernetes.pod.namespace=kube-system
+      - k8s:k8s-app=metrics-server
+    named-ports:
+    - name: https
+      port: 10250
+      protocol: TCP
+    networking:
+      addressing:
+      - ipv4: 10.52.0.205
+      node: 172.29.0.4
+    service-account: metrics-server
+    state: ready
+kind: List
+metadata:
+  resourceVersion: ""

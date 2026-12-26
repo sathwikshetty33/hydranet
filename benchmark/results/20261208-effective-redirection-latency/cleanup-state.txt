@@ -1,0 +1,39 @@
+Error from server (NotFound): ciliumclusterwidenetworkpolicies.cilium.io "hydranet-isolation" not found
+Error from server (NotFound): namespaces "hydranet-effective-redirect" not found
+No resources found in hydranet-effective-redirect namespace.
+name=hydranet-envoy uid=ed2618a9-9c27-4f8a-9ba2-24ceaf9f6b31 generation=1
+OK
+envoy-prometheus-metrics-listener::0.0.0.0:9964
+envoy-health-listener::127.0.0.1:9878
+/hydranet-envoy/hydranet-redirect::127.0.0.1:15856
+
+
+Full Cilium status, captured after temporary policy and namespace deletion:
+KVStore:                 Disabled   
+Kubernetes:              Ok         1.37 (v1.37.2+k3s1) [linux/amd64]
+Kubernetes APIs:         ["cilium/v2::CiliumCIDRGroup", "cilium/v2::CiliumClusterwideEnvoyConfig", "cilium/v2::CiliumClusterwideNetworkPolicy", "cilium/v2::CiliumEndpoint", "cilium/v2::CiliumEnvoyConfig", "cilium/v2::CiliumNetworkPolicy", "cilium/v2::CiliumNode", "core/v1::Pods", "networking.k8s.io/v1::NetworkPolicy"]
+KubeProxyReplacement:    True   [eth0   172.16.0.4 fe80::72a8:a5ff:fe29:7953 (Direct Routing)]
+Host firewall:           Disabled
+SRv6:                    Disabled
+CNI Chaining:            none
+CNI Config file:         successfully wrote CNI configuration file to /host/etc/cni/net.d/05-cilium.conflist
+Cilium:                  Ok   1.20.5 (v1.20.5-15012141)
+NodeMonitor:             Listening for events on 2 CPUs with 64x4096 of shared memory
+Cilium health daemon:    Ok   
+IPAM:                    IPv4: 12/254 allocated from 10.42.0.0/24, 
+IPv4 BIG TCP:            Disabled
+IPv6 BIG TCP:            Disabled
+BandwidthManager:        Disabled
+Routing:                 Network: Native   Host: Legacy
+Attach Mode:             TCX
+Device Mode:             veth
+Masquerading:            IPTables [IPv4: Enabled, IPv6: Disabled]
+Controller Status:       60/60 healthy
+Proxy Status:            OK, ip 10.42.0.236, 0 redirects active on ports 10000-20000, Envoy: external
+Global Identity Range:   min 256, max 65535
+Hubble:                  Ok              Current/Max Flows: 4095/4095 (100.00%), Flows/s: 147.75   Metrics: Disabled
+Encryption:              Disabled        
+Cluster health:          1/1 reachable   (2026-12-08T07:36:52Z)   (Probe interval: 1m5.91673732s)
+Name                     IP              Node                     Endpoints
+Modules Health:          Stopped(0) Degraded(0) OK(106)
+

@@ -1,0 +1,1686 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "hydranet-effective-redirect",
+        "labels": {
+          "hydranet.io/benchmark": "effective-redirect-20261208"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "tcp-probe",
+        "namespace": "hydranet-effective-redirect"
+      },
+      "data": {
+        "probe.py": "import datetime\nimport json\nimport os\nimport socket\nimport time\nimport uuid\n\nPOD = os.environ[\"POD_NAME\"]\nDEST = os.environ[\"TARGET_HOST\"]\nPORT = int(os.environ.get(\"TARGET_PORT\", \"8080\"))\nINTERVAL = int(os.environ.get(\"INTERVAL_MS\", \"50\")) / 1000.0\nTIMEOUT = float(os.environ.get(\"TIMEOUT_SECONDS\", \"0.3\"))\nseq = 0\nprevious = None\n\ndef utc_now():\n    return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec=\"microseconds\")\n\npaused_reported = False\nwhile True:\n    if os.path.exists(\"/tmp/stop\"):\n        if not paused_reported:\n            print(json.dumps({\"pod\": POD, \"event\": \"paused\", \"time_utc\": utc_now()}), flush=True)\n            paused_reported = True\n        time.sleep(1)\n        continue\n    cycle = time.monotonic()\n    started = utc_now()\n    interval_ms = None if previous is None else round((cycle - previous) * 1000, 3)\n    previous = cycle\n    seq += 1\n    probe_id = f\"{POD}-{seq}-{uuid.uuid4()}\"\n    source_port = None\n    result = \"error\"\n    error = None\n    connect_ms = None\n    try:\n        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:\n            sock.settimeout(TIMEOUT)\n            begin = time.monotonic()\n            sock.connect((DEST, PORT))\n            connect_ms = round((time.monotonic() - begin) * 1000, 3)\n            source_port = sock.getsockname()[1]\n            payload = (probe_id + \"\\n\").encode()\n            sock.sendall(payload)\n            response = sock.recv(512)\n            result = \"echo\" if response == payload else \"response_mismatch\"\n    except Exception as exc:\n        error = repr(exc)\n    print(json.dumps({\n        \"pod\": POD,\n        \"probe_id\": probe_id,\n        \"seq\": seq,\n        \"start_utc\": started,\n        \"source_port\": source_port,\n        \"destination\": DEST,\n        \"destination_port\": PORT,\n        \"configured_interval_ms\": INTERVAL * 1000,\n        \"actual_interval_ms\": interval_ms,\n        \"connect_ms\": connect_ms,\n        \"result\": result,\n        \"error\": error,\n    }), flush=True)\n    remaining = INTERVAL - (time.monotonic() - cycle)\n    if remaining > 0:\n        time.sleep(remaining)\n"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-01",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "eeddc5f6-af10-4f81-b6ee-517eee74395c",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "1"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-01"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-02",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "f2f9f286-a210-4b9b-bbb5-8115e0ccf40d",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "2"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-02"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-03",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "a8fc6961-2041-48c1-8c7f-7603b62c704e",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "3"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-03"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-04",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "a351e9b7-9fdd-4f63-93bd-69b7bcfcb46f",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "4"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-04"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-05",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "32d341ca-9230-4d78-97a6-b52c201c8419",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "5"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-05"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-06",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "8807e826-296d-4fd3-94c3-936307a6cd7f",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "6"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-06"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-07",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "420c051e-7bd2-47f2-b611-3f4cf680d355",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "7"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-07"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-08",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "547bfffb-2c4e-4981-a221-43061b431aa6",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "8"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-08"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-09",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "7983d455-a6ca-405c-9dce-2012c6abe434",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "9"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-09"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-10",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "2d2322fd-ae42-4f48-a0b7-80ac843ca495",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "10"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-10"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-11",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "91dc98d4-4df9-4f2c-a1c3-476b30a102cb",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "11"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-11"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-12",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "d70d3507-50e1-4fec-ab9e-0e0c6abbb933",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "12"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-12"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-13",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "fc4a517d-f815-456a-8859-8a279eee1cb6",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "13"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-13"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-14",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "ff7ecf80-3b8c-4839-b2a9-130a66ec9d77",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "14"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-14"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-15",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "5bf18ada-b72c-4433-b87c-adff8b3fd611",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "15"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-15"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-16",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "5253e8c7-52fc-4064-901c-f30e670c353c",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "16"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-16"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-17",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "d1432b10-1605-454b-a5c4-c6fe52feb727",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "17"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-17"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-18",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "20708654-b2b4-4f25-b39a-1e39d30c4bfd",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "18"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-18"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-19",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "2a1d427a-c295-421f-b1bc-8d3d19275011",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "19"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-19"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "target-20",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "ddfda4d4-6c2d-4522-b05c-052720556e78",
+          "hydranet.io/benchmark-role": "target"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "20"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "target-20"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "control",
+        "namespace": "hydranet-effective-redirect",
+        "labels": {
+          "app": "hydranet-effective-redirect-probe",
+          "hydranet.io/pod-id": "7f0aed5c-f502-4793-bd9a-3aac55904ff9",
+          "hydranet.io/benchmark-role": "control"
+        },
+        "annotations": {
+          "hydranet.io/benchmark-trial": "control"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "probe",
+            "image": "python:3.13-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-u",
+              "/probe.py"
+            ],
+            "env": [
+              {
+                "name": "POD_NAME",
+                "value": "control"
+              },
+              {
+                "name": "TARGET_HOST",
+                "value": "hydranet-test-receiver.hydranet-envoy-test.svc"
+              },
+              {
+                "name": "TARGET_PORT",
+                "value": "8080"
+              },
+              {
+                "name": "INTERVAL_MS",
+                "value": "250"
+              },
+              {
+                "name": "TIMEOUT_SECONDS",
+                "value": "1.0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "24Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "48Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "probe",
+                "mountPath": "/probe.py",
+                "subPath": "probe.py",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "probe",
+            "configMap": {
+              "name": "tcp-probe"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

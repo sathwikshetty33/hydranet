@@ -1,0 +1,19 @@
+customresourcedefinition.apiextensions.k8s.io/ciliumclusterwideenvoyconfigs.cilium.io unchanged
+customresourcedefinition.apiextensions.k8s.io/ciliumenvoyconfigs.cilium.io unchanged
+customresourcedefinition.apiextensions.k8s.io/ciliumclusterwideenvoyconfigs.cilium.io condition met
+customresourcedefinition.apiextensions.k8s.io/ciliumenvoyconfigs.cilium.io condition met
+configmap/coredns-custom unchanged
+namespace/hydranet-envoy-test created
+configmap/hydranet-tcp-echo created
+deployment.apps/hydranet-tcp-echo created
+service/hydranet-test-receiver created
+deployment.apps/hydranet-tcp-echo patched
+Warning: Immediate deletion does not wait for confirmation that the running resource has been terminated. The resource may continue to run on the cluster indefinitely.
+pod "hydranet-tcp-echo-7986659d7f-7r4jx" force deleted from hydranet-envoy-test namespace
+deployment.apps/hydranet-tcp-echo scaled
+Waiting for deployment "hydranet-tcp-echo" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "hydranet-tcp-echo" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "hydranet-tcp-echo" rollout to finish: 1 of 2 updated replicas are available...
+deployment "hydranet-tcp-echo" successfully rolled out
+ciliumclusterwideenvoyconfig.cilium.io/hydranet-envoy created
+error: timed out waiting for the condition on ciliumclusterwideenvoyconfigs/hydranet-envoy

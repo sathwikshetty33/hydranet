@@ -1,0 +1,17 @@
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: hydranet-generalized-dns-b-general
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:io.kubernetes.pod.namespace: hydranet-generalized-dns-test
+      k8s:hydranet.io/pod-id: generalized-dns-source
+  egress:
+  - toEntities: [cluster]
+    toPorts:
+    - ports: [{port: "0", protocol: TCP}]
+      listener:
+        envoyConfig: {kind: CiliumClusterwideEnvoyConfig, name: hydranet-generalized-dns-test}
+        name: generalized-dns-redirect
+  - toEntities: [world]

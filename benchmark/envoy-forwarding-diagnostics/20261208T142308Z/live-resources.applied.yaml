@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hydranet-live-wiring
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: hydranet-live-test
+  namespace: hydranet-live-wiring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: hydranet-live-test
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list", "patch"]
+- apiGroups: ["cilium.io"]
+  resources: ["ciliumclusterwidenetworkpolicies"]
+  verbs: ["get", "create", "patch"]
+- apiGroups: ["cilium.io"]
+  resources: ["ciliumclusterwideenvoyconfigs"]
+  verbs: ["get", "create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: hydranet-live-test
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: hydranet-live-test
+subjects:
+- kind: ServiceAccount
+  name: hydranet-live-test
+  namespace: hydranet-live-wiring
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: source-a
+  namespace: hydranet-live-wiring
+  labels:
+    app: source
+    hydranet.io/pod-id: aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa
+spec:
+  nodeName: k3d-hydranet-mn-agent-0
+  restartPolicy: Never
+  containers:
+  - name: pause
+    image: python:3.13-alpine
+    command: ["python", "-c", "import time; time.sleep(600)"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: source-b
+  namespace: hydranet-live-wiring
+  labels:
+    app: source
+    hydranet.io/pod-id: bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb
+spec:
+  nodeName: k3d-hydranet-mn-server-0
+  restartPolicy: Never
+  containers:
+  - name: pause
+    image: python:3.13-alpine
+    command: ["python", "-c", "import time; time.sleep(600)"]

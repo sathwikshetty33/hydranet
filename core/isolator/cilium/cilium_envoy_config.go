@@ -10,6 +10,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/types"
+	"k8s.io/client-go/util/retry"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
@@ -22,6 +23,7 @@ const (
 	SharedListener   = "hydranet-redirect"
 
 	OriginalSourceAddressAnnotation = "cec.cilium.io/use-original-source-address"
+	ProxyProtocolUpstreamTransport  = "envoy.transport_sockets.upstream_proxy_protocol"
 )
 
 type EnvoyConfig struct {
@@ -141,6 +143,24 @@ func (m *CiliumEnvoyConfigManager) desired() *unstructured.Unstructured {
 				"connect_timeout": "5s",
 				"type":            "EDS",
 				"lb_policy":       "ROUND_ROBIN",
+				// Carry the intercepted connection's addresses to the shared
+				// receiver. In Cilium's redirect path the destination is the
+				// backend endpoint IP/port, which the profile registry maps.
+				"transport_socket": map[string]interface{}{
+					"name": ProxyProtocolUpstreamTransport,
+					"typed_config": map[string]interface{}{
+						"@type": "type.googleapis.com/envoy.extensions.transport_sockets.proxy_protocol.v3.ProxyProtocolUpstreamTransport",
+						"config": map[string]interface{}{
+							"version": "V2",
+						},
+						"transport_socket": map[string]interface{}{
+							"name": "envoy.transport_sockets.raw_buffer",
+							"typed_config": map[string]interface{}{
+								"@type": "type.googleapis.com/envoy.extensions.transport_sockets.raw_buffer.v3.RawBuffer",
+							},
+						},
+					},
+				},
 
 				"eds_cluster_config": map[string]interface{}{
 					"service_name": serviceName,
@@ -179,7 +199,7 @@ func (m *CiliumEnvoyConfigManager) Ensure(ctx context.Context) error {
 	)
 
 	if err == nil {
-		return validateExisting(existing, desired)
+		return m.reconcileExisting(ctx, desired)
 	}
 
 	if !apierrors.IsNotFound(err) {
@@ -215,10 +235,57 @@ func (m *CiliumEnvoyConfigManager) Ensure(ctx context.Context) error {
 			)
 		}
 
-		return validateExisting(existing, desired)
+		return m.reconcileExisting(ctx, desired)
 	}
 
 	return nil
+}
+
+// reconcileExisting accepts the current desired CCEC or upgrades the exact
+// immediately previous HydraNet-generated shape by adding the upstream
+// PROXY v2 transport. Any other drift remains an ownership error.
+func (m *CiliumEnvoyConfigManager) reconcileExisting(
+	ctx context.Context,
+	desired *unstructured.Unstructured,
+) error {
+	legacy := m.desiredWithoutProxyProtocol()
+	return retry.RetryOnConflict(retry.DefaultRetry, func() error {
+		current := ccecObject()
+		if err := m.client.Get(ctx, types.NamespacedName{Name: SharedConfigName}, current); err != nil {
+			return fmt.Errorf("get shared CCEC %q during validation: %w", SharedConfigName, err)
+		}
+		if err := validateExisting(current, desired); err == nil {
+			return nil
+		}
+		if legacyErr := validateExisting(current, legacy); legacyErr != nil {
+			return validateExisting(current, desired)
+		}
+
+		before := current.DeepCopy()
+		current.Object["spec"] = desired.Object["spec"]
+		patch := client.MergeFromWithOptions(before, client.MergeFromWithOptimisticLock{})
+		if err := m.client.Patch(ctx, current, patch); err != nil {
+			return fmt.Errorf("add PROXY v2 upstream transport to shared CCEC %q: %w", SharedConfigName, err)
+		}
+		return nil
+	})
+}
+
+func (m *CiliumEnvoyConfigManager) desiredWithoutProxyProtocol() *unstructured.Unstructured {
+	legacy := m.desired()
+	resources, found, err := unstructured.NestedSlice(legacy.Object, "spec", "resources")
+	if err != nil || !found || len(resources) < 2 {
+		return legacy
+	}
+	cluster, ok := resources[1].(map[string]interface{})
+	if !ok {
+		return legacy
+	}
+	delete(cluster, "transport_socket")
+	if err := unstructured.SetNestedSlice(legacy.Object, resources, "spec", "resources"); err != nil {
+		return legacy
+	}
+	return legacy
 }
 
 func validateExisting(

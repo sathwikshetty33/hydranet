@@ -1,0 +1,33 @@
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"cilium.io/v2","kind":"CiliumClusterwideNetworkPolicy","metadata":{"annotations":{},"name":"hydranet-envoy-no-address-test"},"spec":{"egress":[{"toPorts":[{"listener":{"envoyConfig":{"kind":"CiliumClusterwideEnvoyConfig","name":"hydranet-envoy-no-address-test"},"name":"hydranet-redirect-no-address-test"},"ports":[{"port":"8080","protocol":"TCP"}]}]}],"endpointSelector":{"matchLabels":{"k8s:app":"redirect-no-address-source","k8s:hydranet.io/pod-id":"redirect-no-address-client","k8s:io.kubernetes.pod.namespace":"hydranet-redirect-no-address-test"}}}}
+  creationTimestamp: "2026-12-08T06:46:53Z"
+  generation: 1
+  name: hydranet-envoy-no-address-test
+  resourceVersion: "131478"
+  uid: a192220a-2478-4962-826e-903b42334499
+spec:
+  egress:
+  - toPorts:
+    - listener:
+        envoyConfig:
+          kind: CiliumClusterwideEnvoyConfig
+          name: hydranet-envoy-no-address-test
+        name: hydranet-redirect-no-address-test
+      ports:
+      - port: "8080"
+        protocol: TCP
+  endpointSelector:
+    matchLabels:
+      k8s:app: redirect-no-address-source
+      k8s:hydranet.io/pod-id: redirect-no-address-client
+      k8s:io.kubernetes.pod.namespace: hydranet-redirect-no-address-test
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-08T06:46:53Z"
+    message: Policy validation succeeded
+    status: "True"
+    type: Valid

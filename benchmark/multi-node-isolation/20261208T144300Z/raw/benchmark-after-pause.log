@@ -1,0 +1,64 @@
+C-service-clusterip-distributed 1/5
+C-service-clusterip-distributed 2/5
+C-service-clusterip-distributed 3/5
+C-service-clusterip-distributed 4/5
+C-service-clusterip-distributed 5/5
+C-service-dns-distributed 1/5
+C-service-dns-distributed 2/5
+C-service-dns-distributed 3/5
+C-service-dns-distributed 4/5
+C-service-dns-distributed 5/5
+C-service-clusterip-remote 1/5
+C-service-clusterip-remote 2/5
+C-service-clusterip-remote 3/5
+C-service-clusterip-remote 4/5
+C-service-clusterip-remote 5/5
+C-service-dns-remote 1/5
+C-service-dns-remote 2/5
+C-service-dns-remote 3/5
+C-service-dns-remote 4/5
+C-service-dns-remote 5/5
+concurrent-2 batch 1/10
+concurrent-2 batch 2/10
+concurrent-2 batch 3/10
+concurrent-2 batch 4/10
+concurrent-2 batch 5/10
+concurrent-2 batch 6/10
+concurrent-2 batch 7/10
+concurrent-2 batch 8/10
+concurrent-2 batch 9/10
+concurrent-2 batch 10/10
+concurrent-5 batch 1/10
+BENCHMARK_FATAL: Command '['kubectl', '--kubeconfig', '/home/azureuser/hydranet/benchmark/multi-node-isolation/cluster.kubeconfig', 'apply', '-f', '/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/manifests/src-041-3b11e.yaml']' timed out after 120 seconds
+Traceback (most recent call last):
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 494, in <module>
+    try: main()
+         ^^^^^^
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 474, in main
+    run_concurrent(5,10); sample_resources('after-concurrent-5')
+    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 378, in run_concurrent
+    t=create_source(f'conc{size}-{b:02d}-{j+1}',node,'bench-backend.hydranet-envoy-test.svc.cluster.local')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 68, in create_source
+    fn=ROOT/'manifests'/f'{name}.yaml'; apply_obj(obj,fn)
+                                        ^^^^^^^^^^^^^^^^^
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 32, in apply_obj
+    kub('apply','-f',str(file))
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 21, in kub
+    def kub(*args, check=True, timeout=120): return run(['kubectl','--kubeconfig',K,*args],check=check,timeout=timeout)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/run_benchmark.py", line 17, in run
+    p=subprocess.run(args, text=True, stdout=subprocess.PIPE if capture else None, stderr=subprocess.STDOUT if capture else None, timeout=timeout)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/usr/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['kubectl', '--kubeconfig', '/home/azureuser/hydranet/benchmark/multi-node-isolation/cluster.kubeconfig', 'apply', '-f', '/home/azureuser/hydranet/benchmark/multi-node-isolation/20261208T144300Z/manifests/src-041-3b11e.yaml']' timed out after 120 seconds

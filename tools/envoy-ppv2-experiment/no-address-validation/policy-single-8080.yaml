@@ -1,0 +1,19 @@
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: hydranet-envoy-no-address-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:io.kubernetes.pod.namespace: hydranet-redirect-no-address-test
+      k8s:app: redirect-no-address-source
+      k8s:hydranet.io/pod-id: redirect-no-address-client
+  egress:
+  - toPorts:
+    - ports:
+      - {port: "8080", protocol: TCP}
+      listener:
+        envoyConfig:
+          kind: CiliumClusterwideEnvoyConfig
+          name: hydranet-envoy-no-address-test
+        name: hydranet-redirect-no-address-test

@@ -1,0 +1,27 @@
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideEnvoyConfig
+metadata:
+  name: hydranet-generalized-dns-test
+spec:
+  backendServices:
+  - name: envoy-receiver
+    namespace: hydranet-generalized-dns-test
+    number: ["8080"]
+  resources:
+  - "@type": type.googleapis.com/envoy.config.listener.v3.Listener
+    name: generalized-dns-redirect
+    filter_chains:
+    - filters:
+      - name: envoy.filters.network.tcp_proxy
+        typed_config:
+          "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+          cluster: hydranet-generalized-dns-test:envoy-receiver:8080
+          idle_timeout: 300s
+          stat_prefix: generalized_dns_redirect
+  - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
+    name: hydranet-generalized-dns-test:envoy-receiver:8080
+    type: EDS
+    eds_cluster_config:
+      service_name: hydranet-generalized-dns-test/envoy-receiver:8080
+    connect_timeout: 5s
+    lb_policy: ROUND_ROBIN

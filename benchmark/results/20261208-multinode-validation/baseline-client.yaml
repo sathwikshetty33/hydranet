@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hydranet-multinode-test
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: baseline-client
+  namespace: hydranet-multinode-test
+  labels:
+    app: baseline-client
+    hydranet.io/pod-id: benchmark-baseline-reserved
+spec:
+  nodeName: k3d-hydranet-mn-agent-0
+  restartPolicy: Never
+  containers:
+  - name: client
+    image: python:3.13-alpine
+    command: ["python", "-c", "import time; time.sleep(3600)"]

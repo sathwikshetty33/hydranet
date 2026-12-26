@@ -1,0 +1,156 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Pod","metadata":{"annotations":{},"labels":{"app":"benchmark-source","hydranet.io/pod-id":"5dc4dcda-9265-428b-a8b1-37251e642aad"},"name":"source-cross-3","namespace":"hydranet-mn-bench"},"spec":{"automountServiceAccountToken":false,"containers":[{"command":["python","-u","/app/probe.py"],"env":[{"name":"DEST","value":"10.52.1.230"}],"image":"python:3.13-alpine","name":"probe","resources":{"limits":{"cpu":"100m","memory":"48Mi"},"requests":{"cpu":"10m","memory":"16Mi"}},"volumeMounts":[{"mountPath":"/app","name":"script","readOnly":true}]}],"nodeName":"k3d-hydranet-mn-agent-0","volumes":[{"configMap":{"name":"probe"},"name":"script"}]}}
+  creationTimestamp: "2026-12-08T09:51:23Z"
+  generation: 1
+  labels:
+    app: benchmark-source
+    hydranet.io/pod-id: 5dc4dcda-9265-428b-a8b1-37251e642aad
+  name: source-cross-3
+  namespace: hydranet-mn-bench
+  resourceVersion: "5113"
+  uid: f978700f-5645-442f-a9d8-44d17652e224
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - command:
+    - python
+    - -u
+    - /app/probe.py
+    env:
+    - name: DEST
+      value: 10.52.1.230
+    image: python:3.13-alpine
+    imagePullPolicy: IfNotPresent
+    name: probe
+    resources:
+      limits:
+        cpu: 100m
+        memory: 48Mi
+      requests:
+        cpu: 10m
+        memory: 16Mi
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /app
+      name: script
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: k3d-hydranet-mn-agent-0
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - configMap:
+      defaultMode: 420
+      name: probe
+    name: script
+status:
+  allocatedResources:
+    cpu: 10m
+    memory: 16Mi
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-08T09:51:30Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-08T09:51:23Z"
+    observedGeneration: 1
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-08T09:51:30Z"
+    observedGeneration: 1
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-08T09:51:30Z"
+    observedGeneration: 1
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-08T09:51:23Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - allocatedResources:
+      cpu: 10m
+      memory: 16Mi
+    containerID: containerd://5edbfdb3253be972d844cf58aa782e0b70aa95e57f186dc9938d2f3ab511b21e
+    image: docker.io/library/python:3.13-alpine
+    imageID: docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+    lastState: {}
+    name: probe
+    ready: true
+    resources:
+      limits:
+        cpu: 100m
+        memory: 48Mi
+      requests:
+        cpu: 10m
+        memory: 16Mi
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2026-12-08T09:51:30Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 6
+        - 10
+        - 11
+        - 20
+        - 26
+        - 27
+        uid: 0
+    volumeMounts:
+    - mountPath: /app
+      name: script
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 172.29.0.2
+  hostIPs:
+  - ip: 172.29.0.2
+  observedGeneration: 1
+  phase: Running
+  podIP: 10.52.0.25
+  podIPs:
+  - ip: 10.52.0.25
+  qosClass: Burstable
+  resources:
+    limits:
+      cpu: 100m
+      memory: 48Mi
+    requests:
+      cpu: 10m
+      memory: 16Mi
+  startTime: "2026-12-08T09:51:23Z"

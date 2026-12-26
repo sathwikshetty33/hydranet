@@ -1,0 +1,5 @@
+NETWORK ID     NAME              DRIVER    SCOPE
+f64364985888   bridge            bridge    local
+0d7c9c3aac33   host              host      local
+a61b593353c6   k3d-hydranet-mn   bridge    local
+67b0405f5154   none              null      local

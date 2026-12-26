@@ -1,0 +1,4 @@
+time=2026-12-08T07:08:48.223889592Z level=info msg="Imported CiliumNetworkPolicy" module=agent.controlplane.policy-k8s-watcher ciliumNetworkPolicyName=hydranet-isolation k8sApiVersion="" k8sNamespace=""
+time=2026-12-08T07:08:48.433495859Z level=info msg="Imported CiliumNetworkPolicy" module=agent.controlplane.policy-k8s-watcher ciliumNetworkPolicyName=hydranet-isolation k8sApiVersion="" k8sNamespace=""
+time=2026-12-08T07:08:49.230989595Z level=info msg="Updated link for program" module=agent.datapath.loader link=/sys/fs/bpf/cilium/endpoints/780/links/cil_from_container progName=cil_from_container
+time=2026-12-08T07:08:49.2326408Z level=info msg="Reloaded endpoint BPF program" ipv4=10.42.0.125 ipv6="" k8sPodName=hydranet-effective-redirect/target-01 identity=6689 endpointID=780 containerInterface="" containerID=04109c93fb ciliumEndpointName=hydranet-effective-redirect/target-01 subsys=endpoint

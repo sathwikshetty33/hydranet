@@ -1,0 +1,79 @@
+apiVersion: v1
+items:
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T14:23:37Z"
+    generation: 1
+    labels:
+      app: source
+      hydranet.io/pod-id: aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa
+    name: source-a
+    namespace: hydranet-live-wiring
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: source-a
+      uid: 33c164b8-e47b-449e-b503-5d453825fd4d
+    resourceVersion: "17352"
+    uid: 3af0b23a-cdb5-4409-b8f9-633b2ab7e29a
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: 9d629f39a82224194a158d4ddec0d75067af27dfd322a2f02fe5f93fa348d967:eth0
+    id: 583
+    identity:
+      id: 18417
+      labels:
+      - k8s:app=source
+      - k8s:hydranet.io/pod-id=aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-live-wiring
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-live-wiring
+    networking:
+      addressing:
+      - ipv4: 10.52.0.242
+      node: 172.29.0.4
+    service-account: default
+    state: ready
+- apiVersion: cilium.io/v2
+  kind: CiliumEndpoint
+  metadata:
+    creationTimestamp: "2026-12-08T14:23:37Z"
+    generation: 1
+    labels:
+      app: source
+      hydranet.io/pod-id: bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb
+    name: source-b
+    namespace: hydranet-live-wiring
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: source-b
+      uid: c97bc35b-d637-45ec-8200-25cd4fdec8aa
+    resourceVersion: "17351"
+    uid: d091a4bf-41e4-4719-bc32-7d4b84875f91
+  status:
+    encryption: {}
+    external-identifiers:
+      cni-attachment-id: bc5cf478a76ce9ebadf4f8205fda5078f93c48ff595465d563d0e8c3e9111b93:eth0
+    id: 1800
+    identity:
+      id: 15308
+      labels:
+      - k8s:app=source
+      - k8s:hydranet.io/pod-id=bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb
+      - k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-live-wiring
+      - k8s:io.cilium.k8s.policy.cluster=default
+      - k8s:io.cilium.k8s.policy.serviceaccount=default
+      - k8s:io.kubernetes.pod.namespace=hydranet-live-wiring
+    networking:
+      addressing:
+      - ipv4: 10.52.1.115
+      node: 172.29.0.3
+    service-account: default
+    state: ready
+kind: List
+metadata:
+  resourceVersion: ""

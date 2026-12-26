@@ -1,0 +1,10 @@
+IMAGE                            ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:3.22                      49340b346798       12.9MB         3.88MB        
+busybox:1.36                     73aaf090f3d8       6.76MB         2.21MB        
+ghcr.io/k3d-io/k3d-proxy:5.9.0   7be40abfeb6a        106MB         28.9MB        
+ghcr.io/k3d-io/k3d-tools:5.9.0   c57abce697e6         35MB         11.2MB        
+golang:1.27-alpine               eb61c3873c97        382MB         75.5MB        
+hydranet-agent:benchmark         dd76a48aaefe         37MB         10.5MB        
+hydranet-agent:demo              c809a4eda4c6       30.5MB         8.63MB        
+hydranet-benchmark:local         03dc965a0d85       22.4MB          6.7MB        
+rancher/k3s:v1.37.2-k3s1         21ea6e0fac4e        379MB         93.2MB        

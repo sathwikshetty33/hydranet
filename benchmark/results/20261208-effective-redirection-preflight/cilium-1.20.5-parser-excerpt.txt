@@ -1,0 +1,22 @@
+	for _, listener := range resources.Listeners {
+		// Figure out if this is an internal listener
+		isInternalListener := listener.GetInternalListener() != nil
+
+		if !isInternalListener {
+			if listener.GetAddress() == nil {
+				listenerName := listener.Name
+				port, err := r.portAllocator.AllocateCRDProxyPort(listenerName)
+				if err != nil || port == 0 {
+					return xds.Resources{}, fmt.Errorf("listener port allocation for %q failed: %w", listenerName, err)
+				}
+				if resources.PortAllocationCallbacks == nil {
+					resources.PortAllocationCallbacks = make(map[string]func(context.Context) error)
+				}
+				if newResources {
+					resources.PortAllocationCallbacks[listenerName] = func(ctx context.Context) error { return r.portAllocator.AckProxyPortWithReference(ctx, listenerName) }
+				} else {
+					resources.PortAllocationCallbacks[listenerName] = func(_ context.Context) error { return r.portAllocator.ReleaseProxyPort(listenerName) }
+				}
+
+				listener.Address, listener.AdditionalAddresses = envoy.GetLocalListenerAddresses(port, option.Config.IPv4Enabled(), option.Config.IPv6Enabled())
+			}

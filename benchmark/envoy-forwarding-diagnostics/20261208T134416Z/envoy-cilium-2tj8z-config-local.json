@@ -1,0 +1,25 @@
+Access Envoy Admin Interface
+
+Usage:
+  cilium-dbg envoy admin [command]
+
+Available Commands:
+  certs       List configured TLS certificates of Envoy Proxy
+  clusters    List configured clusters of Envoy Proxy
+  config      View config dump of Envoy Proxy
+  listeners   List configured listeners of Envoy Proxy
+  logging     List and change logging levels of Envoy Proxy
+  metrics     List Prometheus statistics of Envoy Proxy
+  serverinfo  View server info of Envoy Proxy
+
+Flags:
+  -h, --help   help for admin
+
+Global Flags:
+      --config string        Config file (default is $HOME/.cilium.yaml)
+  -D, --debug                Enable debug messages
+  -H, --host string          URI to server-side API
+      --log-driver strings   Logging endpoints to use (example: syslog)
+      --log-opt map          Log driver options (example: format=json)
+
+Use "cilium-dbg envoy admin [command] --help" for more information about a command.

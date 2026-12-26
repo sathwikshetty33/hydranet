@@ -1,0 +1,2 @@
+NAME                     TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE    SELECTOR
+hydranet-test-receiver   ClusterIP   10.53.236.49   <none>        8080/TCP   107s   app=hydranet-tcp-echo

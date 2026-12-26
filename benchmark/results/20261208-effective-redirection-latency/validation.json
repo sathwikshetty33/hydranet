@@ -1,0 +1,214 @@
+{
+  "identities": [
+    {
+      "pod": "target-01",
+      "uuid_before": "eeddc5f6-af10-4f81-b6ee-517eee74395c",
+      "uuid_after": "eeddc5f6-af10-4f81-b6ee-517eee74395c",
+      "uuid_unchanged": true,
+      "identity_before": 61184,
+      "identity_after": 61184,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-02",
+      "uuid_before": "f2f9f286-a210-4b9b-bbb5-8115e0ccf40d",
+      "uuid_after": "f2f9f286-a210-4b9b-bbb5-8115e0ccf40d",
+      "uuid_unchanged": true,
+      "identity_before": 4096,
+      "identity_after": 4096,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-03",
+      "uuid_before": "a8fc6961-2041-48c1-8c7f-7603b62c704e",
+      "uuid_after": "a8fc6961-2041-48c1-8c7f-7603b62c704e",
+      "uuid_unchanged": true,
+      "identity_before": 5073,
+      "identity_after": 5073,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-04",
+      "uuid_before": "a351e9b7-9fdd-4f63-93bd-69b7bcfcb46f",
+      "uuid_after": "a351e9b7-9fdd-4f63-93bd-69b7bcfcb46f",
+      "uuid_unchanged": true,
+      "identity_before": 26673,
+      "identity_after": 26673,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-05",
+      "uuid_before": "32d341ca-9230-4d78-97a6-b52c201c8419",
+      "uuid_after": "32d341ca-9230-4d78-97a6-b52c201c8419",
+      "uuid_unchanged": true,
+      "identity_before": 17841,
+      "identity_after": 17841,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-06",
+      "uuid_before": "8807e826-296d-4fd3-94c3-936307a6cd7f",
+      "uuid_after": "8807e826-296d-4fd3-94c3-936307a6cd7f",
+      "uuid_unchanged": true,
+      "identity_before": 15779,
+      "identity_after": 15779,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-07",
+      "uuid_before": "420c051e-7bd2-47f2-b611-3f4cf680d355",
+      "uuid_after": "420c051e-7bd2-47f2-b611-3f4cf680d355",
+      "uuid_unchanged": true,
+      "identity_before": 32547,
+      "identity_after": 32547,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-08",
+      "uuid_before": "547bfffb-2c4e-4981-a221-43061b431aa6",
+      "uuid_after": "547bfffb-2c4e-4981-a221-43061b431aa6",
+      "uuid_unchanged": true,
+      "identity_before": 10857,
+      "identity_after": 10857,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-09",
+      "uuid_before": "7983d455-a6ca-405c-9dce-2012c6abe434",
+      "uuid_after": "7983d455-a6ca-405c-9dce-2012c6abe434",
+      "uuid_unchanged": true,
+      "identity_before": 34652,
+      "identity_after": 34652,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-10",
+      "uuid_before": "2d2322fd-ae42-4f48-a0b7-80ac843ca495",
+      "uuid_after": "2d2322fd-ae42-4f48-a0b7-80ac843ca495",
+      "uuid_unchanged": true,
+      "identity_before": 4308,
+      "identity_after": 4308,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-11",
+      "uuid_before": "91dc98d4-4df9-4f2c-a1c3-476b30a102cb",
+      "uuid_after": "91dc98d4-4df9-4f2c-a1c3-476b30a102cb",
+      "uuid_unchanged": true,
+      "identity_before": 1771,
+      "identity_after": 1771,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-12",
+      "uuid_before": "d70d3507-50e1-4fec-ab9e-0e0c6abbb933",
+      "uuid_after": "d70d3507-50e1-4fec-ab9e-0e0c6abbb933",
+      "uuid_unchanged": true,
+      "identity_before": 41719,
+      "identity_after": 41719,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-13",
+      "uuid_before": "fc4a517d-f815-456a-8859-8a279eee1cb6",
+      "uuid_after": "fc4a517d-f815-456a-8859-8a279eee1cb6",
+      "uuid_unchanged": true,
+      "identity_before": 17312,
+      "identity_after": 17312,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-14",
+      "uuid_before": "ff7ecf80-3b8c-4839-b2a9-130a66ec9d77",
+      "uuid_after": "ff7ecf80-3b8c-4839-b2a9-130a66ec9d77",
+      "uuid_unchanged": true,
+      "identity_before": 19064,
+      "identity_after": 19064,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-15",
+      "uuid_before": "5bf18ada-b72c-4433-b87c-adff8b3fd611",
+      "uuid_after": "5bf18ada-b72c-4433-b87c-adff8b3fd611",
+      "uuid_unchanged": true,
+      "identity_before": 14068,
+      "identity_after": 14068,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-16",
+      "uuid_before": "5253e8c7-52fc-4064-901c-f30e670c353c",
+      "uuid_after": "5253e8c7-52fc-4064-901c-f30e670c353c",
+      "uuid_unchanged": true,
+      "identity_before": 9333,
+      "identity_after": 9333,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-17",
+      "uuid_before": "d1432b10-1605-454b-a5c4-c6fe52feb727",
+      "uuid_after": "d1432b10-1605-454b-a5c4-c6fe52feb727",
+      "uuid_unchanged": true,
+      "identity_before": 2097,
+      "identity_after": 2097,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-18",
+      "uuid_before": "20708654-b2b4-4f25-b39a-1e39d30c4bfd",
+      "uuid_after": "20708654-b2b4-4f25-b39a-1e39d30c4bfd",
+      "uuid_unchanged": true,
+      "identity_before": 41692,
+      "identity_after": 41692,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-19",
+      "uuid_before": "2a1d427a-c295-421f-b1bc-8d3d19275011",
+      "uuid_after": "2a1d427a-c295-421f-b1bc-8d3d19275011",
+      "uuid_unchanged": true,
+      "identity_before": 15730,
+      "identity_after": 15730,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "target-20",
+      "uuid_before": "ddfda4d4-6c2d-4522-b05c-052720556e78",
+      "uuid_after": "ddfda4d4-6c2d-4522-b05c-052720556e78",
+      "uuid_unchanged": true,
+      "identity_before": 4184,
+      "identity_after": 4184,
+      "identity_unchanged": true
+    },
+    {
+      "pod": "control",
+      "uuid_before": "7f0aed5c-f502-4793-bd9a-3aac55904ff9",
+      "uuid_after": "7f0aed5c-f502-4793-bd9a-3aac55904ff9",
+      "uuid_unchanged": true,
+      "identity_before": 381,
+      "identity_after": 381,
+      "identity_unchanged": true
+    }
+  ],
+  "all_labels_unchanged": true,
+  "all_endpoint_identities_unchanged": true,
+  "policy_selector": {
+    "policy_valid": true,
+    "selector_operator": "In",
+    "selector_values": 21,
+    "sentinel_present": true,
+    "all_20_target_uuids_present": true,
+    "control_uuid_absent": true
+  },
+  "endpoint_enforcement": {
+    "target_count": 20,
+    "all_targets_egress_enabled": true,
+    "control_egress_state": {
+      "endpoint_id": 2984,
+      "ingress": "Disabled",
+      "egress": "Disabled",
+      "identity": 381
+    },
+    "control_egress_disabled": true
+  }
+}

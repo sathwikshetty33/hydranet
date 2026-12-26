@@ -14,6 +14,7 @@ import (
 	"k8s.io/client-go/tools/clientcmd"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
+	"github.com/sathwikshetty33/hydranet/core/deception"
 	"github.com/sathwikshetty33/hydranet/core/isolator"
 	"github.com/sathwikshetty33/hydranet/core/isolator/cilium"
 	"github.com/sathwikshetty33/hydranet/core/telemetry"
@@ -22,6 +23,7 @@ import (
 type HydranetAgent struct {
 	TelemetryCollector telemetry.TelemetryCollector
 	Isolator           isolator.Isolator
+	DeceptionService   deception.DeceptionService
 }
 
 func NewHydranetAgent() (*HydranetAgent, error) {
@@ -33,10 +35,15 @@ func NewHydranetAgent() (*HydranetAgent, error) {
 	if err != nil {
 		return nil, err
 	}
+	deceptionService, err := newDeceptionServiceFromEnv()
+	if err != nil {
+		return nil, fmt.Errorf("configure deception service: %w", err)
+	}
 
 	return &HydranetAgent{
 		TelemetryCollector: collector,
 		Isolator:           isolator,
+		DeceptionService:   deceptionService,
 	}, nil
 }
 
@@ -119,13 +126,21 @@ func NewIsolator() (isolator.Isolator, error) {
 	}
 	switch isolatorType {
 	case "cilium":
+		receiverNamespace, receiverService, receiverPort, err := deceptionUpstreamFromEnv()
+		if err != nil {
+			return nil, err
+		}
 		kubeClient, err := NewKubeClient()
 		if err != nil {
 			return nil, fmt.Errorf("initialize Kubernetes client: %w", err)
 		}
 		return cilium.NewCiliumIsolator(
 			kubeClient,
-			cilium.Config{},
+			cilium.Config{
+				ReceiverNamespace: receiverNamespace,
+				ReceiverService:   receiverService,
+				ReceiverPort:      receiverPort,
+			},
 		)
 	default:
 		return nil, fmt.Errorf(

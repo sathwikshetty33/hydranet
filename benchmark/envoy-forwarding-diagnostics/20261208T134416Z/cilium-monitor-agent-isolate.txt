@@ -1,0 +1,587 @@
+Listening for events on 2 CPUs with 64x4096 of shared memory
+Press Ctrl-C to quit
+time=2026-12-08T13:53:04.004723734Z level=info msg="Initializing dissection cache..."
+-> overlay flow 0xca2c7e35 , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:36194 -> 10.52.1.22:8080 tcp SYN
+-> endpoint 148 flow 0x5ad4c50b , identity 20930->40458 state established ifindex lxc254d51137558 orig-ip 10.52.1.22: 10.52.1.22:8080 -> 10.52.0.102:36194 tcp SYN, ACK
+-> overlay flow 0x0 , identity 40458->20930 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:36194 -> 10.52.1.22:8080 tcp RST
+-> network flow 0xd9fbf3dc , identity host->unknown state established ifindex eth0 orig-ip 172.29.0.4: 172.29.0.4:38908 -> 172.29.0.3:6443 tcp ACK
+-> endpoint 711 flow 0x3b20f8a2 , identity host->42876 state new ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38596 -> 10.52.0.205:10250 tcp SYN
+-> stack flow 0x74fd2a3a , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:38596 tcp SYN, ACK
+-> endpoint 711 flow 0x3b20f8a2 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38596 -> 10.52.0.205:10250 tcp ACK
+-> endpoint 711 flow 0x3b20f8a2 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38596 -> 10.52.0.205:10250 tcp ACK
+-> stack flow 0x74fd2a3a , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:38596 tcp ACK
+-> endpoint 711 flow 0x3b20f8a2 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38596 -> 10.52.0.205:10250 tcp ACK, FIN
+-> endpoint 711 flow 0x3b20f8a2 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38596 -> 10.52.0.205:10250 tcp RST
+-> proxy port 18011 flow 0xc20589fd , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:36210 -> 10.52.1.188:8080 tcp ACK, FIN
+-> endpoint 723 flow 0xcb81b512 , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:36210 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0x6f335192 , identity 1742->40458 state established ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:36210 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:36210 -> 10.52.0.197:8080 tcp RST
+-> endpoint 1255 flow 0x14db70dd , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55070 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0x752e6b3d , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55070 tcp SYN, ACK
+-> endpoint 1255 flow 0x14db70dd , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55070 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x14db70dd , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55070 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x752e6b3d , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55070 tcp ACK
+-> endpoint 1255 flow 0x14db70dd , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55070 -> 10.52.0.13:8080 tcp ACK, FIN
+-> overlay flow 0x752e6b3d , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55070 tcp ACK, FIN
+-> endpoint 1255 flow 0x14db70dd , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55070 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0xbb1297c9 , identity remote-node->health state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:56110 -> 10.52.1.37:4240 tcp ACK, FIN
+-> overlay flow 0xbb1297c9 , identity remote-node->unknown state established ifindex cilium_vxlan orig-ip 10.52.0.8: 10.52.0.8:56110 -> 10.52.1.37:4240 tcp ACK, FIN
+-> overlay flow 0xbb1297c9 , identity remote-node->health state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:56110 -> 10.52.1.37:4240 tcp ACK
+-> endpoint 148 flow 0xef0bd45e , identity 4035->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.188: 10.53.17.152:8080 -> 10.52.0.102:36194 tcp ACK, RST
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:58787 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x5df8a79d , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:58787 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:43137 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x50e493a6 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:43137 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:53314 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xf8855018 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:53314 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:52685 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x77da5d81 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:52685 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:48877 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x6dd911ac , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:48877 udp
+-> proxy port 18011 flow 0xb70af7cc , identity 40458->unknown state new ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:38044 -> 10.52.1.188:8080 tcp SYN
+-> endpoint 148 flow 0xd056a762 , identity 4035->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.188: 10.53.17.152:8080 -> 10.52.0.102:38044 tcp SYN, ACK
+-> proxy port 18011 flow 0xb70af7cc , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:38044 -> 10.52.1.188:8080 tcp ACK
+-> proxy port 18011 flow 0xb70af7cc , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:38044 -> 10.52.1.188:8080 tcp ACK
+-> overlay flow 0xa85c93f3 , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38044 -> 10.52.1.22:8080 tcp SYN
+-> endpoint 148 flow 0x2bc860eb , identity 20930->40458 state new ifindex lxc254d51137558 orig-ip 10.52.1.22: 10.52.1.22:8080 -> 10.52.0.102:38044 tcp SYN, ACK
+-> overlay flow 0x0 , identity 40458->20930 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38044 -> 10.52.1.22:8080 tcp RST
+-> endpoint 723 flow 0x7baba538 , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:36210 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0xca7444dd , identity 1742->40458 state established ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:36210 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:36210 -> 10.52.0.197:8080 tcp RST
+-> endpoint 1255 flow 0x6b02c7e0 , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55082 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0x8628427b , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55082 tcp SYN, ACK
+-> endpoint 1255 flow 0x6b02c7e0 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55082 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x6b02c7e0 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55082 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x8628427b , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55082 tcp ACK
+-> endpoint 1255 flow 0x6b02c7e0 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55082 -> 10.52.0.13:8080 tcp ACK, FIN
+-> overlay flow 0x8628427b , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55082 tcp ACK, FIN
+-> endpoint 1255 flow 0x6b02c7e0 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55082 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x10dc85f2 , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38044 -> 10.52.1.22:8080 tcp SYN
+-> endpoint 148 flow 0x4bc714b5 , identity 20930->40458 state established ifindex lxc254d51137558 orig-ip 10.52.1.22: 10.52.1.22:8080 -> 10.52.0.102:38044 tcp SYN, ACK
+-> overlay flow 0x0 , identity 40458->20930 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38044 -> 10.52.1.22:8080 tcp RST
+-> endpoint 711 flow 0x9cddd20b , identity host->42876 state new ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38608 -> 10.52.0.205:10250 tcp SYN
+-> stack flow 0x11def93d , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:38608 tcp SYN, ACK
+-> endpoint 711 flow 0x9cddd20b , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38608 -> 10.52.0.205:10250 tcp ACK
+-> endpoint 711 flow 0x9cddd20b , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38608 -> 10.52.0.205:10250 tcp ACK
+-> stack flow 0x11def93d , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:38608 tcp ACK
+-> endpoint 711 flow 0x9cddd20b , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38608 -> 10.52.0.205:10250 tcp ACK, FIN
+-> endpoint 711 flow 0x9cddd20b , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38608 -> 10.52.0.205:10250 tcp RST
+-> endpoint 723 flow 0xceca3206 , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:36210 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0xcd46598d , identity 1742->40458 state established ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:36210 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:36210 -> 10.52.0.197:8080 tcp RST
+-> endpoint 1255 flow 0xc77657e7 , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55094 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0xb07fb66a , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55094 tcp SYN, ACK
+-> endpoint 1255 flow 0xc77657e7 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55094 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0xc77657e7 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55094 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0xc77657e7 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55094 -> 10.52.0.13:8080 tcp ACK, FIN
+-> overlay flow 0xb07fb66a , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55094 tcp ACK
+-> overlay flow 0xb07fb66a , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55094 tcp ACK, FIN
+-> endpoint 1255 flow 0xc77657e7 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55094 -> 10.52.0.13:8080 tcp ACK
+-> proxy port 18011 flow 0xb70af7cc , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:38044 -> 10.52.1.188:8080 tcp ACK, FIN
+-> overlay flow 0xda2ec5e8 , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38044 -> 10.52.1.22:8080 tcp SYN
+-> endpoint 148 flow 0x5de3d8a1 , identity 20930->40458 state established ifindex lxc254d51137558 orig-ip 10.52.1.22: 10.52.1.22:8080 -> 10.52.0.102:38044 tcp SYN, ACK
+-> overlay flow 0x0 , identity 40458->20930 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38044 -> 10.52.1.22:8080 tcp RST
+-> network flow 0x3ac1dd1e , identity host->unknown state established ifindex eth0 orig-ip 172.29.0.4: 172.29.0.4:38932 -> 172.29.0.3:6443 tcp ACK
+-> endpoint 148 flow 0xcb235bb5 , identity 4035->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.188: 10.53.17.152:8080 -> 10.52.0.102:36210 tcp ACK, RST
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:57391 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xe37c0f0e , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:57391 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:40841 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xc50012b8 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:40841 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:49227 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xcd34e745 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:49227 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38476 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x338b49f7 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:38476 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:35183 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x98781d5d , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:35183 udp
+-> proxy port 18011 flow 0xe72f93cf , identity 40458->unknown state new ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:38060 -> 10.52.1.188:8080 tcp SYN
+-> endpoint 148 flow 0xa9638a81 , identity 4035->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.188: 10.53.17.152:8080 -> 10.52.0.102:38060 tcp SYN, ACK
+-> proxy port 18011 flow 0xe72f93cf , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:38060 -> 10.52.1.188:8080 tcp ACK
+-> proxy port 18011 flow 0xe72f93cf , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:38060 -> 10.52.1.188:8080 tcp ACK
+-> overlay flow 0xb0829d55 , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38060 -> 10.52.1.22:8080 tcp SYN
+-> endpoint 148 flow 0x564dbded , identity 20930->40458 state new ifindex lxc254d51137558 orig-ip 10.52.1.22: 10.52.1.22:8080 -> 10.52.0.102:38060 tcp SYN, ACK
+-> overlay flow 0x0 , identity 40458->20930 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38060 -> 10.52.1.22:8080 tcp RST
+-> overlay flow 0x64f5e21 , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38044 -> 10.52.1.22:8080 tcp SYN
+-> endpoint 148 flow 0x3641f13 , identity 20930->40458 state established ifindex lxc254d51137558 orig-ip 10.52.1.22: 10.52.1.22:8080 -> 10.52.0.102:38044 tcp SYN, ACK
+-> overlay flow 0x0 , identity 40458->20930 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38044 -> 10.52.1.22:8080 tcp RST
+-> endpoint 711 flow 0xf1f25461 , identity host->42876 state new ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38616 -> 10.52.0.205:10250 tcp SYN
+-> stack flow 0xe2e53de8 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:38616 tcp SYN, ACK
+-> endpoint 711 flow 0xf1f25461 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38616 -> 10.52.0.205:10250 tcp ACK
+-> endpoint 711 flow 0xf1f25461 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38616 -> 10.52.0.205:10250 tcp ACK
+-> stack flow 0xe2e53de8 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:38616 tcp ACK
+-> endpoint 711 flow 0xf1f25461 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38616 -> 10.52.0.205:10250 tcp ACK, FIN
+-> endpoint 711 flow 0xf1f25461 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38616 -> 10.52.0.205:10250 tcp RST
+-> overlay flow 0x1926983b , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38060 -> 10.52.1.22:8080 tcp SYN
+-> endpoint 148 flow 0x3a5d6974 , identity 20930->40458 state established ifindex lxc254d51137558 orig-ip 10.52.1.22: 10.52.1.22:8080 -> 10.52.0.102:38060 tcp SYN, ACK
+-> overlay flow 0x0 , identity 40458->20930 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38060 -> 10.52.1.22:8080 tcp RST
+-> network flow 0x2e244a25 , identity host->unknown state established ifindex eth0 orig-ip 172.29.0.4: 172.29.0.4:38924 -> 172.29.0.3:6443 tcp ACK
+-> overlay flow 0xb366557c , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38044 -> 10.52.1.22:8080 tcp SYN
+-> endpoint 148 flow 0x7508031d , identity 20930->40458 state established ifindex lxc254d51137558 orig-ip 10.52.1.22: 10.52.1.22:8080 -> 10.52.0.102:38044 tcp SYN, ACK
+-> overlay flow 0x0 , identity 40458->20930 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38044 -> 10.52.1.22:8080 tcp RST
+-> network flow 0x92151485 , identity host->unknown state established ifindex eth0 orig-ip 172.29.0.4: 172.29.0.4:51484 -> 172.29.0.3:6443 tcp ACK
+-> proxy port 18011 flow 0xe72f93cf , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:38060 -> 10.52.1.188:8080 tcp ACK, FIN
+-> network flow 0x343d68a8 , identity host->unknown state established ifindex eth0 orig-ip 172.29.0.4: 172.29.0.4:51514 -> 172.29.0.3:6443 tcp ACK
+-> overlay flow 0xe9010ce7 , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38060 -> 10.52.1.22:8080 tcp SYN
+-> endpoint 148 flow 0x808e4696 , identity 20930->40458 state established ifindex lxc254d51137558 orig-ip 10.52.1.22: 10.52.1.22:8080 -> 10.52.0.102:38060 tcp SYN, ACK
+-> overlay flow 0x0 , identity 40458->20930 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38060 -> 10.52.1.22:8080 tcp RST
+-> endpoint 1255 flow 0xbc8d5839 , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55152 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0x2eba1253 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55152 tcp SYN, ACK
+-> endpoint 1255 flow 0xbc8d5839 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55152 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0xbc8d5839 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55152 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x2eba1253 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55152 tcp ACK
+-> overlay flow 0x2eba1253 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55152 tcp ACK, FIN
+-> endpoint 1255 flow 0xbc8d5839 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55152 -> 10.52.0.13:8080 tcp ACK, FIN
+-> endpoint 1255 flow 0xbc8d5839 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55152 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 148 flow 0xd056a762 , identity 4035->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.188: 10.53.17.152:8080 -> 10.52.0.102:38044 tcp ACK, RST
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:52094 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xc1de3026 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:52094 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:56876 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x90f7d601 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:56876 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:50145 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x37f6b676 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:50145 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:49880 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x90b0b985 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:49880 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:57578 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xbf8650f1 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:57578 udp
+-> endpoint 711 flow 0xc0256643 , identity remote-node->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.1.120: 10.52.1.120:44988 -> 10.52.0.205:10250 tcp ACK
+-> overlay flow 0xcb195574 , identity 42876->remote-node state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.1.120:44988 tcp ACK
+-> proxy port 18011 flow 0xefc1a75 , identity 40458->unknown state new ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:38062 -> 10.52.1.188:8080 tcp SYN
+-> endpoint 148 flow 0x95817213 , identity 4035->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.188: 10.53.17.152:8080 -> 10.52.0.102:38062 tcp SYN, ACK
+-> proxy port 18011 flow 0xefc1a75 , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:38062 -> 10.52.1.188:8080 tcp ACK
+-> proxy port 18011 flow 0xefc1a75 , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:38062 -> 10.52.1.188:8080 tcp ACK
+-> endpoint 723 flow 0xae4b9217 , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:38062 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0xb901f295 , identity 1742->40458 state new ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:38062 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:38062 -> 10.52.0.197:8080 tcp RST
+-> endpoint 1255 flow 0x9ef057bb , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55160 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0x14f28e81 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55160 tcp SYN, ACK
+-> endpoint 1255 flow 0x9ef057bb , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55160 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x9ef057bb , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55160 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x14f28e81 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55160 tcp ACK
+-> endpoint 1255 flow 0x9ef057bb , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55160 -> 10.52.0.13:8080 tcp ACK, FIN
+-> overlay flow 0x14f28e81 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55160 tcp ACK, FIN
+-> endpoint 1255 flow 0x9ef057bb , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55160 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 711 flow 0x8608a68 , identity host->42876 state new ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38630 -> 10.52.0.205:10250 tcp SYN
+-> stack flow 0x9cb071d7 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:38630 tcp SYN, ACK
+-> endpoint 711 flow 0x8608a68 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38630 -> 10.52.0.205:10250 tcp ACK
+-> endpoint 711 flow 0x8608a68 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38630 -> 10.52.0.205:10250 tcp ACK
+-> stack flow 0x9cb071d7 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:38630 tcp ACK
+-> stack flow 0x9cb071d7 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:38630 tcp ACK, FIN
+-> endpoint 711 flow 0x8608a68 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38630 -> 10.52.0.205:10250 tcp ACK, FIN
+-> stack flow 0x9cb071d7 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:38630 tcp ACK
+-> network flow 0xd9fbf3dc , identity host->unknown state established ifindex eth0 orig-ip 172.29.0.4: 172.29.0.4:38908 -> 172.29.0.3:6443 tcp ACK
+-> endpoint 723 flow 0x63b33c38 , identity host->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.8: 10.52.0.8:44996 -> 10.52.0.197:8080 tcp SYN
+-> stack flow 0xfa1a7b40 , identity 1742->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.197:8080 -> 10.52.0.8:44996 tcp SYN, ACK
+-> endpoint 723 flow 0x63b33c38 , identity host->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.8: 10.52.0.8:44996 -> 10.52.0.197:8080 tcp ACK
+-> endpoint 723 flow 0x63b33c38 , identity host->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.8: 10.52.0.8:44996 -> 10.52.0.197:8080 tcp ACK, FIN
+-> stack flow 0xfa1a7b40 , identity 1742->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.197:8080 -> 10.52.0.8:44996 tcp ACK, FIN
+-> endpoint 723 flow 0x63b33c38 , identity host->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.8: 10.52.0.8:44996 -> 10.52.0.197:8080 tcp ACK
+-> overlay flow 0x9573a2b2 , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38060 -> 10.52.1.22:8080 tcp SYN
+-> endpoint 148 flow 0x9cf94a2e , identity 20930->40458 state established ifindex lxc254d51137558 orig-ip 10.52.1.22: 10.52.1.22:8080 -> 10.52.0.102:38060 tcp SYN, ACK
+-> overlay flow 0x0 , identity 40458->20930 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38060 -> 10.52.1.22:8080 tcp RST
+-> endpoint 1255 flow 0x4b048aa , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55172 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0x694e49a9 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55172 tcp SYN, ACK
+-> endpoint 1255 flow 0x4b048aa , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55172 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x4b048aa , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55172 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x4b048aa , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55172 -> 10.52.0.13:8080 tcp ACK, FIN
+-> overlay flow 0x694e49a9 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55172 tcp ACK
+-> overlay flow 0x694e49a9 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55172 tcp ACK, FIN
+-> endpoint 1255 flow 0x4b048aa , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55172 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x3d6fdec2 , identity remote-node->health state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:35934 -> 10.52.1.37:4240 tcp SYN
+-> overlay flow 0x3d6fdec2 , identity remote-node->unknown state new ifindex cilium_vxlan orig-ip 10.52.0.8: 10.52.0.8:35934 -> 10.52.1.37:4240 tcp SYN
+-> overlay flow 0x3d6fdec2 , identity remote-node->health state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:35934 -> 10.52.1.37:4240 tcp ACK
+-> overlay flow 0x3d6fdec2 , identity remote-node->unknown state established ifindex cilium_vxlan orig-ip 10.52.0.8: 10.52.0.8:35934 -> 10.52.1.37:4240 tcp ACK
+-> overlay flow 0x0 , identity remote-node->health state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8 -> 10.52.1.37 icmp EchoRequest
+-> overlay flow 0x3d6fdec2 , identity remote-node->health state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:35934 -> 10.52.1.37:4240 tcp ACK
+-> overlay flow 0x3d6fdec2 , identity remote-node->unknown state established ifindex cilium_vxlan orig-ip 10.52.0.8: 10.52.0.8:35934 -> 10.52.1.37:4240 tcp ACK
+-> overlay flow 0x3d6fdec2 , identity remote-node->health state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:35934 -> 10.52.1.37:4240 tcp ACK
+-> endpoint 723 flow 0xddd2c75f , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:38062 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0x95906f5b , identity 1742->40458 state established ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:38062 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:38062 -> 10.52.0.197:8080 tcp RST
+-> endpoint 1255 flow 0x9830ebcc , identity host->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.0.8: 10.52.0.8:58914 -> 10.52.0.13:8080 tcp SYN
+-> stack flow 0x4646e1a9 , identity 57142->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.0.8:58914 tcp SYN, ACK
+-> endpoint 1255 flow 0x9830ebcc , identity host->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.0.8: 10.52.0.8:58914 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x9830ebcc , identity host->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.0.8: 10.52.0.8:58914 -> 10.52.0.13:8080 tcp ACK, FIN
+-> stack flow 0x4646e1a9 , identity 57142->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.0.8:58914 tcp ACK, FIN
+-> endpoint 1255 flow 0x9830ebcc , identity host->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.0.8: 10.52.0.8:58914 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x67b657bb , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38060 -> 10.52.1.22:8080 tcp SYN
+-> endpoint 148 flow 0x182adc60 , identity 20930->40458 state established ifindex lxc254d51137558 orig-ip 10.52.1.22: 10.52.1.22:8080 -> 10.52.0.102:38060 tcp SYN, ACK
+-> overlay flow 0x0 , identity 40458->20930 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38060 -> 10.52.1.22:8080 tcp RST
+-> endpoint 1255 flow 0xcf046b3a , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55190 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0x7a5bb33d , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55190 tcp SYN, ACK
+-> endpoint 1255 flow 0xcf046b3a , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55190 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0xcf046b3a , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55190 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x7a5bb33d , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55190 tcp ACK
+-> endpoint 1255 flow 0xcf046b3a , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55190 -> 10.52.0.13:8080 tcp ACK, FIN
+-> overlay flow 0x7a5bb33d , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55190 tcp ACK, FIN
+-> endpoint 1255 flow 0xcf046b3a , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55190 -> 10.52.0.13:8080 tcp ACK
+-> network flow 0x373f8ee8 , identity host->unknown state established ifindex eth0 orig-ip 172.29.0.4: 172.29.0.4:51482 -> 172.29.0.3:6443 tcp ACK
+-> proxy port 18011 flow 0xefc1a75 , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:38062 -> 10.52.1.188:8080 tcp ACK, FIN
+-> endpoint 723 flow 0x38653733 , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:38062 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0x140026f1 , identity 1742->40458 state established ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:38062 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:38062 -> 10.52.0.197:8080 tcp RST
+-> endpoint 1255 flow 0xee1c5417 , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55198 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0xe25f5554 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55198 tcp SYN, ACK
+-> endpoint 1255 flow 0xee1c5417 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55198 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0xee1c5417 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55198 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0xe25f5554 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55198 tcp ACK
+-> endpoint 1255 flow 0xee1c5417 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55198 -> 10.52.0.13:8080 tcp ACK, FIN
+-> overlay flow 0xe25f5554 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:55198 tcp ACK, FIN
+-> endpoint 1255 flow 0xee1c5417 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:55198 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 711 flow 0x3ebbee7 , identity host->42876 state new ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38640 -> 10.52.0.205:10250 tcp SYN
+-> stack flow 0x2fcc513 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:38640 tcp SYN, ACK
+-> endpoint 711 flow 0x3ebbee7 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38640 -> 10.52.0.205:10250 tcp ACK
+-> endpoint 711 flow 0x3ebbee7 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38640 -> 10.52.0.205:10250 tcp ACK
+-> stack flow 0x2fcc513 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:38640 tcp ACK
+-> endpoint 711 flow 0x3ebbee7 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38640 -> 10.52.0.205:10250 tcp ACK, FIN
+-> stack flow 0x2fcc513 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:38640 tcp ACK, FIN
+-> endpoint 711 flow 0x3ebbee7 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:38640 -> 10.52.0.205:10250 tcp ACK
+-> endpoint 148 flow 0xa9638a81 , identity 4035->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.188: 10.53.17.152:8080 -> 10.52.0.102:38060 tcp ACK, RST
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:48698 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x8149fc83 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:48698 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:55150 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x98f75850 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:55150 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:53853 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xcb3d7b9a , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:53853 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:56173 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x5e8edf7e , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:56173 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:53731 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x60161764 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:53731 udp
+-> proxy port 18011 flow 0x694a9a8d , identity 40458->unknown state new ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:38078 -> 10.52.0.13:8080 tcp SYN
+-> endpoint 148 flow 0x866c70c1 , identity 57142->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.0.13: 10.53.17.152:8080 -> 10.52.0.102:38078 tcp SYN, ACK
+-> proxy port 18011 flow 0x694a9a8d , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:38078 -> 10.52.0.13:8080 tcp ACK
+-> proxy port 18011 flow 0x694a9a8d , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:38078 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x52f9ef3b , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:39806 -> 10.52.1.22:8080 tcp SYN
+-> overlay flow 0x52f9ef3b , identity 40458->unknown state new ifindex cilium_vxlan orig-ip 10.52.0.8: 10.52.0.8:39806 -> 10.52.1.22:8080 tcp SYN
+-> overlay flow 0x52f9ef3b , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:39806 -> 10.52.1.22:8080 tcp ACK
+-> overlay flow 0x52f9ef3b , identity 40458->unknown state established ifindex cilium_vxlan orig-ip 10.52.0.8: 10.52.0.8:39806 -> 10.52.1.22:8080 tcp ACK
+-> overlay flow 0x52f9ef3b , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:39806 -> 10.52.1.22:8080 tcp ACK
+-> overlay flow 0x52f9ef3b , identity 40458->unknown state established ifindex cilium_vxlan orig-ip 10.52.0.8: 10.52.0.8:39806 -> 10.52.1.22:8080 tcp ACK
+-> overlay flow 0x52f9ef3b , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:39806 -> 10.52.1.22:8080 tcp ACK
+-> endpoint 148 flow 0x866c70c1 , identity 57142->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.0.13: 10.53.17.152:8080 -> 10.52.0.102:38078 tcp ACK
+-> overlay flow 0x52f9ef3b , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:39806 -> 10.52.1.22:8080 tcp ACK, FIN
+-> overlay flow 0x52f9ef3b , identity 40458->unknown state established ifindex cilium_vxlan orig-ip 10.52.0.8: 10.52.0.8:39806 -> 10.52.1.22:8080 tcp ACK, FIN
+-> proxy port 18011 flow 0x694a9a8d , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:38078 -> 10.52.0.13:8080 tcp ACK, FIN
+-> endpoint 148 flow 0x866c70c1 , identity 57142->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.0.13: 10.53.17.152:8080 -> 10.52.0.102:38078 tcp ACK, FIN
+-> proxy port 18011 flow 0x694a9a8d , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:38078 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x52f9ef3b , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:39806 -> 10.52.1.22:8080 tcp ACK
+-> endpoint 711 flow 0x56c4cc82 , identity host->42876 state new ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40320 -> 10.52.0.205:10250 tcp SYN
+-> stack flow 0xd5d10e37 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:40320 tcp SYN, ACK
+-> endpoint 711 flow 0x56c4cc82 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40320 -> 10.52.0.205:10250 tcp ACK
+-> endpoint 711 flow 0x56c4cc82 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40320 -> 10.52.0.205:10250 tcp ACK
+-> stack flow 0xd5d10e37 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:40320 tcp ACK
+-> stack flow 0xd5d10e37 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:40320 tcp ACK, FIN
+-> endpoint 711 flow 0x56c4cc82 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40320 -> 10.52.0.205:10250 tcp ACK, FIN
+-> stack flow 0xd5d10e37 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:40320 tcp ACK
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38046 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xe4818419 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:38046 udp
+-> overlay flow 0x0 , identity 40458->20429 state established ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:49990 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xe6cfc87e , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:49990 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:48081 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x16fe2b1a , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:48081 udp
+-> overlay flow 0x0 , identity 40458->20429 state established ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:58824 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xdc12014a , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:58824 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:52778 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x76c1e629 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:52778 udp
+-> proxy port 18011 flow 0x8faaa4bc , identity 40458->unknown state new ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41892 -> 10.52.1.188:8080 tcp SYN
+-> endpoint 148 flow 0x70f294a5 , identity 4035->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.188: 10.53.17.152:8080 -> 10.52.0.102:41892 tcp SYN, ACK
+-> proxy port 18011 flow 0x8faaa4bc , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41892 -> 10.52.1.188:8080 tcp ACK
+-> proxy port 18011 flow 0x8faaa4bc , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41892 -> 10.52.1.188:8080 tcp ACK
+-> endpoint 723 flow 0x75e19e9d , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:38062 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0xaa5deb70 , identity 1742->40458 state established ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:38062 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:38062 -> 10.52.0.197:8080 tcp RST
+-> endpoint 723 flow 0x2466d3d7 , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41892 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0x5a719b51 , identity 1742->40458 state new ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:41892 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41892 -> 10.52.0.197:8080 tcp RST
+-> endpoint 1255 flow 0x6468aeee , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35702 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0x1e1d5200 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35702 tcp SYN, ACK
+-> endpoint 1255 flow 0x6468aeee , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35702 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x6468aeee , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35702 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x1e1d5200 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35702 tcp ACK
+-> overlay flow 0x1e1d5200 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35702 tcp ACK, FIN
+-> endpoint 1255 flow 0x6468aeee , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35702 -> 10.52.0.13:8080 tcp ACK, FIN
+-> endpoint 1255 flow 0x6468aeee , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35702 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x79d46718 , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35710 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0x9573593d , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35710 tcp SYN, ACK
+-> endpoint 1255 flow 0x79d46718 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35710 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x79d46718 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35710 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x9573593d , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35710 tcp ACK
+-> overlay flow 0x9573593d , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35710 tcp ACK, FIN
+-> endpoint 1255 flow 0x79d46718 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35710 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x79d46718 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35710 -> 10.52.0.13:8080 tcp ACK, FIN
+-> endpoint 723 flow 0x3874cfcc , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41892 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 723 flow 0x4f68a3ec , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:38062 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0x47dd7352 , identity 1742->40458 state established ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:41892 tcp SYN, ACK
+-> endpoint 148 flow 0x4ff0fe75 , identity 1742->40458 state established ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:38062 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41892 -> 10.52.0.197:8080 tcp RST
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:38062 -> 10.52.0.197:8080 tcp RST
+-> endpoint 711 flow 0x748915b0 , identity host->42876 state new ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40332 -> 10.52.0.205:10250 tcp SYN
+-> stack flow 0xcd9a3a9a , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:40332 tcp SYN, ACK
+-> endpoint 711 flow 0x748915b0 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40332 -> 10.52.0.205:10250 tcp ACK
+-> endpoint 711 flow 0x748915b0 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40332 -> 10.52.0.205:10250 tcp ACK
+-> stack flow 0xcd9a3a9a , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:40332 tcp ACK
+-> stack flow 0xcd9a3a9a , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:40332 tcp ACK, FIN
+-> endpoint 711 flow 0x0 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40332 -> 10.52.0.205:10250 tcp RST
+-> stack flow 0xcd9a3a9a , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:40332 tcp ACK
+-> endpoint 711 flow 0x0 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40332 -> 10.52.0.205:10250 tcp RST
+-> endpoint 711 flow 0x748915b0 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40332 -> 10.52.0.205:10250 tcp ACK, FIN
+-> endpoint 711 flow 0x748915b0 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40332 -> 10.52.0.205:10250 tcp RST
+-> stack flow 0xa4990903 , identity 42876->host state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:59660 -> 172.29.0.4:10250 tcp ACK
+-> endpoint 711 flow 0xc5da1de , identity host->42876 state reply ifindex lxcb8aeebb47b67 orig-ip 172.29.0.4: 172.29.0.4:10250 -> 10.52.0.205:59660 tcp ACK
+-> stack flow 0xed5262ee , identity 42876->kube-apiserver state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:58136 -> 172.29.0.3:10250 tcp ACK
+-> network flow 0xed5262ee , identity 42876->unknown state established ifindex eth0 orig-ip 172.29.0.4: 172.29.0.4:58136 -> 172.29.0.3:10250 tcp ACK
+-> endpoint 711 flow 0x891337d8 , identity kube-apiserver->42876 state reply ifindex lxcb8aeebb47b67 orig-ip 172.29.0.3: 172.29.0.3:10250 -> 10.52.0.205:58136 tcp ACK
+-> network flow 0x2e244a25 , identity host->unknown state established ifindex eth0 orig-ip 172.29.0.4: 172.29.0.4:38924 -> 172.29.0.3:6443 tcp ACK
+-> network flow 0x9eb746a9 , identity host->unknown state established ifindex eth0 orig-ip 172.29.0.4: 172.29.0.4:57512 -> 172.29.0.3:6443 tcp ACK
+-> network flow 0x3ac1dd1e , identity host->unknown state established ifindex eth0 orig-ip 172.29.0.4: 172.29.0.4:38932 -> 172.29.0.3:6443 tcp ACK
+-> endpoint 148 flow 0x95817213 , identity 4035->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.188: 10.53.17.152:8080 -> 10.52.0.102:38062 tcp ACK, RST
+-> proxy port 18011 flow 0x8faaa4bc , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41892 -> 10.52.1.188:8080 tcp ACK, FIN
+-> endpoint 723 flow 0x12028212 , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41892 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0xea02a64e , identity 1742->40458 state established ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:41892 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41892 -> 10.52.0.197:8080 tcp RST
+-> endpoint 2738 flow 0x184384e3 , identity host->health state established ifindex lxc_health orig-ip 10.52.0.8: 10.52.0.8:55538 -> 10.52.0.194:4240 tcp ACK
+-> stack flow 0xfbd40515 , identity health->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.194:4240 -> 10.52.0.8:55538 tcp ACK
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:33665 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x8e6bd356 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:33665 udp
+-> network flow 0x343d68a8 , identity host->unknown state established ifindex eth0 orig-ip 172.29.0.4: 172.29.0.4:51514 -> 172.29.0.3:6443 tcp ACK
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:53417 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x1cbdeb01 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:53417 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:45428 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xe0801d41 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:45428 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:51655 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x80157047 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:51655 udp
+-> overlay flow 0x0 , identity 40458->20429 state established ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:46975 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xe99a4bf , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:46975 udp
+-> proxy port 18011 flow 0x1ecce9b3 , identity 40458->unknown state new ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41904 -> 10.52.0.13:8080 tcp SYN
+-> endpoint 148 flow 0x7ada5cf4 , identity 57142->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.0.13: 10.53.17.152:8080 -> 10.52.0.102:41904 tcp SYN, ACK
+-> proxy port 18011 flow 0x1ecce9b3 , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41904 -> 10.52.0.13:8080 tcp ACK
+-> proxy port 18011 flow 0x1ecce9b3 , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41904 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0xa2bc064f , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:43734 -> 10.52.1.22:8080 tcp SYN
+-> overlay flow 0xa2bc064f , identity 40458->unknown state new ifindex cilium_vxlan orig-ip 10.52.0.8: 10.52.0.8:43734 -> 10.52.1.22:8080 tcp SYN
+-> overlay flow 0xa2bc064f , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:43734 -> 10.52.1.22:8080 tcp ACK
+-> overlay flow 0xa2bc064f , identity 40458->unknown state established ifindex cilium_vxlan orig-ip 10.52.0.8: 10.52.0.8:43734 -> 10.52.1.22:8080 tcp ACK
+-> overlay flow 0xa2bc064f , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:43734 -> 10.52.1.22:8080 tcp ACK
+-> overlay flow 0xa2bc064f , identity 40458->unknown state established ifindex cilium_vxlan orig-ip 10.52.0.8: 10.52.0.8:43734 -> 10.52.1.22:8080 tcp ACK
+-> overlay flow 0xa2bc064f , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:43734 -> 10.52.1.22:8080 tcp ACK
+-> endpoint 148 flow 0x7ada5cf4 , identity 57142->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.0.13: 10.53.17.152:8080 -> 10.52.0.102:41904 tcp ACK
+-> proxy port 18011 flow 0x1ecce9b3 , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41904 -> 10.52.0.13:8080 tcp ACK, FIN
+-> overlay flow 0xa2bc064f , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:43734 -> 10.52.1.22:8080 tcp ACK, FIN
+-> overlay flow 0xa2bc064f , identity 40458->unknown state established ifindex cilium_vxlan orig-ip 10.52.0.8: 10.52.0.8:43734 -> 10.52.1.22:8080 tcp ACK, FIN
+-> overlay flow 0xa2bc064f , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:43734 -> 10.52.1.22:8080 tcp ACK
+-> endpoint 148 flow 0x7ada5cf4 , identity 57142->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.0.13: 10.53.17.152:8080 -> 10.52.0.102:41904 tcp ACK, FIN
+-> proxy port 18011 flow 0x1ecce9b3 , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41904 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x919b2b86 , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35746 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0x5e1e951f , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35746 tcp SYN, ACK
+-> endpoint 1255 flow 0x919b2b86 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35746 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x919b2b86 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35746 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x5e1e951f , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35746 tcp ACK
+-> endpoint 1255 flow 0x919b2b86 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35746 -> 10.52.0.13:8080 tcp ACK, FIN
+-> overlay flow 0x5e1e951f , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35746 tcp ACK, FIN
+-> endpoint 1255 flow 0x919b2b86 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35746 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:45821 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xce6c7e22 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:45821 udp
+-> overlay flow 0x0 , identity 40458->20429 state established ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:56838 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x9e183c2d , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:56838 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:50973 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xd772b0b2 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:50973 udp
+-> overlay flow 0x0 , identity 40458->20429 state established ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:57016 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x4f73b2b7 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:57016 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:40887 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x5dc7377d , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:40887 udp
+-> proxy port 18011 flow 0xe4d1d58f , identity 40458->unknown state new ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41918 -> 10.52.0.13:8080 tcp SYN
+-> endpoint 148 flow 0x6e959750 , identity 57142->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.0.13: 10.53.17.152:8080 -> 10.52.0.102:41918 tcp SYN, ACK
+-> proxy port 18011 flow 0xe4d1d58f , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41918 -> 10.52.0.13:8080 tcp ACK
+-> proxy port 18011 flow 0xe4d1d58f , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41918 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 723 flow 0x82c5568b , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.8: 10.52.0.8:39656 -> 10.52.0.197:8080 tcp SYN
+-> stack flow 0x5afddd33 , identity 1742->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.197:8080 -> 10.52.0.8:39656 tcp SYN, ACK
+-> endpoint 723 flow 0x82c5568b , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.8: 10.52.0.8:39656 -> 10.52.0.197:8080 tcp ACK
+-> endpoint 723 flow 0x82c5568b , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.8: 10.52.0.8:39656 -> 10.52.0.197:8080 tcp ACK
+-> stack flow 0x5afddd33 , identity 1742->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.197:8080 -> 10.52.0.8:39656 tcp ACK
+-> endpoint 148 flow 0x6e959750 , identity 57142->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.0.13: 10.53.17.152:8080 -> 10.52.0.102:41918 tcp ACK
+-> proxy port 18011 flow 0xe4d1d58f , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41918 -> 10.52.0.13:8080 tcp ACK, FIN
+-> endpoint 723 flow 0x82c5568b , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.8: 10.52.0.8:39656 -> 10.52.0.197:8080 tcp ACK, FIN
+-> stack flow 0x5afddd33 , identity 1742->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.197:8080 -> 10.52.0.8:39656 tcp ACK, FIN
+-> endpoint 723 flow 0x82c5568b , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.8: 10.52.0.8:39656 -> 10.52.0.197:8080 tcp ACK
+-> endpoint 148 flow 0x6e959750 , identity 57142->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.0.13: 10.53.17.152:8080 -> 10.52.0.102:41918 tcp ACK, FIN
+-> proxy port 18011 flow 0xe4d1d58f , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41918 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 723 flow 0xc28cd7c8 , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41892 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0x613c047d , identity 1742->40458 state established ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:41892 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41892 -> 10.52.0.197:8080 tcp RST
+-> endpoint 711 flow 0x3422a30a , identity host->42876 state new ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40346 -> 10.52.0.205:10250 tcp SYN
+-> stack flow 0xc94d88c2 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:40346 tcp SYN, ACK
+-> endpoint 711 flow 0x3422a30a , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40346 -> 10.52.0.205:10250 tcp ACK
+-> endpoint 711 flow 0x3422a30a , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40346 -> 10.52.0.205:10250 tcp ACK
+-> stack flow 0xc94d88c2 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:40346 tcp ACK
+-> endpoint 711 flow 0x3422a30a , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40346 -> 10.52.0.205:10250 tcp ACK, FIN
+-> endpoint 711 flow 0x3422a30a , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40346 -> 10.52.0.205:10250 tcp RST
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:46929 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x86d5f022 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:46929 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:60038 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xabe72071 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:60038 udp
+-> overlay flow 0x0 , identity 40458->20429 state established ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:40146 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x161a8c4e , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:40146 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:54203 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xafe9437d , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:54203 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:49945 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x81f19235 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:49945 udp
+-> proxy port 18011 flow 0x2dc2b9ee , identity 40458->unknown state new ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41920 -> 10.52.0.13:8080 tcp SYN
+-> endpoint 148 flow 0x60dff5 , identity 57142->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.0.13: 10.53.17.152:8080 -> 10.52.0.102:41920 tcp SYN, ACK
+-> proxy port 18011 flow 0x2dc2b9ee , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41920 -> 10.52.0.13:8080 tcp ACK
+-> proxy port 18011 flow 0x2dc2b9ee , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41920 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x7345d3d2 , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:43748 -> 10.52.1.22:8080 tcp SYN
+-> overlay flow 0x7345d3d2 , identity 40458->unknown state new ifindex cilium_vxlan orig-ip 10.52.0.8: 10.52.0.8:43748 -> 10.52.1.22:8080 tcp SYN
+-> overlay flow 0x7345d3d2 , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:43748 -> 10.52.1.22:8080 tcp ACK
+-> overlay flow 0x7345d3d2 , identity 40458->unknown state established ifindex cilium_vxlan orig-ip 10.52.0.8: 10.52.0.8:43748 -> 10.52.1.22:8080 tcp ACK
+-> overlay flow 0x7345d3d2 , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:43748 -> 10.52.1.22:8080 tcp ACK
+-> overlay flow 0x7345d3d2 , identity 40458->unknown state established ifindex cilium_vxlan orig-ip 10.52.0.8: 10.52.0.8:43748 -> 10.52.1.22:8080 tcp ACK
+-> overlay flow 0x7345d3d2 , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:43748 -> 10.52.1.22:8080 tcp ACK
+-> endpoint 148 flow 0x60dff5 , identity 57142->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.0.13: 10.53.17.152:8080 -> 10.52.0.102:41920 tcp ACK
+-> proxy port 18011 flow 0x2dc2b9ee , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41920 -> 10.52.0.13:8080 tcp ACK, FIN
+-> overlay flow 0x7345d3d2 , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:43748 -> 10.52.1.22:8080 tcp ACK
+-> overlay flow 0x7345d3d2 , identity 40458->20930 state unknown ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.8:43748 -> 10.52.1.22:8080 tcp ACK, FIN
+-> overlay flow 0x7345d3d2 , identity 40458->unknown state established ifindex cilium_vxlan orig-ip 10.52.0.8: 10.52.0.8:43748 -> 10.52.1.22:8080 tcp ACK, FIN
+-> endpoint 148 flow 0x60dff5 , identity 57142->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.0.13: 10.53.17.152:8080 -> 10.52.0.102:41920 tcp ACK, FIN
+-> proxy port 18011 flow 0x2dc2b9ee , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41920 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x365b5ad2 , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35776 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0x86a579ca , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35776 tcp SYN, ACK
+-> endpoint 1255 flow 0x365b5ad2 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35776 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x365b5ad2 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35776 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x86a579ca , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35776 tcp ACK
+-> endpoint 1255 flow 0x365b5ad2 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35776 -> 10.52.0.13:8080 tcp ACK, FIN
+-> overlay flow 0x86a579ca , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35776 tcp ACK, FIN
+-> endpoint 1255 flow 0x365b5ad2 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35776 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:41442 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xaf22695e , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:41442 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:41642 -> 10.52.1.229:53 udp
+-> endpoint 723 flow 0x462dae64 , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41892 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0xfec0ca54 , identity 1742->40458 state established ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:41892 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41892 -> 10.52.0.197:8080 tcp RST
+-> endpoint 148 flow 0x6da0e3cd , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:41642 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:48437 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xe05b2836 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:48437 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:43179 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x6743db80 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:43179 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:45882 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x3e10f36b , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:45882 udp
+-> network flow 0x973c21d2 , identity host->unknown state established ifindex eth0 orig-ip 172.29.0.4: 172.29.0.4:52872 -> 172.29.0.3:4240 tcp ACK
+-> proxy port 18011 flow 0x390fdd9f , identity 40458->unknown state new ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41932 -> 10.52.1.188:8080 tcp SYN
+-> endpoint 148 flow 0x3689407a , identity 4035->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.188: 10.53.17.152:8080 -> 10.52.0.102:41932 tcp SYN, ACK
+-> proxy port 18011 flow 0x390fdd9f , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41932 -> 10.52.1.188:8080 tcp ACK
+-> proxy port 18011 flow 0x390fdd9f , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41932 -> 10.52.1.188:8080 tcp ACK
+-> endpoint 723 flow 0x7a928f08 , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41932 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0x7b84c36c , identity 1742->40458 state new ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:41932 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41932 -> 10.52.0.197:8080 tcp RST
+-> endpoint 1255 flow 0x805a3cfe , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35790 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0x134926d7 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35790 tcp SYN, ACK
+-> endpoint 1255 flow 0x805a3cfe , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35790 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x805a3cfe , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35790 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x134926d7 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35790 tcp ACK
+-> endpoint 1255 flow 0x805a3cfe , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35790 -> 10.52.0.13:8080 tcp ACK, FIN
+-> overlay flow 0x134926d7 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35790 tcp ACK, FIN
+-> endpoint 1255 flow 0x805a3cfe , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35790 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 148 flow 0x70f294a5 , identity 4035->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.188: 10.53.17.152:8080 -> 10.52.0.102:41892 tcp ACK, RST
+-> endpoint 2738 flow 0xaafd3838 , identity remote-node->health state established ifindex lxc_health orig-ip 10.52.1.120: 10.52.1.120:52846 -> 10.52.0.194:4240 tcp ACK
+-> overlay flow 0xbbaef0e1 , identity health->remote-node state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.194:4240 -> 10.52.1.120:52846 tcp ACK
+-> endpoint 711 flow 0x2b2263fb , identity host->42876 state new ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40352 -> 10.52.0.205:10250 tcp SYN
+-> stack flow 0x5c8b005d , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:40352 tcp SYN, ACK
+-> endpoint 711 flow 0x2b2263fb , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40352 -> 10.52.0.205:10250 tcp ACK
+-> endpoint 723 flow 0x58e0d41e , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41932 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0x198b8ce2 , identity 1742->40458 state established ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:41932 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41932 -> 10.52.0.197:8080 tcp RST
+-> endpoint 711 flow 0x2b2263fb , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40352 -> 10.52.0.205:10250 tcp ACK
+-> stack flow 0x5c8b005d , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:40352 tcp ACK
+-> stack flow 0x5c8b005d , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:40352 tcp ACK, FIN
+-> endpoint 711 flow 0x0 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40352 -> 10.52.0.205:10250 tcp RST
+-> endpoint 711 flow 0x2b2263fb , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40352 -> 10.52.0.205:10250 tcp ACK, FIN
+-> endpoint 711 flow 0x2b2263fb , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40352 -> 10.52.0.205:10250 tcp RST
+-> endpoint 1255 flow 0xf98e1183 , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35806 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0x12bea13e , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35806 tcp SYN, ACK
+-> endpoint 1255 flow 0xf98e1183 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35806 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0xf98e1183 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35806 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0xf98e1183 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35806 -> 10.52.0.13:8080 tcp ACK, FIN
+-> overlay flow 0x12bea13e , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35806 tcp ACK
+-> overlay flow 0x12bea13e , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35806 tcp ACK, FIN
+-> endpoint 1255 flow 0xf98e1183 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35806 -> 10.52.0.13:8080 tcp ACK
+-> network flow 0xd9fbf3dc , identity host->unknown state established ifindex eth0 orig-ip 172.29.0.4: 172.29.0.4:38908 -> 172.29.0.3:6443 tcp ACK
+-> endpoint 723 flow 0xa434cc55 , identity 7839->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.1.75: 10.52.1.75:43850 -> 10.52.0.197:8080 tcp SYN
+-> overlay flow 0xd2cc6281 , identity 1742->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.197:8080 -> 10.52.1.75:43850 tcp SYN, ACK
+-> endpoint 723 flow 0xa434cc55 , identity 7839->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.1.75: 10.52.1.75:43850 -> 10.52.0.197:8080 tcp ACK
+-> endpoint 723 flow 0xa434cc55 , identity 7839->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.1.75: 10.52.1.75:43850 -> 10.52.0.197:8080 tcp ACK
+-> overlay flow 0xd2cc6281 , identity 1742->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.197:8080 -> 10.52.1.75:43850 tcp ACK
+-> endpoint 723 flow 0xa434cc55 , identity 7839->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.1.75: 10.52.1.75:43850 -> 10.52.0.197:8080 tcp ACK, FIN
+-> overlay flow 0xd2cc6281 , identity 1742->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.197:8080 -> 10.52.1.75:43850 tcp ACK, FIN
+-> endpoint 723 flow 0xa434cc55 , identity 7839->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.1.75: 10.52.1.75:43850 -> 10.52.0.197:8080 tcp ACK
+-> network flow 0x373f8ee8 , identity host->unknown state established ifindex eth0 orig-ip 172.29.0.4: 172.29.0.4:51482 -> 172.29.0.3:6443 tcp ACK
+-> endpoint 1255 flow 0x2ffaedef , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35810 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0x274abac4 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35810 tcp SYN, ACK
+-> endpoint 1255 flow 0x2ffaedef , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35810 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x2ffaedef , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35810 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x274abac4 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35810 tcp ACK
+-> endpoint 1255 flow 0x2ffaedef , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35810 -> 10.52.0.13:8080 tcp ACK, FIN
+-> overlay flow 0x274abac4 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35810 tcp ACK, FIN
+-> endpoint 1255 flow 0x2ffaedef , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35810 -> 10.52.0.13:8080 tcp ACK
+-> proxy port 18011 flow 0x390fdd9f , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41932 -> 10.52.1.188:8080 tcp ACK, FIN
+-> endpoint 723 flow 0x41008126 , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41932 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0x797ae10a , identity 1742->40458 state established ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:41932 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41932 -> 10.52.0.197:8080 tcp RST
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:60285 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0xa4671294 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:60285 udp
+-> endpoint 148 flow 0xe6127ada , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:51336 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:51336 -> 10.52.1.229:53 udp
+-> overlay flow 0x0 , identity 40458->20429 state new ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:38884 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x2fd36f3e , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:38884 udp
+-> overlay flow 0x0 , identity 40458->20429 state established ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:53425 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x7e1d215d , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:53425 udp
+-> overlay flow 0x0 , identity 40458->20429 state established ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.102:46895 -> 10.52.1.229:53 udp
+-> endpoint 148 flow 0x678d0d83 , identity 20429->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.229: 10.53.0.10:53 -> 10.52.0.102:46895 udp
+-> proxy port 18011 flow 0xb72d3025 , identity 40458->unknown state new ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41948 -> 10.52.1.188:8080 tcp SYN
+-> endpoint 148 flow 0xdd1a7a6f , identity 4035->40458 state reply ifindex lxc254d51137558 orig-ip 10.52.1.188: 10.53.17.152:8080 -> 10.52.0.102:41948 tcp SYN, ACK
+-> proxy port 18011 flow 0xb72d3025 , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41948 -> 10.52.1.188:8080 tcp ACK
+-> proxy port 18011 flow 0xb72d3025 , identity 40458->unknown state established ifindex 0 orig-ip 0.0.0.0: 10.52.0.102:41948 -> 10.52.1.188:8080 tcp ACK
+-> endpoint 723 flow 0x9e79e7c1 , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41948 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0x98280351 , identity 1742->40458 state new ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:41948 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41948 -> 10.52.0.197:8080 tcp RST
+-> endpoint 1255 flow 0xec407358 , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35838 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0x86c911ce , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35838 tcp SYN, ACK
+-> endpoint 1255 flow 0xec407358 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35838 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0xec407358 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35838 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0x86c911ce , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35838 tcp ACK
+-> endpoint 1255 flow 0xec407358 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35838 -> 10.52.0.13:8080 tcp ACK, FIN
+-> overlay flow 0x86c911ce , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35838 tcp ACK, FIN
+-> endpoint 1255 flow 0xec407358 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35838 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 711 flow 0xe39e2b99 , identity host->42876 state new ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40364 -> 10.52.0.205:10250 tcp SYN
+-> stack flow 0x3e450421 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:40364 tcp SYN, ACK
+-> endpoint 711 flow 0xe39e2b99 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40364 -> 10.52.0.205:10250 tcp ACK
+-> endpoint 711 flow 0xe39e2b99 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40364 -> 10.52.0.205:10250 tcp ACK
+-> stack flow 0x3e450421 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:40364 tcp ACK
+-> endpoint 711 flow 0xe39e2b99 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40364 -> 10.52.0.205:10250 tcp ACK, FIN
+-> stack flow 0x3e450421 , identity 42876->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.205:10250 -> 10.52.0.8:40364 tcp ACK, FIN
+-> endpoint 711 flow 0xe39e2b99 , identity host->42876 state established ifindex lxcb8aeebb47b67 orig-ip 10.52.0.8: 10.52.0.8:40364 -> 10.52.0.205:10250 tcp ACK
+-> endpoint 723 flow 0xf28bcbcc , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41932 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0xbf0268c2 , identity 1742->40458 state established ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:41932 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41932 -> 10.52.0.197:8080 tcp RST
+-> endpoint 723 flow 0xdb82dcf7 , identity host->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.8: 10.52.0.8:39660 -> 10.52.0.197:8080 tcp SYN
+-> stack flow 0xecca5f94 , identity 1742->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.197:8080 -> 10.52.0.8:39660 tcp SYN, ACK
+-> endpoint 723 flow 0xdb82dcf7 , identity host->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.8: 10.52.0.8:39660 -> 10.52.0.197:8080 tcp ACK
+-> endpoint 723 flow 0xdb82dcf7 , identity host->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.8: 10.52.0.8:39660 -> 10.52.0.197:8080 tcp ACK, FIN
+-> stack flow 0xecca5f94 , identity 1742->host state reply ifindex 0 orig-ip 0.0.0.0: 10.52.0.197:8080 -> 10.52.0.8:39660 tcp ACK, FIN
+-> endpoint 723 flow 0xdb82dcf7 , identity host->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.8: 10.52.0.8:39660 -> 10.52.0.197:8080 tcp ACK
+-> endpoint 1255 flow 0x7146733 , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35846 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0xe5832b96 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35846 tcp SYN, ACK
+-> endpoint 1255 flow 0x7146733 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35846 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x7146733 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35846 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0xe5832b96 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35846 tcp ACK
+-> endpoint 1255 flow 0x7146733 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35846 -> 10.52.0.13:8080 tcp ACK, FIN
+-> overlay flow 0xe5832b96 , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35846 tcp ACK, FIN
+-> endpoint 1255 flow 0x7146733 , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35846 -> 10.52.0.13:8080 tcp ACK
+-> network flow 0x2e244a25 , identity host->unknown state established ifindex eth0 orig-ip 172.29.0.4: 172.29.0.4:38924 -> 172.29.0.3:6443 tcp ACK
+-> network flow 0x3ac1dd1e , identity host->unknown state established ifindex eth0 orig-ip 172.29.0.4: 172.29.0.4:38932 -> 172.29.0.3:6443 tcp ACK
+-> endpoint 723 flow 0x8d8167f3 , identity 40458->1742 state new ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41948 -> 10.52.0.197:8080 tcp SYN
+-> endpoint 148 flow 0x2b9af898 , identity 1742->40458 state established ifindex lxc254d51137558 orig-ip 10.52.0.197: 10.52.0.197:8080 -> 10.52.0.102:41948 tcp SYN, ACK
+-> endpoint 723 flow 0x0 , identity 40458->1742 state established ifindex lxcdcc01bf42996 orig-ip 10.52.0.102: 10.52.0.102:41948 -> 10.52.0.197:8080 tcp RST
+-> endpoint 1255 flow 0x8f43d59e , identity 7839->57142 state new ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35848 -> 10.52.0.13:8080 tcp SYN
+-> overlay flow 0xab4a98de , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35848 tcp SYN, ACK
+-> endpoint 1255 flow 0x8f43d59e , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35848 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x8f43d59e , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35848 -> 10.52.0.13:8080 tcp ACK
+-> overlay flow 0xab4a98de , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35848 tcp ACK
+-> overlay flow 0xab4a98de , identity 57142->7839 state reply ifindex cilium_vxlan orig-ip 0.0.0.0: 10.52.0.13:8080 -> 10.52.1.75:35848 tcp ACK, FIN
+-> endpoint 1255 flow 0x8f43d59e , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35848 -> 10.52.0.13:8080 tcp ACK
+-> endpoint 1255 flow 0x8f43d59e , identity 7839->57142 state established ifindex lxc9f68fb8554ed orig-ip 10.52.1.75: 10.52.1.75:35848 -> 10.52.0.13:8080 tcp ACK, FIN

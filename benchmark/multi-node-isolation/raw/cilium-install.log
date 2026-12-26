@@ -1,0 +1,20 @@
+Release "cilium" does not exist. Installing it now.
+Pulled: quay.io/cilium/charts/cilium:1.20.5
+Digest: sha256:873a782bf1064b08fbb05f64c4ed50fcb66d6f05f981f817bddd91f038b69935
+NAME: cilium
+LAST DEPLOYED: Tue Dec  8 09:08:17 2026
+NAMESPACE: kube-system
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+You have successfully installed Cilium with Hubble Relay.
+
+WARNINGS:
+- WARNING: TLS is not enabled for the Hubble Relay server (hubble.relay.tls.server.enabled=false).
+  This means Hubble Relay communications may not be encrypted. For more information about the security
+  implications and suggested controls, please see: https://docs.cilium.io/en/stable/security/threat-model/#hubble-data-attacker
+
+Your release version is 1.20.5.
+
+For any further help, visit https://docs.cilium.io/en/v1.20/gettinghelp

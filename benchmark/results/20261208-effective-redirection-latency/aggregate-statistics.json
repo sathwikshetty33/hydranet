@@ -1,0 +1,50 @@
+{
+  "percentile_method": "linear interpolation, Hyndman-Fan type 7",
+  "measurements": {
+    "Isolate/API acknowledgement": {
+      "n": 20,
+      "min_ms": 12.693,
+      "median_ms": 33.3435,
+      "p90_ms": 50.0666,
+      "p95_ms": 50.92765,
+      "max_ms": 50.94,
+      "mean_ms": 32.2861
+    },
+    "Cilium policy import": {
+      "n": 20,
+      "min_ms": 16.092,
+      "median_ms": 37.165,
+      "p90_ms": 61.5998,
+      "p95_ms": 63.86935,
+      "max_ms": 65.472,
+      "mean_ms": 39.097750000000005
+    },
+    "Endpoint BPF reload": {
+      "n": 20,
+      "min_ms": 467.251,
+      "median_ms": 757.2284999999999,
+      "p90_ms": 1051.0126000000002,
+      "p95_ms": 1129.7810000000002,
+      "max_ms": 1453.218,
+      "mean_ms": 770.1189
+    },
+    "First dataplane redirection (T4)": {
+      "n": 20,
+      "min_ms": 534.443,
+      "median_ms": 869.987,
+      "p90_ms": 1237.7768,
+      "p95_ms": 1287.5461000000003,
+      "max_ms": 1555.866,
+      "mean_ms": 905.7447500000001
+    },
+    "Envoy path confirmation at receiver (T5 witness)": {
+      "n": 18,
+      "min_ms": 638.681,
+      "median_ms": 1084.81,
+      "p90_ms": 1732.9506999999999,
+      "p95_ms": 1758.0341,
+      "max_ms": 1784.668,
+      "mean_ms": 1095.2310555555555
+    }
+  }
+}

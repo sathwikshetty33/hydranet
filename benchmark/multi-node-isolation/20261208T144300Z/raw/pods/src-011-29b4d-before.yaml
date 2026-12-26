@@ -1,0 +1,192 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: '{"apiVersion":"v1","kind":"Pod","metadata":{"annotations":{},"labels":{"bench-role":"target","bench-trial":"C-service-clusterip-remote-01-da3014a7","hydranet.io/pod-id":"e8d03e3c-c9d2-4325-9a57-fe15c6abdc8a"},"name":"src-011-29b4d","namespace":"hydranet-mn-perf"},"spec":{"containers":[{"command":["python","-u","/app/probe.py"],"env":[{"name":"DEST","value":"10.53.170.96"},{"name":"PORT","value":"8080"},{"name":"TRIAL_ID","value":"C-service-clusterip-remote-01-da3014a7"},{"name":"MODE","value":"fresh"},{"name":"DURATION","value":"0"},{"name":"INTERVAL","value":"0.25"}],"image":"python:3.13-alpine","name":"probe","resources":{"limits":{"cpu":"100m","memory":"48Mi"},"requests":{"cpu":"10m","memory":"16Mi"}},"volumeMounts":[{"mountPath":"/app","name":"script","readOnly":true}]}],"nodeName":"k3d-hydranet-mn-server-0","restartPolicy":"Never","volumes":[{"configMap":{"name":"bench-probe"},"name":"script"}]}}
+
+      '
+  creationTimestamp: '2026-12-08T15:19:54Z'
+  generation: 1
+  labels:
+    bench-role: target
+    bench-trial: C-service-clusterip-remote-01-da3014a7
+    hydranet.io/pod-id: e8d03e3c-c9d2-4325-9a57-fe15c6abdc8a
+  name: src-011-29b4d
+  namespace: hydranet-mn-perf
+  resourceVersion: '22857'
+  uid: b493cb16-1bc4-4534-9194-18d08cb39926
+spec:
+  containers:
+  - command:
+    - python
+    - -u
+    - /app/probe.py
+    env:
+    - name: DEST
+      value: 10.53.170.96
+    - name: PORT
+      value: '8080'
+    - name: TRIAL_ID
+      value: C-service-clusterip-remote-01-da3014a7
+    - name: MODE
+      value: fresh
+    - name: DURATION
+      value: '0'
+    - name: INTERVAL
+      value: '0.25'
+    image: python:3.13-alpine
+    imagePullPolicy: IfNotPresent
+    name: probe
+    resources:
+      limits:
+        cpu: 100m
+        memory: 48Mi
+      requests:
+        cpu: 10m
+        memory: 16Mi
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /app
+      name: script
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-m7nf7
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: k3d-hydranet-mn-server-0
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Never
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - configMap:
+      defaultMode: 420
+      name: bench-probe
+    name: script
+  - name: kube-api-access-m7nf7
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  allocatedResources:
+    cpu: 10m
+    memory: 16Mi
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: '2026-12-08T15:19:56Z'
+    observedGeneration: 1
+    status: 'True'
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: '2026-12-08T15:19:54Z'
+    observedGeneration: 1
+    status: 'True'
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: '2026-12-08T15:19:57Z'
+    observedGeneration: 1
+    status: 'True'
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: '2026-12-08T15:19:57Z'
+    observedGeneration: 1
+    status: 'True'
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: '2026-12-08T15:19:54Z'
+    observedGeneration: 1
+    status: 'True'
+    type: PodScheduled
+  containerStatuses:
+  - allocatedResources:
+      cpu: 10m
+      memory: 16Mi
+    containerID: containerd://c46111c3ca90c575d871cb554d0d026862d95a548db152bfe36e64435ae47301
+    image: docker.io/library/python:3.13-alpine
+    imageID: docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+    lastState: {}
+    name: probe
+    ready: true
+    resources:
+      limits:
+        cpu: 100m
+        memory: 48Mi
+      requests:
+        cpu: 10m
+        memory: 16Mi
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: '2026-12-08T15:19:57Z'
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 6
+        - 10
+        - 11
+        - 20
+        - 26
+        - 27
+        uid: 0
+    volumeMounts:
+    - mountPath: /app
+      name: script
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-m7nf7
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 172.29.0.3
+  hostIPs:
+  - ip: 172.29.0.3
+  observedGeneration: 1
+  phase: Running
+  podIP: 10.52.1.128
+  podIPs:
+  - ip: 10.52.1.128
+  qosClass: Burstable
+  resources:
+    limits:
+      cpu: 100m
+      memory: 48Mi
+    requests:
+      cpu: 10m
+      memory: 16Mi
+  startTime: '2026-12-08T15:19:54Z'

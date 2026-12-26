@@ -1,0 +1,289 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Pod","metadata":{"annotations":{},"labels":{"app":"source","hydranet.io/pod-id":"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"},"name":"source-a","namespace":"hydranet-live-wiring"},"spec":{"containers":[{"command":["python","-c","import time; time.sleep(600)"],"image":"python:3.13-alpine","name":"pause"}],"nodeName":"k3d-hydranet-mn-agent-0","restartPolicy":"Never"}}
+    creationTimestamp: "2026-12-08T14:23:36Z"
+    generation: 1
+    labels:
+      app: source
+      hydranet.io/pod-id: aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa
+    name: source-a
+    namespace: hydranet-live-wiring
+    resourceVersion: "17384"
+    uid: 33c164b8-e47b-449e-b503-5d453825fd4d
+  spec:
+    containers:
+    - command:
+      - python
+      - -c
+      - import time; time.sleep(600)
+      image: python:3.13-alpine
+      imagePullPolicy: IfNotPresent
+      name: pause
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-jkz58
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: k3d-hydranet-mn-agent-0
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-jkz58
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-08T14:23:41Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-08T14:23:36Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-08T14:23:50Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-08T14:23:50Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-08T14:23:36Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://33acb25457b53719ab4c579507996a5c9701983f95102ee439757e444788272d
+      image: docker.io/library/python:3.13-alpine
+      imageID: docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+      lastState: {}
+      name: pause
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-08T14:23:50Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-jkz58
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.29.0.4
+    hostIPs:
+    - ip: 172.29.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.52.0.242
+    podIPs:
+    - ip: 10.52.0.242
+    qosClass: BestEffort
+    resources: {}
+    startTime: "2026-12-08T14:23:36Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Pod","metadata":{"annotations":{},"labels":{"app":"source","hydranet.io/pod-id":"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"},"name":"source-b","namespace":"hydranet-live-wiring"},"spec":{"containers":[{"command":["python","-c","import time; time.sleep(600)"],"image":"python:3.13-alpine","name":"pause"}],"nodeName":"k3d-hydranet-mn-server-0","restartPolicy":"Never"}}
+    creationTimestamp: "2026-12-08T14:23:36Z"
+    generation: 1
+    labels:
+      app: source
+      hydranet.io/pod-id: bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb
+    name: source-b
+    namespace: hydranet-live-wiring
+    resourceVersion: "17406"
+    uid: c97bc35b-d637-45ec-8200-25cd4fdec8aa
+  spec:
+    containers:
+    - command:
+      - python
+      - -c
+      - import time; time.sleep(600)
+      image: python:3.13-alpine
+      imagePullPolicy: IfNotPresent
+      name: pause
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-w2wsl
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: k3d-hydranet-mn-server-0
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-w2wsl
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-08T14:23:42Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-08T14:23:36Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-08T14:23:53Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-08T14:23:53Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-08T14:23:36Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://07af108c90b7ce2207d8bdd8f5565491c8d7f266b07cf79f6f4815b79ce14890
+      image: docker.io/library/python:3.13-alpine
+      imageID: docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+      lastState: {}
+      name: pause
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-08T14:23:53Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 10
+          - 11
+          - 20
+          - 26
+          - 27
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-w2wsl
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.29.0.3
+    hostIPs:
+    - ip: 172.29.0.3
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.52.1.115
+    podIPs:
+    - ip: 10.52.1.115
+    qosClass: BestEffort
+    resources: {}
+    startTime: "2026-12-08T14:23:36Z"
+kind: List
+metadata:
+  resourceVersion: ""

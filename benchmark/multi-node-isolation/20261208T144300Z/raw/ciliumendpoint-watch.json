@@ -1,0 +1,844 @@
+{
+    "apiVersion": "cilium.io/v2",
+    "kind": "CiliumEndpoint",
+    "metadata": {
+        "creationTimestamp": "2026-12-08T14:41:57Z",
+        "generation": 1,
+        "labels": {
+            "bench-role": "control"
+        },
+        "name": "control-server",
+        "namespace": "hydranet-mn-perf",
+        "ownerReferences": [
+            {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "control-server",
+                "uid": "b1c391bd-0dd5-43f3-8dd1-1f4281c6331c"
+            }
+        ],
+        "resourceVersion": "18797",
+        "uid": "a70114de-0c37-46b0-a7fa-ac2ddcf51acd"
+    },
+    "status": {
+        "encryption": {},
+        "external-identifiers": {
+            "cni-attachment-id": "279b6e182638322461635255ee075e477add953aa6775316ea819bba81bc0881:eth0"
+        },
+        "id": 2767,
+        "identity": {
+            "id": 56795,
+            "labels": [
+                "k8s:bench-role=control",
+                "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-mn-perf",
+                "k8s:io.cilium.k8s.policy.cluster=default",
+                "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                "k8s:io.kubernetes.pod.namespace=hydranet-mn-perf"
+            ]
+        },
+        "networking": {
+            "addressing": [
+                {
+                    "ipv4": "10.52.1.59"
+                }
+            ],
+            "node": "172.29.0.3"
+        },
+        "service-account": "default",
+        "state": "ready"
+    }
+}
+{
+    "apiVersion": "cilium.io/v2",
+    "kind": "CiliumEndpoint",
+    "metadata": {
+        "creationTimestamp": "2026-12-08T14:41:58Z",
+        "generation": 1,
+        "labels": {
+            "bench-role": "control"
+        },
+        "name": "control-worker",
+        "namespace": "hydranet-mn-perf",
+        "ownerReferences": [
+            {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "control-worker",
+                "uid": "d0665c54-066c-4b73-844c-8c6722b1d374"
+            }
+        ],
+        "resourceVersion": "18800",
+        "uid": "f6c07eab-d62a-4039-8250-3248bed17385"
+    },
+    "status": {
+        "encryption": {},
+        "external-identifiers": {
+            "cni-attachment-id": "82247c1835a6ea6fc2e83d4131a934c5f46aa95c34482735149d24dfe96a4d36:eth0"
+        },
+        "id": 340,
+        "identity": {
+            "id": 56795,
+            "labels": [
+                "k8s:bench-role=control",
+                "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-mn-perf",
+                "k8s:io.cilium.k8s.policy.cluster=default",
+                "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                "k8s:io.kubernetes.pod.namespace=hydranet-mn-perf"
+            ]
+        },
+        "networking": {
+            "addressing": [
+                {
+                    "ipv4": "10.52.0.53"
+                }
+            ],
+            "node": "172.29.0.4"
+        },
+        "service-account": "default",
+        "state": "ready"
+    }
+}
+{
+    "apiVersion": "cilium.io/v2",
+    "kind": "CiliumEndpoint",
+    "metadata": {
+        "creationTimestamp": "2026-12-08T15:07:47Z",
+        "generation": 1,
+        "labels": {
+            "bench-role": "target",
+            "bench-trial": "B-cross-node-08-cd13a2bf",
+            "hydranet.io/pod-id": "26e271e4-4a35-430d-bf3c-cb1131421305"
+        },
+        "name": "src-017-57652",
+        "namespace": "hydranet-mn-perf",
+        "ownerReferences": [
+            {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "src-017-57652",
+                "uid": "80667149-45fb-40c1-9168-120734e619c6"
+            }
+        ],
+        "resourceVersion": "21364",
+        "uid": "70d29e45-d1f4-4d6f-b314-4998c0e35ca0"
+    },
+    "status": {
+        "encryption": {},
+        "external-identifiers": {
+            "cni-attachment-id": "17fa27c496cd32dedf0d26ecda23ea1d3aa4ece8d955470a9bf6edfcc5e58a8e:eth0"
+        },
+        "id": 3649,
+        "identity": {
+            "id": 48186,
+            "labels": [
+                "k8s:bench-role=target",
+                "k8s:bench-trial=B-cross-node-08-cd13a2bf",
+                "k8s:hydranet.io/pod-id=26e271e4-4a35-430d-bf3c-cb1131421305",
+                "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-mn-perf",
+                "k8s:io.cilium.k8s.policy.cluster=default",
+                "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                "k8s:io.kubernetes.pod.namespace=hydranet-mn-perf"
+            ]
+        },
+        "networking": {
+            "addressing": [
+                {
+                    "ipv4": "10.52.1.47"
+                }
+            ],
+            "node": "172.29.0.3"
+        },
+        "service-account": "default",
+        "state": "ready"
+    }
+}
+{
+    "apiVersion": "cilium.io/v2",
+    "kind": "CiliumEndpoint",
+    "metadata": {
+        "creationTimestamp": "2026-12-08T15:08:13Z",
+        "generation": 1,
+        "labels": {
+            "bench-role": "target",
+            "bench-trial": "B-cross-node-09-0a556e31",
+            "hydranet.io/pod-id": "8b52ade3-03f8-481a-9fa7-528af4ec82b0"
+        },
+        "name": "src-018-6280d",
+        "namespace": "hydranet-mn-perf",
+        "ownerReferences": [
+            {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "src-018-6280d",
+                "uid": "c44b281e-b564-44f7-938f-384b97341af4"
+            }
+        ],
+        "resourceVersion": "21420",
+        "uid": "d9876138-53b1-4956-8d32-d6772dddffb5"
+    },
+    "status": {
+        "encryption": {},
+        "external-identifiers": {
+            "cni-attachment-id": "dd8f2baf0e51fe92382b55124e5a21186b152af87c07758a36ee6ed40f62dbda:eth0"
+        },
+        "id": 357,
+        "identity": {
+            "id": 4348,
+            "labels": [
+                "k8s:bench-role=target",
+                "k8s:bench-trial=B-cross-node-09-0a556e31",
+                "k8s:hydranet.io/pod-id=8b52ade3-03f8-481a-9fa7-528af4ec82b0",
+                "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-mn-perf",
+                "k8s:io.cilium.k8s.policy.cluster=default",
+                "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                "k8s:io.kubernetes.pod.namespace=hydranet-mn-perf"
+            ]
+        },
+        "networking": {
+            "addressing": [
+                {
+                    "ipv4": "10.52.1.224"
+                }
+            ],
+            "node": "172.29.0.3"
+        },
+        "service-account": "default",
+        "state": "ready"
+    }
+}
+{
+    "apiVersion": "cilium.io/v2",
+    "kind": "CiliumEndpoint",
+    "metadata": {
+        "creationTimestamp": "2026-12-08T15:08:39Z",
+        "generation": 1,
+        "labels": {
+            "bench-role": "target",
+            "bench-trial": "B-cross-node-10-3f16a37f",
+            "hydranet.io/pod-id": "1f54204c-3bbb-4212-9715-66e86f2da480"
+        },
+        "name": "src-019-976cd",
+        "namespace": "hydranet-mn-perf",
+        "ownerReferences": [
+            {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "src-019-976cd",
+                "uid": "6eec86af-a93e-43d3-aaab-425251622069"
+            }
+        ],
+        "resourceVersion": "21482",
+        "uid": "ee02836c-bea6-4d5d-b24b-8bf01af82d08"
+    },
+    "status": {
+        "encryption": {},
+        "external-identifiers": {
+            "cni-attachment-id": "e01c55dd621c80a6898815c1daea113c0ccb5902bf48018568bfb54e70ad740a:eth0"
+        },
+        "id": 238,
+        "identity": {
+            "id": 39434,
+            "labels": [
+                "k8s:bench-role=target",
+                "k8s:bench-trial=B-cross-node-10-3f16a37f",
+                "k8s:hydranet.io/pod-id=1f54204c-3bbb-4212-9715-66e86f2da480",
+                "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-mn-perf",
+                "k8s:io.cilium.k8s.policy.cluster=default",
+                "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                "k8s:io.kubernetes.pod.namespace=hydranet-mn-perf"
+            ]
+        },
+        "networking": {
+            "addressing": [
+                {
+                    "ipv4": "10.52.1.5"
+                }
+            ],
+            "node": "172.29.0.3"
+        },
+        "service-account": "default",
+        "state": "ready"
+    }
+}
+{
+    "apiVersion": "cilium.io/v2",
+    "kind": "CiliumEndpoint",
+    "metadata": {
+        "creationTimestamp": "2026-12-08T15:07:47Z",
+        "generation": 1,
+        "labels": {
+            "bench-role": "target",
+            "bench-trial": "B-cross-node-08-cd13a2bf",
+            "hydranet.io/pod-id": "26e271e4-4a35-430d-bf3c-cb1131421305"
+        },
+        "name": "src-017-57652",
+        "namespace": "hydranet-mn-perf",
+        "ownerReferences": [
+            {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "src-017-57652",
+                "uid": "80667149-45fb-40c1-9168-120734e619c6"
+            }
+        ],
+        "resourceVersion": "21484",
+        "uid": "70d29e45-d1f4-4d6f-b314-4998c0e35ca0"
+    },
+    "status": {
+        "encryption": {},
+        "external-identifiers": {
+            "cni-attachment-id": "17fa27c496cd32dedf0d26ecda23ea1d3aa4ece8d955470a9bf6edfcc5e58a8e:eth0"
+        },
+        "id": 3649,
+        "identity": {
+            "id": 48186,
+            "labels": [
+                "k8s:bench-role=target",
+                "k8s:bench-trial=B-cross-node-08-cd13a2bf",
+                "k8s:hydranet.io/pod-id=26e271e4-4a35-430d-bf3c-cb1131421305",
+                "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-mn-perf",
+                "k8s:io.cilium.k8s.policy.cluster=default",
+                "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                "k8s:io.kubernetes.pod.namespace=hydranet-mn-perf"
+            ]
+        },
+        "networking": {
+            "addressing": [
+                {
+                    "ipv4": "10.52.1.47"
+                }
+            ],
+            "node": "172.29.0.3"
+        },
+        "service-account": "default",
+        "state": "ready"
+    }
+}
+{
+    "apiVersion": "cilium.io/v2",
+    "kind": "CiliumEndpoint",
+    "metadata": {
+        "creationTimestamp": "2026-12-08T15:08:49Z",
+        "generation": 1,
+        "labels": {
+            "bench-role": "isolator",
+            "bench-trial": "B-cross-node-10-3f16a37f"
+        },
+        "name": "iso-019-976cd",
+        "namespace": "hydranet-mn-perf",
+        "ownerReferences": [
+            {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "iso-019-976cd",
+                "uid": "5ee094aa-f61b-4bc2-b2ea-326a3121ab73"
+            }
+        ],
+        "resourceVersion": "21505",
+        "uid": "53b69841-5c6a-4923-91d6-4fb799a7fe17"
+    },
+    "status": {
+        "encryption": {},
+        "external-identifiers": {
+            "cni-attachment-id": "223a03694c6c9c61a68681ac80a393b3c4e08a7f5f717e7e242d398db5ba6fbb:eth0"
+        },
+        "id": 2551,
+        "identity": {
+            "id": 26639,
+            "labels": [
+                "k8s:bench-role=isolator",
+                "k8s:bench-trial=B-cross-node-10-3f16a37f",
+                "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-mn-perf",
+                "k8s:io.cilium.k8s.policy.cluster=default",
+                "k8s:io.cilium.k8s.policy.serviceaccount=hydranet-bench",
+                "k8s:io.kubernetes.pod.namespace=hydranet-mn-perf"
+            ]
+        },
+        "networking": {
+            "addressing": [
+                {
+                    "ipv4": "10.52.1.228"
+                }
+            ],
+            "node": "172.29.0.3"
+        },
+        "service-account": "hydranet-bench",
+        "state": "ready"
+    }
+}
+{
+    "apiVersion": "cilium.io/v2",
+    "kind": "CiliumEndpoint",
+    "metadata": {
+        "creationTimestamp": "2026-12-08T15:08:49Z",
+        "generation": 1,
+        "labels": {
+            "bench-role": "isolator",
+            "bench-trial": "B-cross-node-10-3f16a37f"
+        },
+        "name": "iso-019-976cd",
+        "namespace": "hydranet-mn-perf",
+        "ownerReferences": [
+            {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "iso-019-976cd",
+                "uid": "5ee094aa-f61b-4bc2-b2ea-326a3121ab73"
+            }
+        ],
+        "resourceVersion": "21520",
+        "uid": "53b69841-5c6a-4923-91d6-4fb799a7fe17"
+    },
+    "status": {
+        "encryption": {},
+        "external-identifiers": {
+            "cni-attachment-id": "223a03694c6c9c61a68681ac80a393b3c4e08a7f5f717e7e242d398db5ba6fbb:eth0"
+        },
+        "id": 2551,
+        "identity": {
+            "id": 26639,
+            "labels": [
+                "k8s:bench-role=isolator",
+                "k8s:bench-trial=B-cross-node-10-3f16a37f",
+                "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-mn-perf",
+                "k8s:io.cilium.k8s.policy.cluster=default",
+                "k8s:io.cilium.k8s.policy.serviceaccount=hydranet-bench",
+                "k8s:io.kubernetes.pod.namespace=hydranet-mn-perf"
+            ]
+        },
+        "networking": {
+            "addressing": [
+                {
+                    "ipv4": "10.52.1.228"
+                }
+            ],
+            "node": "172.29.0.3"
+        },
+        "service-account": "hydranet-bench",
+        "state": "ready"
+    }
+}
+{
+    "apiVersion": "cilium.io/v2",
+    "kind": "CiliumEndpoint",
+    "metadata": {
+        "creationTimestamp": "2026-12-08T15:09:04Z",
+        "generation": 1,
+        "labels": {
+            "bench-role": "target",
+            "bench-trial": "B-cross-node-11-c507ce60",
+            "hydranet.io/pod-id": "7a86751b-04f7-475b-bdc8-92a98425159b"
+        },
+        "name": "src-020-2d35c",
+        "namespace": "hydranet-mn-perf",
+        "ownerReferences": [
+            {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "src-020-2d35c",
+                "uid": "4f0d46c7-ee13-4616-b5a6-b275e71a666a"
+            }
+        ],
+        "resourceVersion": "21535",
+        "uid": "9662d5e8-e063-4c0c-958a-b9d7cbc8e328"
+    },
+    "status": {
+        "encryption": {},
+        "external-identifiers": {
+            "cni-attachment-id": "cba5f44d51f0ecfaaedf4343d95d8a7bf4ff79a0711779b9d9588501f1440af0:eth0"
+        },
+        "id": 548,
+        "identity": {
+            "id": 18835,
+            "labels": [
+                "k8s:bench-role=target",
+                "k8s:bench-trial=B-cross-node-11-c507ce60",
+                "k8s:hydranet.io/pod-id=7a86751b-04f7-475b-bdc8-92a98425159b",
+                "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-mn-perf",
+                "k8s:io.cilium.k8s.policy.cluster=default",
+                "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                "k8s:io.kubernetes.pod.namespace=hydranet-mn-perf"
+            ]
+        },
+        "networking": {
+            "addressing": [
+                {
+                    "ipv4": "10.52.0.240"
+                }
+            ],
+            "node": "172.29.0.4"
+        },
+        "service-account": "default",
+        "state": "ready"
+    }
+}
+{
+    "apiVersion": "cilium.io/v2",
+    "kind": "CiliumEndpoint",
+    "metadata": {
+        "creationTimestamp": "2026-12-08T15:08:13Z",
+        "generation": 1,
+        "labels": {
+            "bench-role": "target",
+            "bench-trial": "B-cross-node-09-0a556e31",
+            "hydranet.io/pod-id": "8b52ade3-03f8-481a-9fa7-528af4ec82b0"
+        },
+        "name": "src-018-6280d",
+        "namespace": "hydranet-mn-perf",
+        "ownerReferences": [
+            {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "src-018-6280d",
+                "uid": "c44b281e-b564-44f7-938f-384b97341af4"
+            }
+        ],
+        "resourceVersion": "21541",
+        "uid": "d9876138-53b1-4956-8d32-d6772dddffb5"
+    },
+    "status": {
+        "encryption": {},
+        "external-identifiers": {
+            "cni-attachment-id": "dd8f2baf0e51fe92382b55124e5a21186b152af87c07758a36ee6ed40f62dbda:eth0"
+        },
+        "id": 357,
+        "identity": {
+            "id": 4348,
+            "labels": [
+                "k8s:bench-role=target",
+                "k8s:bench-trial=B-cross-node-09-0a556e31",
+                "k8s:hydranet.io/pod-id=8b52ade3-03f8-481a-9fa7-528af4ec82b0",
+                "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-mn-perf",
+                "k8s:io.cilium.k8s.policy.cluster=default",
+                "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                "k8s:io.kubernetes.pod.namespace=hydranet-mn-perf"
+            ]
+        },
+        "networking": {
+            "addressing": [
+                {
+                    "ipv4": "10.52.1.224"
+                }
+            ],
+            "node": "172.29.0.3"
+        },
+        "service-account": "default",
+        "state": "ready"
+    }
+}
+{
+    "apiVersion": "cilium.io/v2",
+    "kind": "CiliumEndpoint",
+    "metadata": {
+        "creationTimestamp": "2026-12-08T15:09:19Z",
+        "generation": 1,
+        "labels": {
+            "bench-role": "isolator",
+            "bench-trial": "B-cross-node-11-c507ce60"
+        },
+        "name": "iso-020-2d35c",
+        "namespace": "hydranet-mn-perf",
+        "ownerReferences": [
+            {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "iso-020-2d35c",
+                "uid": "170ad24e-bfc8-4e7a-95a6-7b04a04caf49"
+            }
+        ],
+        "resourceVersion": "21567",
+        "uid": "b3050784-b62a-4c96-8cac-60a950403a55"
+    },
+    "status": {
+        "encryption": {},
+        "external-identifiers": {
+            "cni-attachment-id": "e13346ecf6fc0f834949db52fbec3f5a25bd34d519222cc28ab27e8aef9ec27d:eth0"
+        },
+        "id": 1198,
+        "identity": {
+            "id": 40311,
+            "labels": [
+                "k8s:bench-role=isolator",
+                "k8s:bench-trial=B-cross-node-11-c507ce60",
+                "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-mn-perf",
+                "k8s:io.cilium.k8s.policy.cluster=default",
+                "k8s:io.cilium.k8s.policy.serviceaccount=hydranet-bench",
+                "k8s:io.kubernetes.pod.namespace=hydranet-mn-perf"
+            ]
+        },
+        "networking": {
+            "addressing": [
+                {
+                    "ipv4": "10.52.0.86"
+                }
+            ],
+            "node": "172.29.0.4"
+        },
+        "service-account": "hydranet-bench",
+        "state": "ready"
+    }
+}
+{
+    "apiVersion": "cilium.io/v2",
+    "kind": "CiliumEndpoint",
+    "metadata": {
+        "creationTimestamp": "2026-12-08T15:09:19Z",
+        "generation": 1,
+        "labels": {
+            "bench-role": "isolator",
+            "bench-trial": "B-cross-node-11-c507ce60"
+        },
+        "name": "iso-020-2d35c",
+        "namespace": "hydranet-mn-perf",
+        "ownerReferences": [
+            {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "iso-020-2d35c",
+                "uid": "170ad24e-bfc8-4e7a-95a6-7b04a04caf49"
+            }
+        ],
+        "resourceVersion": "21577",
+        "uid": "b3050784-b62a-4c96-8cac-60a950403a55"
+    },
+    "status": {
+        "encryption": {},
+        "external-identifiers": {
+            "cni-attachment-id": "e13346ecf6fc0f834949db52fbec3f5a25bd34d519222cc28ab27e8aef9ec27d:eth0"
+        },
+        "id": 1198,
+        "identity": {
+            "id": 40311,
+            "labels": [
+                "k8s:bench-role=isolator",
+                "k8s:bench-trial=B-cross-node-11-c507ce60",
+                "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-mn-perf",
+                "k8s:io.cilium.k8s.policy.cluster=default",
+                "k8s:io.cilium.k8s.policy.serviceaccount=hydranet-bench",
+                "k8s:io.kubernetes.pod.namespace=hydranet-mn-perf"
+            ]
+        },
+        "networking": {
+            "addressing": [
+                {
+                    "ipv4": "10.52.0.86"
+                }
+            ],
+            "node": "172.29.0.4"
+        },
+        "service-account": "hydranet-bench",
+        "state": "ready"
+    }
+}
+{
+    "apiVersion": "cilium.io/v2",
+    "kind": "CiliumEndpoint",
+    "metadata": {
+        "creationTimestamp": "2026-12-08T15:08:39Z",
+        "generation": 1,
+        "labels": {
+            "bench-role": "target",
+            "bench-trial": "B-cross-node-10-3f16a37f",
+            "hydranet.io/pod-id": "1f54204c-3bbb-4212-9715-66e86f2da480"
+        },
+        "name": "src-019-976cd",
+        "namespace": "hydranet-mn-perf",
+        "ownerReferences": [
+            {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "src-019-976cd",
+                "uid": "6eec86af-a93e-43d3-aaab-425251622069"
+            }
+        ],
+        "resourceVersion": "21589",
+        "uid": "ee02836c-bea6-4d5d-b24b-8bf01af82d08"
+    },
+    "status": {
+        "encryption": {},
+        "external-identifiers": {
+            "cni-attachment-id": "e01c55dd621c80a6898815c1daea113c0ccb5902bf48018568bfb54e70ad740a:eth0"
+        },
+        "id": 238,
+        "identity": {
+            "id": 39434,
+            "labels": [
+                "k8s:bench-role=target",
+                "k8s:bench-trial=B-cross-node-10-3f16a37f",
+                "k8s:hydranet.io/pod-id=1f54204c-3bbb-4212-9715-66e86f2da480",
+                "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-mn-perf",
+                "k8s:io.cilium.k8s.policy.cluster=default",
+                "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                "k8s:io.kubernetes.pod.namespace=hydranet-mn-perf"
+            ]
+        },
+        "networking": {
+            "addressing": [
+                {
+                    "ipv4": "10.52.1.5"
+                }
+            ],
+            "node": "172.29.0.3"
+        },
+        "service-account": "default",
+        "state": "ready"
+    }
+}
+{
+    "apiVersion": "cilium.io/v2",
+    "kind": "CiliumEndpoint",
+    "metadata": {
+        "creationTimestamp": "2026-12-08T15:09:36Z",
+        "generation": 1,
+        "labels": {
+            "bench-role": "target",
+            "bench-trial": "B-cross-node-12-1a818b04",
+            "hydranet.io/pod-id": "c7c0eb5b-be82-46b0-a496-46c083b0d602"
+        },
+        "name": "src-021-33b6c",
+        "namespace": "hydranet-mn-perf",
+        "ownerReferences": [
+            {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "src-021-33b6c",
+                "uid": "3d36a748-c5ea-476a-8d3b-8bdf74a6bbd1"
+            }
+        ],
+        "resourceVersion": "21607",
+        "uid": "63aef327-47f2-456a-8251-ba73aeb8050a"
+    },
+    "status": {
+        "encryption": {},
+        "external-identifiers": {
+            "cni-attachment-id": "f76fd16089823a86047ceeba3d2eab1d19ce8972243458815ccfd67df6067981:eth0"
+        },
+        "id": 3618,
+        "identity": {
+            "id": 7209,
+            "labels": [
+                "k8s:bench-role=target",
+                "k8s:bench-trial=B-cross-node-12-1a818b04",
+                "k8s:hydranet.io/pod-id=c7c0eb5b-be82-46b0-a496-46c083b0d602",
+                "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-mn-perf",
+                "k8s:io.cilium.k8s.policy.cluster=default",
+                "k8s:io.cilium.k8s.policy.serviceaccount=default",
+                "k8s:io.kubernetes.pod.namespace=hydranet-mn-perf"
+            ]
+        },
+        "networking": {
+            "addressing": [
+                {
+                    "ipv4": "10.52.0.198"
+                }
+            ],
+            "node": "172.29.0.4"
+        },
+        "service-account": "default",
+        "state": "ready"
+    }
+}
+{
+    "apiVersion": "cilium.io/v2",
+    "kind": "CiliumEndpoint",
+    "metadata": {
+        "creationTimestamp": "2026-12-08T15:09:47Z",
+        "generation": 1,
+        "labels": {
+            "bench-role": "isolator",
+            "bench-trial": "B-cross-node-12-1a818b04"
+        },
+        "name": "iso-021-33b6c",
+        "namespace": "hydranet-mn-perf",
+        "ownerReferences": [
+            {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "iso-021-33b6c",
+                "uid": "dd1bc521-1442-4cb2-89de-27095a9d13b1"
+            }
+        ],
+        "resourceVersion": "21626",
+        "uid": "85337d20-a5ea-4bbf-941f-4c3ed0f721c1"
+    },
+    "status": {
+        "encryption": {},
+        "external-identifiers": {
+            "cni-attachment-id": "67a51d15cb4021b9ca9c82c97f6256f2a4164957474ec381013df2d30a9a665a:eth0"
+        },
+        "id": 2967,
+        "identity": {
+            "id": 46804,
+            "labels": [
+                "k8s:bench-role=isolator",
+                "k8s:bench-trial=B-cross-node-12-1a818b04",
+                "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-mn-perf",
+                "k8s:io.cilium.k8s.policy.cluster=default",
+                "k8s:io.cilium.k8s.policy.serviceaccount=hydranet-bench",
+                "k8s:io.kubernetes.pod.namespace=hydranet-mn-perf"
+            ]
+        },
+        "networking": {
+            "addressing": [
+                {
+                    "ipv4": "10.52.0.137"
+                }
+            ],
+            "node": "172.29.0.4"
+        },
+        "service-account": "hydranet-bench",
+        "state": "ready"
+    }
+}
+{
+    "apiVersion": "cilium.io/v2",
+    "kind": "CiliumEndpoint",
+    "metadata": {
+        "creationTimestamp": "2026-12-08T15:09:47Z",
+        "generation": 1,
+        "labels": {
+            "bench-role": "isolator",
+            "bench-trial": "B-cross-node-12-1a818b04"
+        },
+        "name": "iso-021-33b6c",
+        "namespace": "hydranet-mn-perf",
+        "ownerReferences": [
+            {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "iso-021-33b6c",
+                "uid": "dd1bc521-1442-4cb2-89de-27095a9d13b1"
+            }
+        ],
+        "resourceVersion": "21638",
+        "uid": "85337d20-a5ea-4bbf-941f-4c3ed0f721c1"
+    },
+    "status": {
+        "encryption": {},
+        "external-identifiers": {
+            "cni-attachment-id": "67a51d15cb4021b9ca9c82c97f6256f2a4164957474ec381013df2d30a9a665a:eth0"
+        },
+        "id": 2967,
+        "identity": {
+            "id": 46804,
+            "labels": [
+                "k8s:bench-role=isolator",
+                "k8s:bench-trial=B-cross-node-12-1a818b04",
+                "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=hydranet-mn-perf",
+                "k8s:io.cilium.k8s.policy.cluster=default",
+                "k8s:io.cilium.k8s.policy.serviceaccount=hydranet-bench",
+                "k8s:io.kubernetes.pod.namespace=hydranet-mn-perf"
+            ]
+        },
+        "networking": {
+            "addressing": [
+                {
+                    "ipv4": "10.52.0.137"
+                }
+            ],
+            "node": "172.29.0.4"
+        },
+        "service-account": "hydranet-bench",
+        "state": "ready"
+    }
+}

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: source-b-identity
+  namespace: hydranet-live-wiring
+  labels:
+    app: source
+    hydranet.io/pod-id: bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb
+spec:
+  nodeName: k3d-hydranet-mn-server-0
+  restartPolicy: Never
+  containers:
+  - name: pause
+    image: python:3.13-alpine
+    command: ["python", "-c", "import time; time.sleep(600)"]

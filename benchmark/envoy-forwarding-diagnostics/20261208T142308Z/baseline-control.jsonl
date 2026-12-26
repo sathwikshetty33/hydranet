@@ -1,0 +1,2 @@
+{"id": "9ba34e27-0dd8-4bdb-b458-aff490859df3", "local": ["10.52.0.242", 49258], "response": "REAL:k3d-hydranet-mn-agent-0:backend-agent:9ba34e27-0dd8-4bdb-b458-aff490859df3"}
+{"id": "b9cd7ce2-4f67-4603-bab0-269cd0f1be90", "local": ["10.52.1.115", 36184], "response": "REAL:k3d-hydranet-mn-server-0:backend-server:b9cd7ce2-4f67-4603-bab0-269cd0f1be90"}

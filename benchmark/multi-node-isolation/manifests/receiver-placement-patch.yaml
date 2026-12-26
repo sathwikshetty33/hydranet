@@ -1,0 +1,11 @@
+spec:
+  replicas: 0
+  template:
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: hydranet-tcp-echo
+              topologyKey: kubernetes.io/hostname

@@ -1,0 +1,128 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hydranet-envoy-test
+  labels:
+    app.kubernetes.io/name: hydranet-envoy-test
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hydranet-tcp-echo
+  namespace: hydranet-envoy-test
+data:
+  receiver.py: |
+    import hashlib
+    import json
+    import socket
+    import threading
+
+    HOST = "0.0.0.0"
+    PORT = 8080
+
+    def emit(event, **fields):
+        print(json.dumps({"event": event, **fields}), flush=True)
+
+    def handle(conn, peer):
+        local = conn.getsockname()
+        digest = hashlib.sha256()
+        total = 0
+        emit("accepted", peer=str(peer), local=str(local))
+        try:
+            while True:
+                chunk = conn.recv(65536)
+                if not chunk:
+                    break
+                digest.update(chunk)
+                total += len(chunk)
+                conn.sendall(chunk)
+            emit("closed", peer=str(peer), local=str(local), bytes=total, sha256=digest.hexdigest())
+        except Exception as exc:
+            emit("error", peer=str(peer), local=str(local), bytes=total, error=repr(exc))
+        finally:
+            conn.close()
+
+    listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    listener.bind((HOST, PORT))
+    listener.listen(128)
+    emit("listening", address=f"{HOST}:{PORT}")
+    while True:
+        conn, peer = listener.accept()
+        threading.Thread(target=handle, args=(conn, peer), daemon=True).start()
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hydranet-tcp-echo
+  namespace: hydranet-envoy-test
+  labels:
+    app: hydranet-tcp-echo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hydranet-tcp-echo
+  template:
+    metadata:
+      labels:
+        app: hydranet-tcp-echo
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: receiver
+          image: python:3.13-alpine
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-u", "/app/receiver.py"]
+          ports:
+            - name: tcp-echo
+              containerPort: 8080
+              protocol: TCP
+          readinessProbe:
+            tcpSocket:
+              port: tcp-echo
+            periodSeconds: 2
+            timeoutSeconds: 1
+          resources:
+            requests:
+              cpu: 10m
+              memory: 24Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: source
+              mountPath: /app
+              readOnly: true
+      volumes:
+        - name: source
+          configMap:
+            name: hydranet-tcp-echo
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hydranet-test-receiver
+  namespace: hydranet-envoy-test
+  labels:
+    app: hydranet-tcp-echo
+spec:
+  type: ClusterIP
+  selector:
+    app: hydranet-tcp-echo
+  ports:
+    - name: tcp-echo
+      port: 8080
+      targetPort: tcp-echo
+      protocol: TCP

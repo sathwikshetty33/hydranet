@@ -1,0 +1,268 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hydranet-generalized-dns-test
+  labels:
+    hydranet.io/experiment: generalized-dns-aware
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: generalized-dns-test-code
+  namespace: hydranet-generalized-dns-test
+data:
+  echo.py: |
+    import json, socket, threading
+    def log(event, **kw): print(json.dumps({"event":event, **kw}), flush=True)
+    def tcp(port):
+      s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); s.bind(('0.0.0.0',port)); s.listen(64)
+      log('listen_tcp',port=port)
+      while True:
+        c,p=s.accept()
+        def run(c,p,port):
+          data=b''
+          try:
+            while True:
+              x=c.recv(4096)
+              if not x: break
+              data+=x
+            log('tcp',port=port,peer=str(p),bytes=len(data),payload=data[:160].hex())
+            c.sendall(data)
+          except Exception as e: log('tcp_error',port=port,error=repr(e))
+          finally: c.close()
+        threading.Thread(target=run,args=(c,p,port),daemon=True).start()
+    def udp(port):
+      s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.bind(('0.0.0.0',port)); log('listen_udp',port=port)
+      while True:
+        data,p=s.recvfrom(65535); log('udp',port=port,peer=str(p),bytes=len(data),payload=data[:160].hex()); s.sendto(data,p)
+    for port in (80,8080,32123,53): threading.Thread(target=tcp,args=(port,),daemon=True).start()
+    for port in (53,9999): threading.Thread(target=udp,args=(port,),daemon=True).start()
+    threading.Event().wait()
+  envoy_echo.py: |
+    import json,socket,threading
+    def run(c,p):
+      d=b''
+      try:
+        while True:
+          x=c.recv(4096)
+          if not x: break
+          d+=x
+        print(json.dumps({'peer':str(p),'bytes':len(d),'payload':d[:256].hex()}),flush=True)
+        c.sendall(d)
+      except Exception as e: print(json.dumps({'error':repr(e)}),flush=True)
+      finally: c.close()
+    s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); s.bind(('0.0.0.0',8080)); s.listen(64)
+    print('ENVOY-RECEIVER listening on 8080',flush=True)
+    while True:
+      c,p=s.accept(); threading.Thread(target=run,args=(c,p),daemon=True).start()
+  dns5353.py: |
+    import json,socket,struct,threading
+    def answer(q):
+      if len(q)<12: return b''
+      ident,flags,qd,_,_,_=struct.unpack('!HHHHHH',q[:12])
+      if not qd: return struct.pack('!HHHHHH',ident,0x8181,0,0,0,0)
+      i=12
+      while i<len(q) and q[i]: i+=1+q[i]
+      if i+5>len(q): return struct.pack('!HHHHHH',ident,0x8181,0,0,0,0)
+      question=q[12:i+5]
+      response=struct.pack('!HHHHHH',ident,0x8180,1,1,0,0)+question+b'\xc0\x0c'+struct.pack('!HHIH',1,1,30,4)+bytes([192,0,2,53])
+      return response
+    def log(event,**kw): print(json.dumps({'event':event,**kw}),flush=True)
+    u=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); u.bind(('0.0.0.0',5353)); log('listen_udp',port=5353)
+    def udp():
+      while True:
+        q,p=u.recvfrom(4096); r=answer(q); log('dns_udp',peer=str(p),bytes=len(q),response=len(r)); u.sendto(r,p)
+    def tcp_client(c,p):
+      try:
+        n=struct.unpack('!H',c.recv(2))[0]; q=b''
+        while len(q)<n: q+=c.recv(n-len(q))
+        r=answer(q); log('dns_tcp',peer=str(p),bytes=len(q),response=len(r)); c.sendall(struct.pack('!H',len(r))+r)
+      except Exception as e: log('dns_tcp_error',error=repr(e))
+      finally: c.close()
+    t=socket.socket(); t.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); t.bind(('0.0.0.0',5353)); t.listen(64); log('listen_tcp',port=5353)
+    threading.Thread(target=udp,daemon=True).start()
+    while True:
+      c,p=t.accept(); threading.Thread(target=tcp_client,args=(c,p),daemon=True).start()
+  client.py: |
+    import argparse, socket, struct, ssl, sys, time
+    def query(name,ident=0x4a31):
+      q=b''.join(bytes([len(x)])+x.encode() for x in name.rstrip('.').split('.'))+b'\0'
+      return struct.pack('!HHHHHH',ident,0x0100,1,0,0,0)+q+struct.pack('!HH',1,1)
+    def valid(resp,ident=0x4a31):
+      if len(resp)<12: return False
+      rid,flags,qd,an,_,_=struct.unpack('!HHHHHH',resp[:12])
+      return rid==ident and flags&0x8000 and flags&15==0 and qd==1 and an>0
+    def dns(host,port,proto,name):
+      q=query(name)
+      if proto=='udp':
+        s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.settimeout(4); s.sendto(q,(host,port)); r,_=s.recvfrom(4096); s.close()
+      else:
+        s=socket.create_connection((host,port),4); s.settimeout(4); s.sendall(struct.pack('!H',len(q))+q); n=struct.unpack('!H',s.recv(2))[0]; r=b''
+        while len(r)<n: r+=s.recv(n-len(r))
+        s.close()
+      print('DNS_VALID' if valid(r) else 'DNS_INVALID', 'len='+str(len(r)), 'rcode='+str(struct.unpack('!H',r[2:4])[0]&15)); return 0 if valid(r) else 2
+    def tcp(host,port,payload):
+      s=socket.create_connection((host,port),3); s.settimeout(3); s.sendall(payload); s.shutdown(socket.SHUT_WR); r=b''
+      try:
+        while True:
+          x=s.recv(4096)
+          if not x: break
+          r+=x
+      except Exception: pass
+      s.close(); print('TCP_RESPONSE',r[:160].hex(), 'bytes='+str(len(r))); return 0 if r else 1
+    def udp(host,port,payload):
+      s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.settimeout(3); s.sendto(payload,(host,port))
+      try: r,_=s.recvfrom(4096); print('UDP_RESPONSE',r[:160].hex(),'bytes='+str(len(r))); return 0
+      except Exception as e: print('UDP_NO_RESPONSE',repr(e)); return 1
+    def external_tls(host,port,sni,payload):
+      raw=socket.create_connection((host,port),5); ctx=ssl.create_default_context()
+      try: s=ctx.wrap_socket(raw,server_hostname=sni)
+      except ssl.SSLCertVerificationError:
+        raw.close(); raw=socket.create_connection((host,port),5); ctx=ssl._create_unverified_context(); s=ctx.wrap_socket(raw,server_hostname=sni)
+      s.settimeout(5); s.sendall(payload); r=s.recv(4096); s.close(); print('TLS_RESPONSE',r[:300].decode('latin1','replace')); return 0
+    p=argparse.ArgumentParser(); sub=p.add_subparsers(dest='cmd',required=True)
+    d=sub.add_parser('dns'); d.add_argument('host'); d.add_argument('proto',choices=['udp','tcp']); d.add_argument('name'); d.add_argument('--port',type=int,default=53)
+    t=sub.add_parser('tcp'); t.add_argument('host'); t.add_argument('port',type=int); t.add_argument('payload')
+    th=sub.add_parser('tcp-hex'); th.add_argument('host'); th.add_argument('port',type=int); th.add_argument('hexpayload')
+    u=sub.add_parser('udp'); u.add_argument('host'); u.add_argument('port',type=int); u.add_argument('hexpayload')
+    e=sub.add_parser('external-tcp'); e.add_argument('host'); e.add_argument('port',type=int)
+    h=sub.add_parser('https'); h.add_argument('host'); h.add_argument('sni'); h.add_argument('--path',default='/')
+    args=p.parse_args()
+    if args.cmd=='dns': sys.exit(dns(args.host,args.port,args.proto,args.name))
+    if args.cmd=='tcp': sys.exit(tcp(args.host,args.port,args.payload.encode()))
+    if args.cmd=='tcp-hex': sys.exit(tcp(args.host,args.port,bytes.fromhex(args.hexpayload)))
+    if args.cmd=='udp': sys.exit(udp(args.host,args.port,bytes.fromhex(args.hexpayload)))
+    if args.cmd=='external-tcp':
+      s=socket.create_connection((args.host,args.port),5); print('TCP_CONNECTED',s.getpeername()); s.close(); sys.exit(0)
+    if args.cmd=='https':
+      req=f'GET {args.path} HTTP/1.1\r\nHost: {args.sni}\r\nConnection: close\r\n\r\n'.encode(); sys.exit(external_tls(args.host,443,args.sni,req))
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ordinary
+  namespace: hydranet-generalized-dns-test
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: ordinary}}
+  template:
+    metadata:
+      labels: {app: ordinary, hydranet.io/experiment: generalized-dns-aware}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: echo
+        image: python:3.13-alpine
+        command: [python, -u, /test/echo.py]
+        ports:
+        - {name: tcp-80, containerPort: 80, protocol: TCP}
+        - {name: tcp-8080, containerPort: 8080, protocol: TCP}
+        - {name: tcp-high, containerPort: 32123, protocol: TCP}
+        - {name: tcp-53, containerPort: 53, protocol: TCP}
+        - {name: udp-53, containerPort: 53, protocol: UDP}
+        - {name: udp-high, containerPort: 9999, protocol: UDP}
+        resources:
+          requests: {cpu: 10m, memory: 24Mi}
+          limits: {cpu: 100m, memory: 64Mi}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}, runAsNonRoot: true, runAsUser: 65532}
+        volumeMounts: [{name: code, mountPath: /test, readOnly: true}]
+      volumes: [{name: code, configMap: {name: generalized-dns-test-code}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ordinary
+  namespace: hydranet-generalized-dns-test
+spec:
+  selector: {app: ordinary}
+  ports:
+  - {name: tcp-80, port: 80, targetPort: tcp-80, protocol: TCP}
+  - {name: tcp-8080, port: 8080, targetPort: tcp-8080, protocol: TCP}
+  - {name: tcp-high, port: 32123, targetPort: tcp-high, protocol: TCP}
+  - {name: udp-53, port: 53, targetPort: udp-53, protocol: UDP}
+  - {name: udp-high, port: 9999, targetPort: udp-high, protocol: UDP}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dns5353
+  namespace: hydranet-generalized-dns-test
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: dns5353}}
+  template:
+    metadata: {labels: {app: dns5353, hydranet.io/experiment: generalized-dns-aware}}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: dns5353
+        image: python:3.13-alpine
+        command: [python, -u, /test/dns5353.py]
+        ports:
+        - {name: udp-5353, containerPort: 5353, protocol: UDP}
+        - {name: tcp-5353, containerPort: 5353, protocol: TCP}
+        resources: {requests: {cpu: 10m, memory: 24Mi}, limits: {cpu: 100m, memory: 64Mi}}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}, runAsNonRoot: true, runAsUser: 65532}
+        volumeMounts: [{name: code, mountPath: /test, readOnly: true}]
+      volumes: [{name: code, configMap: {name: generalized-dns-test-code}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dns5353
+  namespace: hydranet-generalized-dns-test
+spec:
+  selector: {app: dns5353}
+  ports:
+  - {name: udp-5353, port: 5353, targetPort: udp-5353, protocol: UDP}
+  - {name: tcp-5353, port: 5353, targetPort: tcp-5353, protocol: TCP}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: envoy-receiver
+  namespace: hydranet-generalized-dns-test
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: envoy-receiver}}
+  template:
+    metadata: {labels: {app: envoy-receiver, hydranet.io/experiment: generalized-dns-aware}}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: echo
+        image: python:3.13-alpine
+        command: [python, -u, /test/envoy_echo.py]
+        ports: [{name: tcp-8080, containerPort: 8080, protocol: TCP}]
+        resources: {requests: {cpu: 10m, memory: 24Mi}, limits: {cpu: 100m, memory: 64Mi}}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}, runAsNonRoot: true, runAsUser: 65532}
+        volumeMounts: [{name: code, mountPath: /test, readOnly: true}]
+      volumes: [{name: code, configMap: {name: generalized-dns-test-code}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: envoy-receiver
+  namespace: hydranet-generalized-dns-test
+spec:
+  selector: {app: envoy-receiver}
+  ports: [{name: tcp-8080, port: 8080, targetPort: tcp-8080, protocol: TCP}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: source
+  namespace: hydranet-generalized-dns-test
+  labels:
+    app: generalized-dns-source
+    hydranet.io/pod-id: generalized-dns-source
+    hydranet.io/experiment: generalized-dns-aware
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - name: source
+    image: python:3.13-alpine
+    command: [python, -u, -c, "import time; time.sleep(864000)"]
+    resources: {requests: {cpu: 10m, memory: 24Mi}, limits: {cpu: 100m, memory: 64Mi}}
+    volumeMounts: [{name: code, mountPath: /test, readOnly: true}]
+  volumes: [{name: code, configMap: {name: generalized-dns-test-code}}]

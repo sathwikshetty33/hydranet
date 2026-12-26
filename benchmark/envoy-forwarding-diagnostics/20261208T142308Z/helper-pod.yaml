@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: isolate-source-a
+  namespace: hydranet-live-wiring
+spec:
+  nodeName: k3d-hydranet-mn-server-0
+  serviceAccountName: hydranet-live-test
+  restartPolicy: Never
+  containers:
+  - name: isolate
+    image: python:3.13-alpine
+    command: ["/opt/hydranet-bench/live-start"]
+    env:
+    - name: NODENAME
+      value: hydranet-diag-no-node-reconcile
+    - name: TARGET_NAMESPACE
+      value: hydranet-live-wiring
+    - name: TARGET_POD
+      value: source-a
+    volumeMounts:
+    - name: binary
+      mountPath: /opt/hydranet-bench
+      readOnly: true
+    - name: tls
+      mountPath: /etc/hydranet/tls
+      readOnly: true
+  volumes:
+  - name: binary
+    hostPath: {path: /opt/hydranet-bench, type: Directory}
+  - name: tls
+    secret: {secretName: webhook-tls}
